@@ -22,6 +22,8 @@ jobs:
 
   deploy:
     needs: checks
+    # Skipped until the AWS variables exist (see docs/aws-deploy.md, step 3)
+    if: ${{ vars.AWS_ROLE_ARN != '' && vars.AWS_REGION != '' && vars.S3_BUCKET != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
