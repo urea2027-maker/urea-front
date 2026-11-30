@@ -18,8 +18,21 @@
     "logout": "Cerrar sesión"
   },
   "home": {
-    "greeting": "Hola, {{name}}",
-    "description": "Has iniciado sesión correctamente. Aquí vivirá el panel de Urea."
+    "greeting": "Hola, {{name}}"
+  },
+  "panels": {
+    "admin": {
+      "title": "Panel de administración",
+      "description": "Has iniciado sesión como administrador. Aquí vivirá el panel de administración de Urea."
+    },
+    "driver": {
+      "title": "Panel de conductor",
+      "description": "Has iniciado sesión como conductor. Aquí vivirá el panel de conductor de Urea."
+    },
+    "maintenance": {
+      "title": "Panel de mantenimiento",
+      "description": "Has iniciado sesión como personal de mantenimiento. Aquí vivirá el panel de mantenimiento de Urea."
+    }
   },
   "notFound": {
     "title": "Página no encontrada",

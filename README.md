@@ -12,10 +12,14 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Con el modo de autenticación simulado (por defecto) puedes entrar con:
+Con el modo de autenticación simulado (por defecto) puedes entrar con cualquiera de estos usuarios
+(misma contraseña: `Urea1234`); cada rol entra a su propio panel y no puede abrir los de los demás:
 
-- Correo: `demo@urea.com`
-- Contraseña: `Urea1234`
+| Rol           | Correo                 | Panel          |
+| ------------- | ---------------------- | -------------- |
+| Administrador | `demo@urea.com`        | `/admin`       |
+| Conductor     | `driver@urea.com`      | `/driver`      |
+| Mantenimiento | `maintenance@urea.com` | `/maintenance` |
 
 Copia `.env.example` a `.env.local` para cambiar la configuración (`VITE_AUTH_MODE=http` y
 `VITE_API_URL` para usar `urea-back`).

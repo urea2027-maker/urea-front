@@ -1,5 +1,11 @@
 import { AuthError } from '../errors';
-import { createMockAuthService, MOCK_CREDENTIALS } from './mockAuthService';
+import { ROLES } from '../types';
+import {
+  createMockAuthService,
+  MOCK_CREDENTIALS,
+  MOCK_PASSWORD,
+  MOCK_USERS,
+} from './mockAuthService';
 
 describe('mockAuthService', () => {
   const service = createMockAuthService({ delayMs: 0 });
@@ -10,15 +16,31 @@ describe('mockAuthService', () => {
     expect(session.user.email).toBe(MOCK_CREDENTIALS.email);
   });
 
+  it('has exactly one mock user per role', () => {
+    expect(Object.keys(MOCK_USERS).sort()).toEqual([...ROLES].sort());
+    for (const role of ROLES) expect(MOCK_USERS[role].role).toBe(role);
+  });
+
+  it.each(ROLES)('signs in the %s user with their own role', async (role) => {
+    const session = await service.login({ email: MOCK_USERS[role].email, password: MOCK_PASSWORD });
+    expect(session.user).toEqual(MOCK_USERS[role]);
+  });
+
   it('ignores email casing and surrounding spaces', async () => {
     await expect(
-      service.login({ email: '  DEMO@urea.com ', password: MOCK_CREDENTIALS.password }),
-    ).resolves.toBeDefined();
+      service.login({ email: '  DRIVER@urea.com ', password: MOCK_PASSWORD }),
+    ).resolves.toMatchObject({ user: { role: 'driver' } });
   });
 
   it('rejects wrong credentials with invalid_credentials', async () => {
     const attempt = service.login({ email: MOCK_CREDENTIALS.email, password: 'wrong' });
     await expect(attempt).rejects.toBeInstanceOf(AuthError);
     await expect(attempt).rejects.toMatchObject({ code: 'invalid_credentials' });
+  });
+
+  it('rejects unknown emails', async () => {
+    await expect(
+      service.login({ email: 'nobody@urea.com', password: MOCK_PASSWORD }),
+    ).rejects.toMatchObject({ code: 'invalid_credentials' });
   });
 });

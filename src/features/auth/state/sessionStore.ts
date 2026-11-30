@@ -1,11 +1,14 @@
 import { persistentStorage, sessionOnlyStorage } from '@/shared/lib/storage';
-import type { Session } from '../types';
+import { ROLES, type Session } from '../types';
 
 const SESSION_KEY = 'urea.session';
 
+// Sessions saved before roles existed fail this check, so those users simply sign in again.
 function isSession(value: unknown): value is Session {
   const v = value as Session | null;
-  return typeof v?.token === 'string' && typeof v.user?.email === 'string';
+  return (
+    typeof v?.token === 'string' && typeof v.user?.email === 'string' && ROLES.includes(v.user.role)
+  );
 }
 
 export const sessionStore = {

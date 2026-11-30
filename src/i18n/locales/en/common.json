@@ -18,8 +18,21 @@
     "logout": "Sign out"
   },
   "home": {
-    "greeting": "Hello, {{name}}",
-    "description": "You are signed in. The Urea dashboard will live here."
+    "greeting": "Hello, {{name}}"
+  },
+  "panels": {
+    "admin": {
+      "title": "Admin panel",
+      "description": "You are signed in as an administrator. The Urea admin panel will live here."
+    },
+    "driver": {
+      "title": "Driver panel",
+      "description": "You are signed in as a driver. The Urea driver panel will live here."
+    },
+    "maintenance": {
+      "title": "Maintenance panel",
+      "description": "You are signed in as maintenance staff. The Urea maintenance panel will live here."
+    }
   },
   "notFound": {
     "title": "Page not found",

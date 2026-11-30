@@ -26,6 +26,13 @@
   margin: var(--space-8) auto 0;
 }
 
+.role {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .description {
   color: var(--color-text-muted);
 }

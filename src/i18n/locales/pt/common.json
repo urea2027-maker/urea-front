@@ -18,8 +18,21 @@
     "logout": "Sair"
   },
   "home": {
-    "greeting": "Olá, {{name}}",
-    "description": "Você entrou com sucesso. Aqui ficará o painel da Urea."
+    "greeting": "Olá, {{name}}"
+  },
+  "panels": {
+    "admin": {
+      "title": "Painel de administração",
+      "description": "Você entrou como administrador. Aqui ficará o painel de administração da Urea."
+    },
+    "driver": {
+      "title": "Painel do motorista",
+      "description": "Você entrou como motorista. Aqui ficará o painel do motorista da Urea."
+    },
+    "maintenance": {
+      "title": "Painel de manutenção",
+      "description": "Você entrou como equipe de manutenção. Aqui ficará o painel de manutenção da Urea."
+    }
   },
   "notFound": {
     "title": "Página não encontrada",

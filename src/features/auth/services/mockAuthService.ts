@@ -1,7 +1,23 @@
 import { AuthError } from '../errors';
+import type { Role, User } from '../types';
 import type { AuthService } from './authService';
 
-export const MOCK_CREDENTIALS = { email: 'demo@urea.com', password: 'Urea1234' } as const;
+export const MOCK_PASSWORD = 'Urea1234';
+
+/** One development user per role, all sharing `MOCK_PASSWORD`. */
+export const MOCK_USERS = {
+  admin: { id: 'demo-user', name: 'Demo Urea', email: 'demo@urea.com', role: 'admin' },
+  driver: { id: 'driver-user', name: 'Driver Urea', email: 'driver@urea.com', role: 'driver' },
+  maintenance: {
+    id: 'maintenance-user',
+    name: 'Maintenance Urea',
+    email: 'maintenance@urea.com',
+    role: 'maintenance',
+  },
+} as const satisfies Record<Role, User>;
+
+/** Credentials of the admin user. */
+export const MOCK_CREDENTIALS = { email: MOCK_USERS.admin.email, password: MOCK_PASSWORD } as const;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -11,15 +27,11 @@ export function createMockAuthService({ delayMs = 500 }: { delayMs?: number } = 
     async login({ email, password }) {
       await wait(delayMs);
 
-      const matches =
-        email.trim().toLowerCase() === MOCK_CREDENTIALS.email &&
-        password === MOCK_CREDENTIALS.password;
-      if (!matches) throw new AuthError('invalid_credentials');
+      const normalizedEmail = email.trim().toLowerCase();
+      const user = Object.values<User>(MOCK_USERS).find((u) => u.email === normalizedEmail);
+      if (!user || password !== MOCK_PASSWORD) throw new AuthError('invalid_credentials');
 
-      return {
-        token: 'mock-token',
-        user: { id: 'demo-user', name: 'Demo Urea', email: MOCK_CREDENTIALS.email },
-      };
+      return { token: 'mock-token', user };
     },
   };
 }

@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { useAuth } from '@/features/auth';
+import { useAuth, type Role } from '@/features/auth';
 import { Button, LanguageSwitcher, Logo, ThemeToggle } from '@/shared/components';
-import styles from './HomePage.module.css';
+import styles from './PanelPage.module.css';
 
-export function HomePage() {
+/** Landing page of a role. Each role gets its own panel; the content is a placeholder for now. */
+export function PanelPage({ role }: { role: Role }) {
   const { t } = useTranslation();
   const { session, logout } = useAuth();
 
@@ -17,8 +18,9 @@ export function HomePage() {
         </div>
       </header>
       <main className={styles.main}>
+        <p className={styles.role}>{t(`panels.${role}.title`)}</p>
         <h1>{t('home.greeting', { name: session?.user.name })}</h1>
-        <p className={styles.description}>{t('home.description')}</p>
+        <p className={styles.description}>{t(`panels.${role}.description`)}</p>
         <Button variant="ghost" onClick={logout}>
           {t('actions.logout')}
         </Button>
