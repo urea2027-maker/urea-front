@@ -2,6 +2,9 @@
   "app": {
     "name": "Urea"
   },
+  "company": {
+    "poweredBy": "Plataforma {{platform}}"
+  },
   "language": {
     "label": "Idioma",
     "es": "Español",
@@ -21,10 +24,6 @@
     "greeting": "Hola, {{name}}"
   },
   "panels": {
-    "admin": {
-      "title": "Panel de administración",
-      "description": "Has iniciado sesión como administrador. Aquí vivirá el panel de administración de Urea."
-    },
     "driver": {
       "title": "Panel de conductor",
       "description": "Has iniciado sesión como conductor. Aquí vivirá el panel de conductor de Urea."

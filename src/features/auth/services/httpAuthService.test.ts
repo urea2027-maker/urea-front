@@ -2,7 +2,10 @@ import { afterEach, vi } from 'vitest';
 import { createHttpAuthService } from './httpAuthService';
 
 const credentials = { email: 'a@b.co', password: 'secret' };
-const session = { token: 't', user: { id: '1', name: 'A', email: 'a@b.co', role: 'admin' } };
+const session = {
+  token: 't',
+  user: { id: '1', name: 'A', email: 'a@b.co', role: 'admin', companyId: 'white-martins' },
+};
 
 function mockFetch(impl: () => Promise<Response>) {
   const fetchMock = vi.fn(impl);

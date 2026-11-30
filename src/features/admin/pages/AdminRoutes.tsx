@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { ROLE_HOME_PATH, useAuth } from '@/features/auth';
+import { FleetProvider, createFleetService, type FleetService } from '@/features/fleet';
+import { COMPANIES, DEFAULT_COMPANY_ID } from '@/shared/company/companies';
+import { AdminLayout } from '../layout/AdminLayout';
+import { ControlPanelPage } from './ControlPanelPage';
+import { SettingsPage } from './SettingsPage';
+
+/**
+ * Pages of the admin module, mounted at `/admin/*`. One provider holds the fleet of the company,
+ * so moving between pages does not reload it.
+ */
+export function AdminRoutes({ service }: { service?: FleetService }) {
+  const { session } = useAuth();
+  const [defaultService] = useState(createFleetService);
+  const companyId = session?.user.companyId ?? DEFAULT_COMPANY_ID;
+
+  return (
+    <FleetProvider service={service ?? defaultService} companyId={companyId}>
+      <AdminLayout companyId={companyId}>
+        <Routes>
+          <Route index element={<ControlPanelPage companyName={COMPANIES[companyId].name} />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to={ROLE_HOME_PATH.admin} replace />} />
+        </Routes>
+      </AdminLayout>
+    </FleetProvider>
+  );
+}

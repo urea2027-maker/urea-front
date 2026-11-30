@@ -1,0 +1,73 @@
+export type PreoperationalStatus = 'completed' | 'pending' | 'not_done';
+
+/** Derived, never stored: see `operationalStatus` in `status.ts`. */
+export type OperationalStatus = 'on_route' | 'stopped_os' | 'stopped_temp' | 'unassigned';
+
+export type ServiceUnit = 'tractor' | 'trailer' | 'both';
+
+export type ProblemType = 'mechanical' | 'trailer' | 'documentation' | 'other';
+
+/** `released` closes the order; every earlier step still keeps the unit blocked. */
+export type ServiceOrderStatus = 'pending' | 'in_progress' | 'resolved' | 'released';
+
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+}
+
+export interface Vehicle {
+  plate: string;
+}
+
+export interface Driver {
+  id: string;
+  name: string;
+  /** Digits only, with country code (used for wa.me). */
+  phone: string;
+  tractorPlate: string;
+  trailerPlate: string;
+  destination: string | null;
+  preoperational: PreoperationalStatus;
+  /** Stopped for a reason that is not an incident (traffic, rest, loading...). */
+  stoppedTemporarily: boolean;
+  position: GeoPoint;
+}
+
+/** Only exists for an event that prevents normal operation. */
+export interface ServiceOrder {
+  id: string;
+  driverId: string;
+  unit: ServiceUnit;
+  problem: ProblemType;
+  /** ISO 8601. */
+  reportedAt: string;
+  reportedBy: string;
+  status: ServiceOrderStatus;
+}
+
+export interface FleetSnapshot {
+  tractors: Vehicle[];
+  trailers: Vehicle[];
+  drivers: Driver[];
+  serviceOrders: ServiceOrder[];
+}
+
+export interface FleetSummary {
+  /** Registered tractor units and how many of them are not blocked by an active order. */
+  tractors: { operational: number; total: number };
+  trailers: { operational: number; total: number };
+  activeServiceOrders: number;
+  /** Active orders already being worked on (In progress or Resolved). */
+  inMaintenance: number;
+  /** Active orders still waiting for the shop (Pending). */
+  immobilized: number;
+  driversOnRoute: number;
+}
+
+/** What the admin enters to register an incident; the rest is filled in by the service. */
+export interface NewServiceOrder {
+  driverId: string;
+  unit: ServiceUnit;
+  problem: ProblemType;
+  reportedBy: string;
+}

@@ -2,6 +2,9 @@
   "app": {
     "name": "Urea"
   },
+  "company": {
+    "poweredBy": "Powered by {{platform}}"
+  },
   "language": {
     "label": "Language",
     "es": "Español",
@@ -21,10 +24,6 @@
     "greeting": "Hello, {{name}}"
   },
   "panels": {
-    "admin": {
-      "title": "Admin panel",
-      "description": "You are signed in as an administrator. The Urea admin panel will live here."
-    },
     "driver": {
       "title": "Driver panel",
       "description": "You are signed in as a driver. The Urea driver panel will live here."

@@ -34,7 +34,7 @@ export default defineConfig({
       workbox: {
         // SPA fallback so deep links work offline and inside the native shell.
         navigateFallback: '/index.html',
-        globPatterns: ['**/*.{js,css,html,png,jpeg,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,jpeg,webp,svg,woff2}'],
       },
     }),
   ],

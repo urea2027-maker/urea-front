@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "controlPanel": "Control Panel",
+    "settings": "Settings"
+  },
+  "header": {
+    "role": "Administrator",
+    "newServiceOrder": "New Service Order"
+  },
+  "title": "Control Panel",
+  "subtitle": "{{company}} fleet",
+  "state": {
+    "loading": "Loading fleet…",
+    "error": "We could not load the fleet data.",
+    "retry": "Retry"
+  },
+  "cards": {
+    "label": "Fleet summary",
+    "serviceOrders": "Active Service Orders",
+    "serviceOrdersHint": "Only events that prevent operation",
+    "driversOnRoute": "Drivers on route",
+    "driversOnRouteHint": "With an assigned destination and operating normally",
+    "operationalFleet": "Active operational fleet",
+    "operationalPercent": "{{percent}}% operational",
+    "tractorsTotal": "{{count}} Tractor units",
+    "trailersTotal": "{{count}} Trailers (Tankers)",
+    "inMaintenance": "{{count}} in Maintenance",
+    "immobilized_one": "{{count}} Immobilized",
+    "immobilized_other": "{{count}} Immobilized",
+    "trailersOk_one": "{{count}} Cryogenic Trailer OK",
+    "trailersOk_other": "{{count}} Cryogenic Trailers OK"
+  },
+  "map": {
+    "title": "Real-time GPS map",
+    "description": "Location of every driver and their operational status.",
+    "label": "Drivers map",
+    "legend": "Map legend",
+    "empty": "There are no drivers to show.",
+    "marker": "{{name}}: {{status}}",
+    "noneSelected": "No drivers selected. Select them in the table to see them on the map."
+  },
+  "table": {
+    "title": "Drivers",
+    "empty": "There are no registered drivers.",
+    "columns": {
+      "driver": "Driver",
+      "tractor": "Tractor",
+      "trailer": "Trailer",
+      "destination": "Destination",
+      "inspection": "Inspection",
+      "status": "Status",
+      "orders": "Active SOs",
+      "actions": "Actions",
+      "map": "Map"
+    },
+    "noDestination": "No destination",
+    "view": "View card",
+    "viewAria": "View card of {{name}}",
+    "selectAll": "Show all drivers on the map",
+    "selectOne": "Show {{name}} on the map",
+    "selectionHint": "Check the drivers you want to see on the map."
+  },
+  "card": {
+    "title": "Driver card",
+    "placeholder": "Select a driver on the map or in the table to see the card.",
+    "close": "Close card",
+    "fields": {
+      "name": "Name",
+      "tractor": "Tractor unit plate",
+      "trailer": "Trailer plate",
+      "destination": "Scheduled destination",
+      "inspection": "Pre-operational inspection",
+      "status": "Operational status",
+      "orders": "Active Service Orders"
+    },
+    "noDestination": "No scheduled destination",
+    "noOrders": "No active service orders.",
+    "order": {
+      "unit": "Affected unit",
+      "problem": "Problem",
+      "reportedAt": "Reported",
+      "reportedBy": "Reported by",
+      "status": "Status"
+    },
+    "whatsapp": "Contact on WhatsApp",
+    "whatsappAria": "Message {{name}} on WhatsApp",
+    "whatsappText": "Hi {{name}}, this is the fleet administration."
+  },
+  "destination": {
+    "label": "Assign destination",
+    "placeholder": "E.g. Campinas plant",
+    "submit": "Assign destination",
+    "submitting": "Saving…",
+    "saved": "Destination updated.",
+    "blocked": "This driver has an open Service Order. A destination cannot be assigned until the unit is released.",
+    "validation": {
+      "required": "Enter a destination.",
+      "tooLong": "The destination cannot exceed {{max}} characters."
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find the driver.",
+      "blocked": "The unit is blocked by an open Service Order.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Customize the language and theme of the app.",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "serviceOrder": {
+    "title": "New Service Order",
+    "description": "Register only an event that prevents the normal operation from continuing.",
+    "fields": {
+      "driver": "Driver",
+      "driverPlaceholder": "Select a driver",
+      "unit": "Affected unit",
+      "unitPlaceholder": "Select the unit",
+      "problem": "Problem type",
+      "problemPlaceholder": "Select the problem"
+    },
+    "reportedBy": "Reported by: {{name}}",
+    "submit": "Create service order",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "created": "Order {{id}} created. The unit stays blocked until it is released.",
+    "validation": {
+      "driverRequired": "Select a driver.",
+      "unitRequired": "Select the affected unit.",
+      "problemRequired": "Select the problem type."
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find the driver.",
+      "blocked": "The unit is already blocked.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  }
+}

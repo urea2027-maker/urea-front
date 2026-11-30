@@ -1,0 +1,30 @@
+{
+  "status": {
+    "on_route": "On route",
+    "stopped_os": "Stopped (with SO)",
+    "stopped_temp": "Temporarily stopped",
+    "unassigned": "Unassigned"
+  },
+  "preoperational": {
+    "completed": "Completed",
+    "pending": "Pending",
+    "not_done": "Not done"
+  },
+  "unit": {
+    "tractor": "Tractor unit",
+    "trailer": "Trailer",
+    "both": "Tractor unit and trailer"
+  },
+  "problem": {
+    "mechanical": "Mechanical failure",
+    "trailer": "Trailer problem",
+    "documentation": "Expired or missing documents",
+    "other": "Other situation that prevents operation"
+  },
+  "orderStatus": {
+    "pending": "Pending",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "released": "Unit released"
+  }
+}

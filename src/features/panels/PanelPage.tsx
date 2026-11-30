@@ -3,8 +3,8 @@ import { useAuth, type Role } from '@/features/auth';
 import { Button, LanguageSwitcher, Logo, ThemeToggle } from '@/shared/components';
 import styles from './PanelPage.module.css';
 
-/** Landing page of a role. Each role gets its own panel; the content is a placeholder for now. */
-export function PanelPage({ role }: { role: Role }) {
+/** Landing page of a role without a module yet (the admin has its own): a placeholder for now. */
+export function PanelPage({ role }: { role: Exclude<Role, 'admin'> }) {
   const { t } = useTranslation();
   const { session, logout } = useAuth();
 

@@ -6,13 +6,26 @@ export const MOCK_PASSWORD = 'Urea1234';
 
 /** One development user per role, all sharing `MOCK_PASSWORD`. */
 export const MOCK_USERS = {
-  admin: { id: 'demo-user', name: 'Demo Urea', email: 'demo@urea.com', role: 'admin' },
-  driver: { id: 'driver-user', name: 'Driver Urea', email: 'driver@urea.com', role: 'driver' },
+  admin: {
+    id: 'demo-user',
+    name: 'Demo Urea',
+    email: 'demo@urea.com',
+    role: 'admin',
+    companyId: 'white-martins',
+  },
+  driver: {
+    id: 'driver-user',
+    name: 'Driver Urea',
+    email: 'driver@urea.com',
+    role: 'driver',
+    companyId: 'white-martins',
+  },
   maintenance: {
     id: 'maintenance-user',
     name: 'Maintenance Urea',
     email: 'maintenance@urea.com',
     role: 'maintenance',
+    companyId: 'white-martins',
   },
 } as const satisfies Record<Role, User>;
 

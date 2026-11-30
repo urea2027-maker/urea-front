@@ -1,0 +1,30 @@
+{
+  "status": {
+    "on_route": "Em rota",
+    "stopped_os": "Parado (com OS)",
+    "stopped_temp": "Parada temporária",
+    "unassigned": "Sem atribuição"
+  },
+  "preoperational": {
+    "completed": "Concluída",
+    "pending": "Pendente",
+    "not_done": "Não realizada"
+  },
+  "unit": {
+    "tractor": "Cavalo mecânico",
+    "trailer": "Carreta",
+    "both": "Cavalo mecânico e carreta"
+  },
+  "problem": {
+    "mechanical": "Falha mecânica",
+    "trailer": "Problema na carreta",
+    "documentation": "Documentação vencida ou ausente",
+    "other": "Outra situação que impede a operação"
+  },
+  "orderStatus": {
+    "pending": "Pendente",
+    "in_progress": "Em andamento",
+    "resolved": "Resolvida",
+    "released": "Unidade liberada"
+  }
+}

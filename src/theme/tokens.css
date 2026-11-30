@@ -33,6 +33,7 @@
   --brand-blue: #0a5fc4;
   --brand-glow: #1b7fe0;
   --brand-silver: #d7dee8;
+  --brand-white: #ffffff;
 }
 
 /* Dark is the default: it matches the logo. */
@@ -52,6 +53,8 @@
   --color-danger: #ff7b8a;
   --color-danger-surface: #2a1219;
   --color-success: #3dd6a0;
+  --color-warning: #f5b942;
+  --color-overlay: rgb(0 0 0 / 0.7);
   --shadow-card: 0 24px 60px -24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.03);
 }
 
@@ -70,5 +73,7 @@
   --color-danger: #c4293b;
   --color-danger-surface: #fdeceb;
   --color-success: #0b7a55;
+  --color-warning: #a16207;
+  --color-overlay: rgb(11 27 51 / 0.5);
   --shadow-card: 0 24px 60px -28px rgb(11 27 51 / 0.28), 0 0 0 1px rgb(11 27 51 / 0.04);
 }

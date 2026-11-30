@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import { AdminRoutes } from '@/features/admin';
 import {
   LoginPage,
   ProtectedRoute,
@@ -20,7 +21,10 @@ export function AppRoutes() {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<RoleHomeRedirect />} />
-        {ROLES.map((role) => (
+        <Route element={<RoleRoute role="admin" />}>
+          <Route path={`${ROLE_HOME_PATH.admin}/*`} element={<AdminRoutes />} />
+        </Route>
+        {ROLES.filter((role) => role !== 'admin').map((role) => (
           <Route key={role} element={<RoleRoute role={role} />}>
             <Route path={ROLE_HOME_PATH[role]} element={<PanelPage role={role} />} />
           </Route>

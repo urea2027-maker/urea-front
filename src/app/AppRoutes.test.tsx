@@ -6,10 +6,16 @@ import { sessionStore } from '@/features/auth/state/sessionStore';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 const PANEL_TITLES = {
-  admin: 'Admin panel',
+  admin: 'Control Panel',
   driver: 'Driver panel',
   maintenance: 'Maintenance panel',
 } as const;
+
+/** The admin has its own Control Panel page; the other roles get a placeholder panel. */
+const expectPanelOf = (role: keyof typeof PANEL_TITLES) =>
+  role === 'admin'
+    ? expect(screen.getByRole('heading', { level: 1, name: 'Control Panel' })).toBeInTheDocument()
+    : expect(screen.getByText(PANEL_TITLES[role])).toBeInTheDocument();
 
 describe('routing and auth flow', () => {
   it('redirects anonymous users from / to the login page', () => {
@@ -37,8 +43,15 @@ describe('routing and auth flow', () => {
       await user.type(screen.getByLabelText('Password'), MOCK_PASSWORD);
       await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-      expect(await screen.findByRole('heading', { name: `Hello, ${name}` })).toBeInTheDocument();
-      expect(screen.getByText(PANEL_TITLES[role])).toBeInTheDocument();
+      if (role === 'admin') {
+        expect(
+          await screen.findByRole('heading', { level: 1, name: 'Control Panel' }),
+        ).toBeInTheDocument();
+        expect(screen.getByText(name)).toBeInTheDocument();
+      } else {
+        expect(await screen.findByRole('heading', { name: `Hello, ${name}` })).toBeInTheDocument();
+        expectPanelOf(role);
+      }
 
       await user.click(screen.getByRole('button', { name: 'Sign out' }));
       expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
@@ -53,23 +66,23 @@ describe('routing and auth flow', () => {
 
       for (const route of ['/', '/login']) {
         const { unmount } = renderWithProviders(<AppRoutes />, { route });
-        expect(screen.getByText(PANEL_TITLES[role])).toBeInTheDocument();
+        expectPanelOf(role);
         unmount();
       }
     },
   );
 
   it.each([
-    ['driver', '/admin', 'Driver panel'],
-    ['driver', '/maintenance', 'Driver panel'],
-    ['maintenance', '/admin', 'Maintenance panel'],
-    ['maintenance', '/driver', 'Maintenance panel'],
-    ['admin', '/driver', 'Admin panel'],
-    ['admin', '/maintenance', 'Admin panel'],
-  ] as const)('keeps the %s out of %s', (role, route, ownPanel) => {
+    ['driver', '/admin'],
+    ['driver', '/maintenance'],
+    ['maintenance', '/admin'],
+    ['maintenance', '/driver'],
+    ['admin', '/driver'],
+    ['admin', '/maintenance'],
+  ] as const)('keeps the %s out of %s', (role, route) => {
     sessionStore.save({ token: 't', user: MOCK_USERS[role] }, false);
     renderWithProviders(<AppRoutes />, { route });
-    expect(screen.getByText(ownPanel)).toBeInTheDocument();
+    expectPanelOf(role);
   });
 
   it('shows a not-found page for unknown routes', async () => {

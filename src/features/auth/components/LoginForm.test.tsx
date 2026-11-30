@@ -82,7 +82,16 @@ describe('<LoginForm />', () => {
         () =>
           new Promise<Session>((res) => {
             resolve = () =>
-              res({ token: 't', user: { id: '1', name: 'A', email: 'a@b.co', role: 'admin' } });
+              res({
+                token: 't',
+                user: {
+                  id: '1',
+                  name: 'A',
+                  email: 'a@b.co',
+                  role: 'admin',
+                  companyId: 'white-martins',
+                },
+              });
           }),
       ),
     };

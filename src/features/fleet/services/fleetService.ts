@@ -1,0 +1,12 @@
+import type { CompanyId } from '@/shared/company/companies';
+import type { Driver, FleetSnapshot, NewServiceOrder, ServiceOrder } from '../types';
+
+/** Contract every fleet backend adapter must fulfil (mock today, urea-back later). */
+export interface FleetService {
+  /** Fleet of one company; a company never sees the data of another. */
+  getFleet(companyId: CompanyId): Promise<FleetSnapshot>;
+  /** Schedules (or changes) the destination of a driver. It never creates a Service Order. */
+  assignDestination(companyId: CompanyId, driverId: string, destination: string): Promise<Driver>;
+  /** Registers an incident that stops a unit: the order starts Pending, reported now. */
+  createServiceOrder(companyId: CompanyId, input: NewServiceOrder): Promise<ServiceOrder>;
+}

@@ -2,7 +2,13 @@ import { sessionStore } from './sessionStore';
 
 const session = {
   token: 'abc',
-  user: { id: '1', name: 'Ana', email: 'ana@urea.com', role: 'admin' as const },
+  user: {
+    id: '1',
+    name: 'Ana',
+    email: 'ana@urea.com',
+    role: 'admin' as const,
+    companyId: 'white-martins' as const,
+  },
 };
 
 describe('sessionStore', () => {
@@ -55,5 +61,15 @@ describe('sessionStore', () => {
       JSON.stringify({ ...session, user: { ...session.user, role: 'boss' } }),
     );
     expect(sessionStore.load()).toBeNull();
+  });
+
+  it('ignores sessions without a known company', () => {
+    for (const companyId of [undefined, 'unknown-co']) {
+      window.localStorage.setItem(
+        'urea.session',
+        JSON.stringify({ ...session, user: { ...session.user, companyId } }),
+      );
+      expect(sessionStore.load()).toBeNull();
+    }
   });
 });

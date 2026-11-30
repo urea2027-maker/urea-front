@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "label": "Navegação principal",
+    "controlPanel": "Painel de Controle",
+    "settings": "Configurações"
+  },
+  "header": {
+    "role": "Administrador",
+    "newServiceOrder": "Nova Ordem de Serviço"
+  },
+  "title": "Painel de Controle",
+  "subtitle": "Frota {{company}}",
+  "state": {
+    "loading": "Carregando frota…",
+    "error": "Não foi possível carregar os dados da frota.",
+    "retry": "Tentar novamente"
+  },
+  "cards": {
+    "label": "Resumo da frota",
+    "serviceOrders": "Ordens de Serviço ativas",
+    "serviceOrdersHint": "Apenas eventos que impedem a operação",
+    "driversOnRoute": "Motoristas em rota",
+    "driversOnRouteHint": "Com destino atribuído e operando normalmente",
+    "operationalFleet": "Frota operacional ativa",
+    "operationalPercent": "{{percent}}% operacional",
+    "tractorsTotal": "{{count}} Cavalos",
+    "trailersTotal": "{{count}} Carretas (Tanques)",
+    "inMaintenance": "{{count}} em Manutenção",
+    "immobilized_one": "{{count}} Imobilizado",
+    "immobilized_other": "{{count}} Imobilizados",
+    "trailersOk_one": "{{count}} Carreta Criogênica OK",
+    "trailersOk_other": "{{count}} Carretas Criogênicas OK"
+  },
+  "map": {
+    "title": "Mapa GPS em tempo real",
+    "description": "Localização de cada motorista e seu estado operacional.",
+    "label": "Mapa de motoristas",
+    "legend": "Legenda do mapa",
+    "empty": "Não há motoristas para mostrar.",
+    "marker": "{{name}}: {{status}}",
+    "noneSelected": "Nenhum motorista selecionado. Selecione-os na tabela para vê-los no mapa."
+  },
+  "table": {
+    "title": "Motoristas",
+    "empty": "Não há motoristas cadastrados.",
+    "columns": {
+      "driver": "Motorista",
+      "tractor": "Cavalo",
+      "trailer": "Carreta",
+      "destination": "Destino",
+      "inspection": "Inspeção",
+      "status": "Estado",
+      "orders": "OS ativas",
+      "actions": "Ações",
+      "map": "Mapa"
+    },
+    "noDestination": "Sem destino",
+    "view": "Ver ficha",
+    "viewAria": "Ver ficha de {{name}}",
+    "selectAll": "Mostrar todos os motoristas no mapa",
+    "selectOne": "Mostrar {{name}} no mapa",
+    "selectionHint": "Marque os motoristas que deseja ver no mapa."
+  },
+  "card": {
+    "title": "Ficha do motorista",
+    "placeholder": "Selecione um motorista no mapa ou na tabela para ver a ficha.",
+    "close": "Fechar ficha",
+    "fields": {
+      "name": "Nome",
+      "tractor": "Placa do cavalo mecânico",
+      "trailer": "Placa da carreta",
+      "destination": "Destino programado",
+      "inspection": "Inspeção pré-operacional",
+      "status": "Estado operacional",
+      "orders": "Ordens de Serviço ativas"
+    },
+    "noDestination": "Sem destino programado",
+    "noOrders": "Sem ordens de serviço ativas.",
+    "order": {
+      "unit": "Unidade afetada",
+      "problem": "Problema",
+      "reportedAt": "Reportada em",
+      "reportedBy": "Reportada por",
+      "status": "Estado"
+    },
+    "whatsapp": "Contatar pelo WhatsApp",
+    "whatsappAria": "Escrever no WhatsApp para {{name}}",
+    "whatsappText": "Olá {{name}}, escrevo da administração da frota."
+  },
+  "destination": {
+    "label": "Atribuir destino",
+    "placeholder": "Ex.: Planta Campinas",
+    "submit": "Atribuir destino",
+    "submitting": "Salvando…",
+    "saved": "Destino atualizado.",
+    "blocked": "Este motorista tem uma Ordem de Serviço aberta. Não é possível atribuir um destino até que a unidade seja liberada.",
+    "validation": {
+      "required": "Informe um destino.",
+      "tooLong": "O destino não pode ter mais de {{max}} caracteres."
+    },
+    "errors": {
+      "network": "Não foi possível conectar. Tente novamente.",
+      "not_found": "Não encontramos o motorista.",
+      "blocked": "A unidade está bloqueada por uma Ordem de Serviço aberta.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Personalize o idioma e o tema do aplicativo.",
+    "language": "Idioma",
+    "theme": "Tema"
+  },
+  "serviceOrder": {
+    "title": "Nova Ordem de Serviço",
+    "description": "Registre apenas um evento que impede continuar a operação normal.",
+    "fields": {
+      "driver": "Motorista",
+      "driverPlaceholder": "Selecione um motorista",
+      "unit": "Unidade afetada",
+      "unitPlaceholder": "Selecione a unidade",
+      "problem": "Tipo de problema",
+      "problemPlaceholder": "Selecione o problema"
+    },
+    "reportedBy": "Reporta: {{name}}",
+    "submit": "Criar ordem de serviço",
+    "submitting": "Criando…",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "created": "Ordem {{id}} criada. A unidade fica bloqueada até ser liberada.",
+    "validation": {
+      "driverRequired": "Selecione um motorista.",
+      "unitRequired": "Selecione a unidade afetada.",
+      "problemRequired": "Selecione o tipo de problema."
+    },
+    "errors": {
+      "network": "Não foi possível conectar. Tente novamente.",
+      "not_found": "Não encontramos o motorista.",
+      "blocked": "A unidade já está bloqueada.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  }
+}
