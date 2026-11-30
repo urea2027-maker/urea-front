@@ -18,6 +18,11 @@ Crea un bucket S3 para la web (por ejemplo `urea-front-prod`). Dos opciones habi
 
 > Las apps instaladas (PWA y Capacitor) requieren HTTPS, así que CloudFront es la opción correcta.
 
+Para crear CloudFront sobre un bucket existente usa `infra/aws/cloudfront.yml` (parámetro
+`BucketName`). Las salidas del stack son `DistributionId` (variable `CLOUDFRONT_DISTRIBUTION_ID`) y
+`SiteUrl`. Después actualiza el stack del rol (paso 2) con ese `CloudFrontDistributionId` para que
+pueda invalidar la caché.
+
 ## 2. Crear el rol de despliegue
 
 Con la plantilla `infra/aws/github-deploy-role.yml`:
