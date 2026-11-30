@@ -10,6 +10,14 @@ Parameters:
   GitHubRepo:
     Type: String
     Default: urea-front
+  GitHubOrgId:
+    Type: String
+    Default: '362846330'
+    Description: Numeric ID of the GitHub owner (used by the immutable OIDC subject claim).
+  GitHubRepoId:
+    Type: String
+    Default: '1477219931'
+    Description: Numeric ID of the GitHub repository (used by the immutable OIDC subject claim).
   GitHubBranch:
     Type: String
     Default: main
@@ -58,7 +66,10 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOrg}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}
+                # Repos with immutable subject claims send "owner@id/repo@id"; classic ones send "owner/repo".
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubOrg}@${GitHubOrgId}/${GitHubRepo}@${GitHubRepoId}:ref:refs/heads/${GitHubBranch}
+                  - !Sub repo:${GitHubOrg}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}
       Policies:
         - PolicyName: deploy-static-site
           PolicyDocument:
