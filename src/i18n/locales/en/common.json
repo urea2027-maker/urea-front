@@ -1,0 +1,28 @@
+{
+  "app": {
+    "name": "Urea"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "pt": "Português",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "actions": {
+    "logout": "Sign out"
+  },
+  "home": {
+    "greeting": "Hello, {{name}}",
+    "description": "You are signed in. The Urea dashboard will live here."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}

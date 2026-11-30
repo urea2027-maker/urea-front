@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  IAM role that GitHub Actions (urea-front) assumes through OIDC to deploy the web app to S3.
+  It does not create the bucket; it only grants access to an existing one.
+
+Parameters:
+  GitHubOrg:
+    Type: String
+    Default: urea2027-maker
+  GitHubRepo:
+    Type: String
+    Default: urea-front
+  GitHubBranch:
+    Type: String
+    Default: main
+    Description: Only this branch can assume the role.
+  BucketName:
+    Type: String
+    Description: Existing S3 bucket that hosts the web app.
+  CloudFrontDistributionId:
+    Type: String
+    Default: ''
+    Description: Optional. Enables cache invalidation after each deploy.
+  CreateOidcProvider:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Use 'false' if the account already has the GitHub OIDC provider (it can exist only once).
+
+Conditions:
+  CreateProvider: !Equals [!Ref CreateOidcProvider, 'true']
+  HasDistribution: !Not [!Equals [!Ref CloudFrontDistributionId, '']]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: urea-front-github-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - CreateProvider
+                - !Ref GitHubOidcProvider
+                - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOrg}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}
+      Policies:
+        - PolicyName: deploy-static-site
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ListBucket
+                Effect: Allow
+                Action:
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}
+              - Sid: ManageObjects
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:DeleteObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}/*
+              - !If
+                - HasDistribution
+                - Sid: InvalidateCache
+                  Effect: Allow
+                  Action: cloudfront:CreateInvalidation
+                  Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistributionId}
+                - !Ref AWS::NoValue
+
+Outputs:
+  RoleArn:
+    Description: Save this value as the repository variable AWS_ROLE_ARN
+    Value: !GetAtt DeployRole.Arn

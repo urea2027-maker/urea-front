@@ -1,0 +1,28 @@
+{
+  "app": {
+    "name": "Urea"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "pt": "Português",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
+  "actions": {
+    "logout": "Sair"
+  },
+  "home": {
+    "greeting": "Olá, {{name}}",
+    "description": "Você entrou com sucesso. Aqui ficará o painel da Urea."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  }
+}

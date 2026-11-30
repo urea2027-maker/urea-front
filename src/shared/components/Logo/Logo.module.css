@@ -1,0 +1,9 @@
+/* The source logo has its own dark background, so it is shown as a rounded badge. */
+.logo {
+  object-fit: cover;
+  object-position: 46% 50%;
+  border-radius: 28%;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 12px 32px -8px rgb(10 95 196 / 0.55);
+}
