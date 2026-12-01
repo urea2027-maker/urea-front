@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "module": "Driver Module",
+    "settings": "Settings"
+  },
+  "header": {
+    "role": "Driver",
+    "stateLabel": "Operational state",
+    "on_route": "On Route",
+    "off_route": "Off Route",
+    "arrived": "At Destination",
+    "completed": "Waiting for next trip"
+  },
+  "title": "Driver Cab",
+  "subtitle": "Your unit, your inspection and your route for today.",
+  "state": {
+    "loading": "Loading your trip…",
+    "error": "We could not load your trip data.",
+    "retry": "Retry"
+  },
+  "unit": {
+    "title": "Unit data",
+    "model": "Vehicle model",
+    "tractor": "Tractor unit no.",
+    "trailer": "Trailer / Semi-trailer no.",
+    "chipLabel": "Unit status",
+    "released": "CLEARED TO DEPART",
+    "blocked": "BLOCKED",
+    "blockedBanner": "UNIT BLOCKED"
+  },
+  "dispatch": {
+    "title": "Dispatch sheet",
+    "fields": {
+      "number": "Dispatch sheet no.",
+      "origin": "Origin",
+      "destination": "Destination",
+      "product": "Product / Cargo",
+      "issuedAt": "Issue date and time",
+      "signature": "Authorization signature"
+    },
+    "signedBy": "Digitally signed by {{name}}",
+    "signedAt": "Signed on {{date}}",
+    "signatureCode": "Verification code {{code}}"
+  },
+  "inspection": {
+    "title": "Check-in Inspection",
+    "description": "Mandatory pre-trip check before starting the trip.",
+    "status": {
+      "pending": "Pending",
+      "completed": "Completed"
+    },
+    "items": {
+      "exterior": "Exterior condition of the vehicle",
+      "tires": "Tires and pressure",
+      "fluids": "Oil and coolant levels",
+      "lights": "Lights and signals",
+      "brakes": "Brakes and steering",
+      "trailerCargo": "Trailer / cargo condition",
+      "documents": "Valid documentation"
+    },
+    "results": {
+      "conforming": "Conforming",
+      "observation": "Observation"
+    },
+    "notes": {
+      "label": "Additional observations",
+      "hint": "Describe the problem if you find any observation."
+    },
+    "complete": "Complete inspection",
+    "completing": "Saving…",
+    "openOrder": "Open Service Order",
+    "needsDescription": "Describe the problem in the additional observations to enable the Service Order.",
+    "completedSummary": "Inspection completed on {{date}}. All points conforming.",
+    "validation": {
+      "answerRequired": "Choose Conforming or Observation.",
+      "notesTooLong": "Observations cannot exceed {{max}} characters."
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find your trip.",
+      "blocked": "The unit is blocked.",
+      "invalid": "The inspection can only be completed with every point conforming.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "actions": {
+    "title": "Departure",
+    "start": "START TRIP",
+    "starting": "Starting…",
+    "openOrder": "OPEN SERVICE ORDER",
+    "orderHint": "Report a failure or problem. The unit is blocked automatically.",
+    "reasonsLabel": "Reasons why you cannot start",
+    "reasons": {
+      "inspection_pending": "Complete the inspection before leaving",
+      "open_service_order": "There is an open Service Order. Unit blocked"
+    },
+    "inProgress": "Trip in progress. Departure recorded on {{date}}.",
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find your trip.",
+      "blocked": "The unit is blocked and cannot leave.",
+      "invalid": "The trip could not be started.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "delivery": {
+    "title": "Delivery",
+    "confirmDestination": "CONFIRM DESTINATION",
+    "confirmUnload": "CONFIRM UNLOADING",
+    "destinationHint": "Enabled while the trip is in progress.",
+    "unloadHint": "Enabled once the destination is confirmed.",
+    "arrivedByDriver": "Destination confirmed on {{date}}.",
+    "arrivedByGps": "Arrival detected by GPS on {{date}}.",
+    "waiting": "Trip and unloading completed on {{date}}. You are waiting for the next trip.",
+    "confirming": "Confirming…",
+    "unloading": "Saving…",
+    "arrivalDialog": {
+      "title": "Confirm destination",
+      "description": "Do you confirm that you have arrived at {{destination}}? Unloading confirmation will be enabled.",
+      "confirm": "Yes, confirm destination",
+      "cancel": "Cancel"
+    },
+    "successDialog": {
+      "title": "Trip completed",
+      "description": "Your trip and the unloading were successful. You are waiting for the next trip.",
+      "close": "Got it"
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find your trip.",
+      "blocked": "The unit is blocked.",
+      "invalid": "This action is not available in the current state of the trip.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "map": {
+    "title": "Route map",
+    "label": "Map of the assigned route",
+    "destinationTitle": "Destination",
+    "route": "Traced route",
+    "vehicle": "Current position of the vehicle",
+    "destinationMarker": "Destination: {{name}}"
+  },
+  "speed": {
+    "title": "Speedometer",
+    "label": "Current speed",
+    "valueText": "{{value}} km/h",
+    "unit": "km/h",
+    "limit": "Limit {{limit}} km/h",
+    "withinLimit": "Within the limit",
+    "over": "Speeding! Slow down.",
+    "idle": "No trip in progress",
+    "violations_one": "{{count}} excess recorded in this trip",
+    "violations_other": "{{count}} excesses recorded in this trip",
+    "gpsUnavailable": "The GPS cannot be read. Check the location permissions."
+  },
+  "serviceOrder": {
+    "title": "Open Service Order",
+    "description": "Report a failure or problem. The unit will be blocked automatically.",
+    "fields": {
+      "unit": "Affected unit",
+      "unitPlaceholder": "Select the unit",
+      "problem": "Problem type",
+      "problemPlaceholder": "Select the problem",
+      "description": "Description of the problem"
+    },
+    "reportedBy": "Reported by: {{name}}",
+    "submit": "Open Service Order",
+    "submitting": "Opening…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "created": "Order {{id}} opened. The unit stays blocked until it is released.",
+    "validation": {
+      "unitRequired": "Select the affected unit.",
+      "problemRequired": "Select the problem type.",
+      "descriptionRequired": "Describe the problem.",
+      "descriptionTooLong": "The description cannot exceed {{max}} characters."
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find your trip.",
+      "blocked": "The unit is already blocked.",
+      "invalid": "The service order could not be opened.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  }
+}

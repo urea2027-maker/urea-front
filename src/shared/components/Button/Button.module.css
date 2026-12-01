@@ -33,6 +33,21 @@
   background: var(--color-primary-hover);
 }
 
+.success {
+  background: var(--color-success);
+  color: var(--color-on-primary);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+}
+
+.success:not(:disabled):hover,
+.danger:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+
 .ghost {
   background: transparent;
   color: var(--color-text);

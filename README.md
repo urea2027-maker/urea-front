@@ -22,7 +22,9 @@ Con el modo de autenticación simulado (por defecto) puedes entrar con cualquier
 | Mantenimiento | `maintenance@urea.com` | `/maintenance` |
 
 Copia `.env.example` a `.env.local` para cambiar la configuración (`VITE_AUTH_MODE=http` y
-`VITE_API_URL` para usar `urea-back`).
+`VITE_API_URL` para usar `urea-back`). En el módulo del conductor, `VITE_TELEMETRY_MODE=gps` lee la
+posición y la velocidad reales del dispositivo; por defecto un simulador recorre la ruta y supera
+los 80 km/h de vez en cuando para ver la alerta.
 
 ## Scripts
 

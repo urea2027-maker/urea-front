@@ -6,7 +6,7 @@ import {
   type Driver,
   type ServiceOrder,
 } from '@/features/fleet';
-import { formatDateTime } from '../format';
+import { formatDateTime } from '@/shared/lib/format';
 import { DestinationForm } from './DestinationForm';
 import { StatusBadge } from './StatusBadge';
 import styles from './DriverCard.module.css';
@@ -95,6 +95,12 @@ export function DriverCard({ driver, orders, onClose }: DriverCardProps) {
                     <dt>{t('card.order.problem')}</dt>
                     <dd>{tf(`problem.${order.problem}`)}</dd>
                   </div>
+                  {order.description && (
+                    <div>
+                      <dt>{t('card.order.description')}</dt>
+                      <dd>{order.description}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt>{t('card.order.reportedAt')}</dt>
                     <dd>{formatDateTime(order.reportedAt, i18n.language)}</dd>

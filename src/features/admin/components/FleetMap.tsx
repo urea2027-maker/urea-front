@@ -3,43 +3,18 @@ import { useTranslation } from 'react-i18next';
 import {
   operationalStatus,
   type Driver,
-  type GeoPoint,
   type OperationalStatus,
   type ServiceOrder,
 } from '@/features/fleet';
+import { boundsOf, project } from '@/shared/lib/geo';
 import { StatusBadge } from './StatusBadge';
 import styles from './FleetMap.module.css';
 
 const STATUSES: OperationalStatus[] = ['on_route', 'stopped_os', 'stopped_temp', 'unassigned'];
-const MIN_SPAN = 0.2; // degrees; keeps a single driver from filling the whole map
-const PADDING = 0.15;
-
-interface Bounds {
-  minLat: number;
-  maxLat: number;
-  minLng: number;
-  maxLng: number;
-}
-
-/** Bounds that fit every driver (not only the visible ones), so filtering never moves the map. */
-function boundsOf(points: GeoPoint[]): Bounds {
-  const lats = points.map((p) => p.lat);
-  const lngs = points.map((p) => p.lng);
-  const grow = (min: number, max: number): [number, number] => {
-    const pad = Math.max((max - min) * PADDING, (MIN_SPAN - (max - min)) / 2, 0);
-    return [min - pad, max + pad];
-  };
-  const [minLat, maxLat] = grow(Math.min(...lats), Math.max(...lats));
-  const [minLng, maxLng] = grow(Math.min(...lngs), Math.max(...lngs));
-  return { minLat, maxLat, minLng, maxLng };
-}
-
-/** Position in percent inside the map box. */
-function project({ lat, lng }: GeoPoint, b: Bounds) {
-  return {
-    left: `${((lng - b.minLng) / (b.maxLng - b.minLng)) * 100}%`,
-    top: `${((b.maxLat - lat) / (b.maxLat - b.minLat)) * 100}%`,
-  };
+/** Position of a marker inside the map box, in percent. */
+function place(point: Driver['position'], bounds: ReturnType<typeof boundsOf>) {
+  const { x, y } = project(point, bounds);
+  return { left: `${x}%`, top: `${y}%` };
 }
 
 interface FleetMapProps {
@@ -57,6 +32,7 @@ export function FleetMap({ drivers, hiddenIds, orders, selectedId, onSelect }: F
   const { t } = useTranslation('admin');
   const { t: tf } = useTranslation('fleet');
 
+  // Bounds fit every driver (not only the visible ones), so filtering never moves the map.
   const bounds = useMemo(
     () => (drivers.length ? boundsOf(drivers.map((d) => d.position)) : null),
     [drivers],
@@ -95,7 +71,7 @@ export function FleetMap({ drivers, hiddenIds, orders, selectedId, onSelect }: F
                 type="button"
                 className={styles.marker}
                 data-status={status}
-                style={project(d.position, bounds)}
+                style={place(d.position, bounds)}
                 aria-label={t('map.marker', { name: d.name, status: tf(`status.${status}`) })}
                 aria-pressed={d.id === selectedId}
                 onClick={() => onSelect(d.id)}

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { AdminRoutes } from '@/features/admin';
+import { DriverRoutes } from '@/features/driver';
 import {
   LoginPage,
   ProtectedRoute,
@@ -24,7 +25,10 @@ export function AppRoutes() {
         <Route element={<RoleRoute role="admin" />}>
           <Route path={`${ROLE_HOME_PATH.admin}/*`} element={<AdminRoutes />} />
         </Route>
-        {ROLES.filter((role) => role !== 'admin').map((role) => (
+        <Route element={<RoleRoute role="driver" />}>
+          <Route path={`${ROLE_HOME_PATH.driver}/*`} element={<DriverRoutes />} />
+        </Route>
+        {ROLES.filter((role) => role !== 'admin' && role !== 'driver').map((role) => (
           <Route key={role} element={<RoleRoute role={role} />}>
             <Route path={ROLE_HOME_PATH[role]} element={<PanelPage role={role} />} />
           </Route>

@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "label": "Navegação principal",
+    "module": "Módulo Motorista",
+    "settings": "Configurações"
+  },
+  "header": {
+    "role": "Motorista",
+    "stateLabel": "Estado operacional",
+    "on_route": "Em Rota",
+    "off_route": "Fora de Rota",
+    "arrived": "No Destino",
+    "completed": "Aguardando próxima viagem"
+  },
+  "title": "Cabine do Motorista",
+  "subtitle": "Sua unidade, sua inspeção e sua rota de hoje.",
+  "state": {
+    "loading": "Carregando sua viagem…",
+    "error": "Não conseguimos carregar os dados da sua viagem.",
+    "retry": "Tentar novamente"
+  },
+  "unit": {
+    "title": "Dados da unidade",
+    "model": "Modelo do veículo",
+    "tractor": "Nº Cavalo mecânico",
+    "trailer": "Nº Carreta / Semirreboque",
+    "chipLabel": "Estado da unidade",
+    "released": "LIBERADA PARA PARTIR",
+    "blocked": "BLOQUEADA",
+    "blockedBanner": "UNIDADE BLOQUEADA"
+  },
+  "dispatch": {
+    "title": "Folha de despacho",
+    "fields": {
+      "number": "Nº Folha de despacho",
+      "origin": "Origem",
+      "destination": "Destino",
+      "product": "Produto / Carga",
+      "issuedAt": "Data e hora de emissão",
+      "signature": "Assinatura de autorização"
+    },
+    "signedBy": "Assinado digitalmente por {{name}}",
+    "signedAt": "Assinado em {{date}}",
+    "signatureCode": "Código de verificação {{code}}"
+  },
+  "inspection": {
+    "title": "Inspeção Check-in",
+    "description": "Verificação pré-operacional obrigatória antes de iniciar a viagem.",
+    "status": {
+      "pending": "Pendente",
+      "completed": "Concluída"
+    },
+    "items": {
+      "exterior": "Estado exterior do veículo",
+      "tires": "Pneus e pressão",
+      "fluids": "Níveis de óleo e arrefecimento",
+      "lights": "Luzes e sinais",
+      "brakes": "Freios e direção",
+      "trailerCargo": "Estado da carreta / carga",
+      "documents": "Documentação em dia"
+    },
+    "results": {
+      "conforming": "Conforme",
+      "observation": "Observação"
+    },
+    "notes": {
+      "label": "Observações adicionais",
+      "hint": "Descreva o problema se encontrar alguma observação."
+    },
+    "complete": "Concluir inspeção",
+    "completing": "Salvando…",
+    "openOrder": "Abrir Ordem de Serviço",
+    "needsDescription": "Descreva o problema nas observações adicionais para habilitar a Ordem de Serviço.",
+    "completedSummary": "Inspeção concluída em {{date}}. Todos os pontos conformes.",
+    "validation": {
+      "answerRequired": "Escolha Conforme ou Observação.",
+      "notesTooLong": "As observações não podem passar de {{max}} caracteres."
+    },
+    "errors": {
+      "network": "Não conseguimos conectar. Tente novamente.",
+      "not_found": "Não encontramos sua viagem.",
+      "blocked": "A unidade está bloqueada.",
+      "invalid": "A inspeção só pode ser concluída com todos os pontos conformes.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  },
+  "actions": {
+    "title": "Saída",
+    "start": "INICIAR PERCURSO",
+    "starting": "Iniciando…",
+    "openOrder": "ABRIR ORDEM DE SERVIÇO",
+    "orderHint": "Reporte uma falha ou problema. A unidade é bloqueada automaticamente.",
+    "reasonsLabel": "Motivos pelos quais você não pode iniciar",
+    "reasons": {
+      "inspection_pending": "Conclua a inspeção antes de sair",
+      "open_service_order": "Existe uma Ordem de Serviço aberta. Unidade bloqueada"
+    },
+    "inProgress": "Percurso em andamento. Saída registrada em {{date}}.",
+    "errors": {
+      "network": "Não conseguimos conectar. Tente novamente.",
+      "not_found": "Não encontramos sua viagem.",
+      "blocked": "A unidade está bloqueada e não pode sair.",
+      "invalid": "Não foi possível iniciar o percurso.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  },
+  "delivery": {
+    "title": "Entrega",
+    "confirmDestination": "CONFIRMAR DESTINO",
+    "confirmUnload": "CONFIRMAR DESCARGA",
+    "destinationHint": "Habilita quando o percurso está em andamento.",
+    "unloadHint": "Habilita ao confirmar o destino.",
+    "arrivedByDriver": "Destino confirmado em {{date}}.",
+    "arrivedByGps": "Chegada detectada por GPS em {{date}}.",
+    "waiting": "Viagem e descarga concluídas em {{date}}. Você aguarda a próxima viagem.",
+    "confirming": "Confirmando…",
+    "unloading": "Registrando…",
+    "arrivalDialog": {
+      "title": "Confirmar destino",
+      "description": "Você confirma que chegou a {{destination}}? A confirmação de descarga será habilitada.",
+      "confirm": "Sim, confirmar destino",
+      "cancel": "Cancelar"
+    },
+    "successDialog": {
+      "title": "Viagem concluída",
+      "description": "Sua viagem e a descarga foram concluídas com sucesso. Você aguarda a próxima viagem.",
+      "close": "Entendi"
+    },
+    "errors": {
+      "network": "Não conseguimos conectar. Tente novamente.",
+      "not_found": "Não encontramos sua viagem.",
+      "blocked": "A unidade está bloqueada.",
+      "invalid": "Esta ação não está disponível no estado atual da viagem.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  },
+  "map": {
+    "title": "Mapa da rota",
+    "label": "Mapa da rota atribuída",
+    "destinationTitle": "Destino",
+    "route": "Rota traçada",
+    "vehicle": "Posição atual do veículo",
+    "destinationMarker": "Destino: {{name}}"
+  },
+  "speed": {
+    "title": "Velocímetro",
+    "label": "Velocidade atual",
+    "valueText": "{{value}} km/h",
+    "unit": "km/h",
+    "limit": "Limite {{limit}} km/h",
+    "withinLimit": "Dentro do limite",
+    "over": "Excesso de velocidade! Reduza a velocidade.",
+    "idle": "Nenhum percurso em andamento",
+    "violations_one": "{{count}} excesso registrado neste percurso",
+    "violations_other": "{{count}} excessos registrados neste percurso",
+    "gpsUnavailable": "Não é possível ler o GPS. Verifique as permissões de localização."
+  },
+  "serviceOrder": {
+    "title": "Abrir Ordem de Serviço",
+    "description": "Reporte uma falha ou problema. A unidade será bloqueada automaticamente.",
+    "fields": {
+      "unit": "Unidade afetada",
+      "unitPlaceholder": "Selecione a unidade",
+      "problem": "Tipo de problema",
+      "problemPlaceholder": "Selecione o problema",
+      "description": "Descrição do problema"
+    },
+    "reportedBy": "Reportado por: {{name}}",
+    "submit": "Abrir Ordem de Serviço",
+    "submitting": "Abrindo…",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "created": "Ordem {{id}} aberta. A unidade fica bloqueada até ser liberada.",
+    "validation": {
+      "unitRequired": "Selecione a unidade afetada.",
+      "problemRequired": "Selecione o tipo de problema.",
+      "descriptionRequired": "Descreva o problema.",
+      "descriptionTooLong": "A descrição não pode passar de {{max}} caracteres."
+    },
+    "errors": {
+      "network": "Não conseguimos conectar. Tente novamente.",
+      "not_found": "Não encontramos sua viagem.",
+      "blocked": "A unidade já está bloqueada.",
+      "invalid": "Não foi possível abrir a ordem de serviço.",
+      "unknown": "Algo deu errado. Tente novamente."
+    }
+  }
+}

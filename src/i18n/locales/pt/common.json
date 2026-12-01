@@ -24,10 +24,6 @@
     "greeting": "Olá, {{name}}"
   },
   "panels": {
-    "driver": {
-      "title": "Painel do motorista",
-      "description": "Você entrou como motorista. Aqui ficará o painel do motorista da Urea."
-    },
     "maintenance": {
       "title": "Painel de manutenção",
       "description": "Você entrou como equipe de manutenção. Aqui ficará o painel de manutenção da Urea."
@@ -36,5 +32,11 @@
   "notFound": {
     "title": "Página não encontrada",
     "back": "Voltar ao início"
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Personalize o idioma e o tema do aplicativo.",
+    "language": "Idioma",
+    "theme": "Tema"
   }
 }

@@ -24,10 +24,6 @@
     "greeting": "Hello, {{name}}"
   },
   "panels": {
-    "driver": {
-      "title": "Driver panel",
-      "description": "You are signed in as a driver. The Urea driver panel will live here."
-    },
     "maintenance": {
       "title": "Maintenance panel",
       "description": "You are signed in as maintenance staff. The Urea maintenance panel will live here."
@@ -36,5 +32,11 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Customize the language and theme of the app.",
+    "language": "Language",
+    "theme": "Theme"
   }
 }

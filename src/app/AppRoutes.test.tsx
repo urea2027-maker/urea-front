@@ -1,21 +1,20 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppRoutes } from '@/app/AppRoutes';
+import type { Role } from '@/features/auth';
 import { MOCK_PASSWORD, MOCK_USERS } from '@/features/auth/services/mockAuthService';
 import { sessionStore } from '@/features/auth/state/sessionStore';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
-const PANEL_TITLES = {
-  admin: 'Control Panel',
-  driver: 'Driver panel',
-  maintenance: 'Maintenance panel',
-} as const;
+/** Admin and driver have their own module (an h1); maintenance still gets a placeholder panel. */
+const MODULE_TITLES = { admin: 'Control Panel', driver: 'Driver Cab' } as const;
 
-/** The admin has its own Control Panel page; the other roles get a placeholder panel. */
-const expectPanelOf = (role: keyof typeof PANEL_TITLES) =>
-  role === 'admin'
-    ? expect(screen.getByRole('heading', { level: 1, name: 'Control Panel' })).toBeInTheDocument()
-    : expect(screen.getByText(PANEL_TITLES[role])).toBeInTheDocument();
+const expectPanelOf = (role: Role) =>
+  role === 'maintenance'
+    ? expect(screen.getByText('Maintenance panel')).toBeInTheDocument()
+    : expect(
+        screen.getByRole('heading', { level: 1, name: MODULE_TITLES[role] }),
+      ).toBeInTheDocument();
 
 describe('routing and auth flow', () => {
   it('redirects anonymous users from / to the login page', () => {
@@ -43,14 +42,13 @@ describe('routing and auth flow', () => {
       await user.type(screen.getByLabelText('Password'), MOCK_PASSWORD);
       await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-      if (role === 'admin') {
+      if (role === 'maintenance') {
+        expect(await screen.findByRole('heading', { name: `Hello, ${name}` })).toBeInTheDocument();
+      } else {
         expect(
-          await screen.findByRole('heading', { level: 1, name: 'Control Panel' }),
+          await screen.findByRole('heading', { level: 1, name: MODULE_TITLES[role] }),
         ).toBeInTheDocument();
         expect(screen.getByText(name)).toBeInTheDocument();
-      } else {
-        expect(await screen.findByRole('heading', { name: `Hello, ${name}` })).toBeInTheDocument();
-        expectPanelOf(role);
       }
 
       await user.click(screen.getByRole('button', { name: 'Sign out' }));

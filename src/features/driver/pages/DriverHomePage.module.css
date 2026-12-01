@@ -1,0 +1,71 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.subtitle,
+.message {
+  color: var(--color-text-muted);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/*
+ * Two columns on a wide screen: the map with the speedometer right below it, and the controls
+ * (departure, delivery, inspection, dispatch sheet). On a narrow screen they stack in that order.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'unit'
+    'controls'
+    'live';
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.unit {
+  grid-area: unit;
+}
+
+.controls {
+  grid-area: controls;
+}
+
+.live {
+  grid-area: live;
+}
+
+.controls,
+.live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      'unit unit'
+      'live controls';
+  }
+}

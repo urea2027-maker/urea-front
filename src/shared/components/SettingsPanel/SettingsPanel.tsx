@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher, ThemeToggle } from '@/shared/components';
-import styles from './SettingsPage.module.css';
+import { LanguageSwitcher } from '../LanguageSwitcher/LanguageSwitcher';
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
+import styles from './SettingsPanel.module.css';
 
-/** Language and theme, moved out of the header into their own menu entry. */
-export function SettingsPage() {
-  const { t } = useTranslation('admin');
+/** Settings page shared by every role module: language and theme. */
+export function SettingsPanel() {
+  const { t } = useTranslation();
 
   return (
     <div className={styles.page}>

@@ -79,6 +79,7 @@
     "order": {
       "unit": "Affected unit",
       "problem": "Problem",
+      "description": "Description",
       "reportedAt": "Reported",
       "reportedBy": "Reported by",
       "status": "Status"
@@ -104,12 +105,6 @@
       "blocked": "The unit is blocked by an open Service Order.",
       "unknown": "Something went wrong. Please try again."
     }
-  },
-  "settings": {
-    "title": "Settings",
-    "subtitle": "Customize the language and theme of the app.",
-    "language": "Language",
-    "theme": "Theme"
   },
   "serviceOrder": {
     "title": "New Service Order",

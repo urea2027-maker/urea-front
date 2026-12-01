@@ -79,6 +79,7 @@
     "order": {
       "unit": "Unidade afetada",
       "problem": "Problema",
+      "description": "Descrição",
       "reportedAt": "Reportada em",
       "reportedBy": "Reportada por",
       "status": "Estado"
@@ -104,12 +105,6 @@
       "blocked": "A unidade está bloqueada por uma Ordem de Serviço aberta.",
       "unknown": "Algo deu errado. Tente novamente."
     }
-  },
-  "settings": {
-    "title": "Configurações",
-    "subtitle": "Personalize o idioma e o tema do aplicativo.",
-    "language": "Idioma",
-    "theme": "Tema"
   },
   "serviceOrder": {
     "title": "Nova Ordem de Serviço",

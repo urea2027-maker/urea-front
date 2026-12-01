@@ -1,3 +1,7 @@
+import type { GeoPoint } from '@/shared/lib/geo';
+
+export type { GeoPoint };
+
 export type PreoperationalStatus = 'completed' | 'pending' | 'not_done';
 
 /** Derived, never stored: see `operationalStatus` in `status.ts`. */
@@ -9,11 +13,6 @@ export type ProblemType = 'mechanical' | 'trailer' | 'documentation' | 'other';
 
 /** `released` closes the order; every earlier step still keeps the unit blocked. */
 export type ServiceOrderStatus = 'pending' | 'in_progress' | 'resolved' | 'released';
-
-export interface GeoPoint {
-  lat: number;
-  lng: number;
-}
 
 export interface Vehicle {
   plate: string;
@@ -43,6 +42,8 @@ export interface ServiceOrder {
   reportedAt: string;
   reportedBy: string;
   status: ServiceOrderStatus;
+  /** What the reporter wrote about the problem; the driver always writes one, the admin may not. */
+  description?: string;
 }
 
 export interface FleetSnapshot {
