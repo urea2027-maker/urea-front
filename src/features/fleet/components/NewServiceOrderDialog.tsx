@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Driver } from '@/features/fleet';
 import { Dialog } from '@/shared/components';
+import type { Driver } from '../types';
 import { NewServiceOrderForm } from './NewServiceOrderForm';
 
 interface NewServiceOrderDialogProps {
@@ -9,8 +9,9 @@ interface NewServiceOrderDialogProps {
   onClose: () => void;
 }
 
+/** Form to register an incident by hand; shared by the admin and maintenance modules. */
 export function NewServiceOrderDialog({ open, drivers, onClose }: NewServiceOrderDialogProps) {
-  const { t } = useTranslation('admin');
+  const { t } = useTranslation('fleet');
 
   return (
     <Dialog

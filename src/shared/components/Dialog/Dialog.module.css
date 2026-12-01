@@ -24,3 +24,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+.large {
+  width: min(52rem, calc(100vw - 2 * var(--space-4)));
+}

@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "label": "Navegación principal",
+    "module": "Mantenimiento",
+    "settings": "Configuración"
+  },
+  "header": {
+    "title": "MANTENIMIENTO"
+  },
+  "title": "Órdenes de Servicio",
+  "subtitle": "Flota {{company}}",
+  "actions": {
+    "open": "ABRIR ORDEN DE SERVICIO"
+  },
+  "search": {
+    "label": "Buscar",
+    "placeholder": "Conductor, Nº de caballo o Nº de carreta"
+  },
+  "state": {
+    "loading": "Cargando órdenes de servicio…",
+    "error": "No pudimos cargar los datos de la flota.",
+    "retry": "Reintentar"
+  },
+  "map": {
+    "title": "Unidades con OS abierta",
+    "description": "Cada marcador rojo es una unidad detenida por una orden abierta.",
+    "label": "Mapa de unidades con orden de servicio abierta",
+    "marker": "{{name}}: orden {{id}}",
+    "empty": "No hay unidades con una Orden de Servicio abierta.",
+    "noResults": "Ninguna unidad coincide con la búsqueda.",
+    "placeholder": "Selecciona un marcador para ver sus datos.",
+    "selected": "Unidad seleccionada",
+    "fields": {
+      "driver": "Conductor",
+      "unit": "Unidad",
+      "reason": "Motivo de la falla",
+      "location": "Ubicación actual"
+    }
+  },
+  "list": {
+    "title": "Órdenes de Servicio abiertas",
+    "empty": "No hay órdenes de servicio abiertas.",
+    "noResults": "Ninguna orden coincide con la búsqueda.",
+    "columns": {
+      "id": "Nº OS",
+      "openedAt": "Apertura",
+      "driver": "Conductor",
+      "unit": "Unidad",
+      "reason": "Motivo",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "open": "Ver ficha",
+    "openAria": "Ver ficha de la orden {{id}}"
+  },
+  "sheet": {
+    "title": "Orden de Servicio {{id}}",
+    "close": "Cerrar ficha",
+    "general": "Información general",
+    "driverNotes": "Descripción del conductor",
+    "opening": "Evidencia fotográfica de apertura",
+    "openingPhoto": "Foto de la falla",
+    "repair": "Registro de reparación y cierre",
+    "closed": "Reparación registrada",
+    "closingNotes": "Trabajo realizado",
+    "closingPhoto": "Foto de la reparación",
+    "releasedAt": "Liberada"
+  },
+  "release": {
+    "notes": "Descripción del trabajo realizado",
+    "photo": "Foto de la unidad reparada (opcional)",
+    "takePhoto": "Tomar foto de reparación",
+    "submit": "CONCLUIR Y LIBERAR UNIDAD",
+    "submitting": "Liberando…",
+    "done": "Unidad liberada. Se notificó al conductor y al administrador.",
+    "validation": {
+      "notesRequired": "Describe el trabajo realizado.",
+      "notesTooLong": "La descripción no puede superar {{max}} caracteres."
+    },
+    "errors": {
+      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
+      "not_found": "No encontramos la orden de servicio.",
+      "blocked": "La unidad está bloqueada.",
+      "invalid": "La orden ya no está abierta.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
+  }
+}

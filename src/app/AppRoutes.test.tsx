@@ -6,15 +6,15 @@ import { MOCK_PASSWORD, MOCK_USERS } from '@/features/auth/services/mockAuthServ
 import { sessionStore } from '@/features/auth/state/sessionStore';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
-/** Admin and driver have their own module (an h1); maintenance still gets a placeholder panel. */
-const MODULE_TITLES = { admin: 'Control Panel', driver: 'Driver Cab' } as const;
+/** Every role has its own module, each with its own h1. */
+const MODULE_TITLES = {
+  admin: 'Control Panel',
+  driver: 'Driver Cab',
+  maintenance: 'Service Orders',
+} as const;
 
 const expectPanelOf = (role: Role) =>
-  role === 'maintenance'
-    ? expect(screen.getByText('Maintenance panel')).toBeInTheDocument()
-    : expect(
-        screen.getByRole('heading', { level: 1, name: MODULE_TITLES[role] }),
-      ).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: MODULE_TITLES[role] })).toBeInTheDocument();
 
 describe('routing and auth flow', () => {
   it('redirects anonymous users from / to the login page', () => {
@@ -42,14 +42,10 @@ describe('routing and auth flow', () => {
       await user.type(screen.getByLabelText('Password'), MOCK_PASSWORD);
       await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-      if (role === 'maintenance') {
-        expect(await screen.findByRole('heading', { name: `Hello, ${name}` })).toBeInTheDocument();
-      } else {
-        expect(
-          await screen.findByRole('heading', { level: 1, name: MODULE_TITLES[role] }),
-        ).toBeInTheDocument();
-        expect(screen.getByText(name)).toBeInTheDocument();
-      }
+      expect(
+        await screen.findByRole('heading', { level: 1, name: MODULE_TITLES[role] }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(name)).toBeInTheDocument();
 
       await user.click(screen.getByRole('button', { name: 'Sign out' }));
       expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();

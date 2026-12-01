@@ -103,36 +103,39 @@
       "network": "Não foi possível conectar. Tente novamente.",
       "not_found": "Não encontramos o motorista.",
       "blocked": "A unidade está bloqueada por uma Ordem de Serviço aberta.",
-      "unknown": "Algo deu errado. Tente novamente."
+      "unknown": "Algo deu errado. Tente novamente.",
+      "invalid": "A ordem não está mais aberta."
     }
   },
-  "serviceOrder": {
-    "title": "Nova Ordem de Serviço",
-    "description": "Registre apenas um evento que impede continuar a operação normal.",
-    "fields": {
+  "orders": {
+    "title": "Ordens de Serviço",
+    "hint": "Todas as ordens, abertas e liberadas, da mais recente à mais antiga.",
+    "empty": "Não há ordens de serviço.",
+    "columns": {
+      "id": "Nº OS",
+      "reportedAt": "Reportada",
       "driver": "Motorista",
-      "driverPlaceholder": "Selecione um motorista",
-      "unit": "Unidade afetada",
-      "unitPlaceholder": "Selecione a unidade",
-      "problem": "Tipo de problema",
-      "problemPlaceholder": "Selecione o problema"
+      "unit": "Unidade",
+      "problem": "Motivo",
+      "status": "Status",
+      "actions": "Ações"
     },
-    "reportedBy": "Reporta: {{name}}",
-    "submit": "Criar ordem de serviço",
-    "submitting": "Criando…",
-    "cancel": "Cancelar",
-    "close": "Fechar",
-    "created": "Ordem {{id}} criada. A unidade fica bloqueada até ser liberada.",
-    "validation": {
-      "driverRequired": "Selecione um motorista.",
-      "unitRequired": "Selecione a unidade afetada.",
-      "problemRequired": "Selecione o tipo de problema."
-    },
-    "errors": {
-      "network": "Não foi possível conectar. Tente novamente.",
-      "not_found": "Não encontramos o motorista.",
-      "blocked": "A unidade já está bloqueada.",
-      "unknown": "Algo deu errado. Tente novamente."
-    }
+    "view": "Ver detalhe",
+    "viewAria": "Ver detalhe de {{id}}"
+  },
+  "detail": {
+    "title": "Ordem de Serviço {{id}}",
+    "photos": "Evidência fotográfica",
+    "openingPhoto": "Foto de abertura",
+    "closingPhoto": "Foto de encerramento",
+    "observations": "Observações",
+    "driverNotes": "Motorista (abertura)",
+    "technicianNotes": "Técnico (encerramento)",
+    "noNotes": "Sem observações.",
+    "dates": "Datas",
+    "reportedAt": "Hora do reporte",
+    "releasedAt": "Hora da liberação",
+    "notReleased": "Ainda não liberada",
+    "close": "Fechar"
   }
 }

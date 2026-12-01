@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { Driver, FleetSnapshot, NewServiceOrder, ServiceOrder } from '../types';
+import type { Driver, FleetSnapshot, NewServiceOrder, ReleaseInput, ServiceOrder } from '../types';
 
 export type FleetState =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; fleet: FleetSnapshot };
@@ -11,6 +11,8 @@ export interface FleetContextValue {
   assignDestination: (driverId: string, destination: string) => Promise<Driver>;
   /** Rejects with a `FleetError`; on success the new order is already part of `state`. */
   createServiceOrder: (input: NewServiceOrder) => Promise<ServiceOrder>;
+  /** Rejects with a `FleetError`; on success the order in `state` is already released. */
+  releaseServiceOrder: (orderId: string, input: ReleaseInput) => Promise<ServiceOrder>;
 }
 
 export const FleetContext = createContext<FleetContextValue | null>(null);

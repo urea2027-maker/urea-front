@@ -7,6 +7,7 @@ export { CompanyLogo } from './CompanyLogo/CompanyLogo';
 export { Dialog } from './Dialog/Dialog';
 export {
   AlertIcon,
+  CameraIcon,
   ChatIcon,
   CheckCircleIcon,
   ClipboardIcon,
@@ -14,17 +15,23 @@ export {
   EyeIcon,
   EyeOffIcon,
   FileTextIcon,
+  ImageIcon,
   LockIcon,
   LogoutIcon,
   MapPinIcon,
   PackageIcon,
   PlayIcon,
+  SearchIcon,
   SettingsIcon,
+  TrashIcon,
   TruckIcon,
   UserIcon,
+  WrenchIcon,
 } from './icons';
 export { LanguageSwitcher } from './LanguageSwitcher/LanguageSwitcher';
 export { Logo } from './Logo/Logo';
+export { PhotoEvidence } from './PhotoEvidence/PhotoEvidence';
+export { PhotoField } from './PhotoField/PhotoField';
 export { PoweredBy } from './PoweredBy/PoweredBy';
 export { SelectField } from './SelectField/SelectField';
 export { SettingsPanel } from './SettingsPanel/SettingsPanel';

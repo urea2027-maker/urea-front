@@ -61,6 +61,7 @@ export function createMockDriverService({
         unit: input.unit,
         problem: input.problem,
         description: input.description.trim(),
+        ...(input.openingPhoto && { openingPhoto: input.openingPhoto }),
         reportedAt: new Date().toISOString(),
         reportedBy: input.reportedBy,
         status: 'pending',

@@ -103,36 +103,39 @@
       "network": "We could not connect. Please try again.",
       "not_found": "We could not find the driver.",
       "blocked": "The unit is blocked by an open Service Order.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "invalid": "The order is no longer open."
     }
   },
-  "serviceOrder": {
-    "title": "New Service Order",
-    "description": "Register only an event that prevents the normal operation from continuing.",
-    "fields": {
+  "orders": {
+    "title": "Service Orders",
+    "hint": "Every order, open and released, from newest to oldest.",
+    "empty": "There are no service orders.",
+    "columns": {
+      "id": "SO No.",
+      "reportedAt": "Reported",
       "driver": "Driver",
-      "driverPlaceholder": "Select a driver",
-      "unit": "Affected unit",
-      "unitPlaceholder": "Select the unit",
-      "problem": "Problem type",
-      "problemPlaceholder": "Select the problem"
+      "unit": "Unit",
+      "problem": "Reason",
+      "status": "Status",
+      "actions": "Actions"
     },
-    "reportedBy": "Reported by: {{name}}",
-    "submit": "Create service order",
-    "submitting": "Creating…",
-    "cancel": "Cancel",
-    "close": "Close",
-    "created": "Order {{id}} created. The unit stays blocked until it is released.",
-    "validation": {
-      "driverRequired": "Select a driver.",
-      "unitRequired": "Select the affected unit.",
-      "problemRequired": "Select the problem type."
-    },
-    "errors": {
-      "network": "We could not connect. Please try again.",
-      "not_found": "We could not find the driver.",
-      "blocked": "The unit is already blocked.",
-      "unknown": "Something went wrong. Please try again."
-    }
+    "view": "View detail",
+    "viewAria": "View detail of {{id}}"
+  },
+  "detail": {
+    "title": "Service Order {{id}}",
+    "photos": "Photo evidence",
+    "openingPhoto": "Opening photo",
+    "closingPhoto": "Closing photo",
+    "observations": "Observations",
+    "driverNotes": "Driver (opening)",
+    "technicianNotes": "Technician (closing)",
+    "noNotes": "No observations.",
+    "dates": "Dates",
+    "reportedAt": "Reported at",
+    "releasedAt": "Released at",
+    "notReleased": "Not released yet",
+    "close": "Close"
   }
 }

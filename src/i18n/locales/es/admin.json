@@ -103,36 +103,39 @@
       "network": "No pudimos conectarnos. Inténtalo de nuevo.",
       "not_found": "No encontramos al conductor.",
       "blocked": "La unidad está bloqueada por una Orden de Servicio abierta.",
-      "unknown": "Algo salió mal. Inténtalo de nuevo."
+      "unknown": "Algo salió mal. Inténtalo de nuevo.",
+      "invalid": "La orden ya no está abierta."
     }
   },
-  "serviceOrder": {
-    "title": "Nueva Orden de Servicio",
-    "description": "Registra solo un evento que impide continuar con la operación normal.",
-    "fields": {
+  "orders": {
+    "title": "Órdenes de Servicio",
+    "hint": "Todas las órdenes, abiertas y liberadas, de la más reciente a la más antigua.",
+    "empty": "No hay órdenes de servicio.",
+    "columns": {
+      "id": "Nº OS",
+      "reportedAt": "Reportada",
       "driver": "Conductor",
-      "driverPlaceholder": "Selecciona un conductor",
-      "unit": "Unidad afectada",
-      "unitPlaceholder": "Selecciona la unidad",
-      "problem": "Tipo de problema",
-      "problemPlaceholder": "Selecciona el problema"
+      "unit": "Unidad",
+      "problem": "Motivo",
+      "status": "Estado",
+      "actions": "Acciones"
     },
-    "reportedBy": "Reporta: {{name}}",
-    "submit": "Crear orden de servicio",
-    "submitting": "Creando…",
-    "cancel": "Cancelar",
-    "close": "Cerrar",
-    "created": "Orden {{id}} creada. La unidad queda bloqueada hasta que sea liberada.",
-    "validation": {
-      "driverRequired": "Selecciona un conductor.",
-      "unitRequired": "Selecciona la unidad afectada.",
-      "problemRequired": "Selecciona el tipo de problema."
-    },
-    "errors": {
-      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
-      "not_found": "No encontramos al conductor.",
-      "blocked": "La unidad ya está bloqueada.",
-      "unknown": "Algo salió mal. Inténtalo de nuevo."
-    }
+    "view": "Ver detalle",
+    "viewAria": "Ver detalle de {{id}}"
+  },
+  "detail": {
+    "title": "Orden de Servicio {{id}}",
+    "photos": "Evidencia fotográfica",
+    "openingPhoto": "Foto de apertura",
+    "closingPhoto": "Foto de cierre",
+    "observations": "Observaciones",
+    "driverNotes": "Conductor (apertura)",
+    "technicianNotes": "Técnico (cierre)",
+    "noNotes": "Sin observaciones.",
+    "dates": "Fechas",
+    "reportedAt": "Hora de reporte",
+    "releasedAt": "Hora de liberación",
+    "notReleased": "Aún no liberada",
+    "close": "Cerrar"
   }
 }

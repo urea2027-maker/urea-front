@@ -75,6 +75,40 @@ describe('New Service Order', () => {
     expect(within(card).getByLabelText('Assign destination')).toBeDisabled();
   });
 
+  it('attaches an optional photo, with preview and removal, as the opening photo', async () => {
+    const { user, dialog, service } = await openDialog();
+    const image = new File([new Uint8Array(4)], 'fail.png', { type: 'image/png' });
+    expect(within(dialog).getByText('No photo attached')).toBeInTheDocument();
+
+    const gallery = within(dialog).getByLabelText('Choose from gallery', { selector: 'input' });
+    await user.upload(gallery, image);
+    await within(dialog).findByRole('img', { name: 'Preview of the attached photo' });
+    await user.click(within(dialog).getByRole('button', { name: 'Remove photo' }));
+    expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
+
+    await user.upload(
+      within(dialog).getByLabelText('Take photo of the failure', { selector: 'input' }),
+      image,
+    );
+    await within(dialog).findByRole('img', { name: 'Preview of the attached photo' });
+    await fill(user, dialog);
+    await user.click(within(dialog).getByRole('button', { name: 'Create service order' }));
+    await within(dialog).findByRole('status');
+
+    const orders = (await service.getFleet('white-martins')).serviceOrders;
+    expect(orders.at(-1)!.openingPhoto).toMatch(/^data:image\/png;base64,/);
+  });
+
+  it('creates the order without a photo when none is attached', async () => {
+    const { user, dialog, service } = await openDialog();
+    await fill(user, dialog);
+    await user.click(within(dialog).getByRole('button', { name: 'Create service order' }));
+    await within(dialog).findByRole('status');
+
+    const orders = (await service.getFleet('white-martins')).serviceOrders;
+    expect(orders.at(-1)!.openingPhoto).toBeUndefined();
+  });
+
   it('closes without creating anything when cancelled', async () => {
     const { user, dialog, service } = await openDialog();
     const create = vi.spyOn(service, 'createServiceOrder');

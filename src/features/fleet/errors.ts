@@ -1,4 +1,4 @@
-export type FleetErrorCode = 'network' | 'not_found' | 'blocked' | 'unknown';
+export type FleetErrorCode = 'network' | 'not_found' | 'blocked' | 'invalid' | 'unknown';
 
 /** Domain error. `code` tells the UI what went wrong; the UI owns the wording. */
 export class FleetError extends Error {

@@ -258,6 +258,73 @@ describe('Driver module: Service Order', () => {
     expect(within(dialog).getByLabelText('Description of the problem')).toHaveValue('Engine noise');
   });
 
+  it('offers the camera and the gallery, and the order is created without a photo', async () => {
+    const service = createMockDriverService({ delayMs: 0 });
+    const open = vi.spyOn(service, 'openServiceOrder');
+    const user = await load({ service });
+
+    await user.click(mainOrderButton());
+    const dialog = screen.getByRole('dialog', { name: 'Open Service Order' });
+    expect(within(dialog).getByRole('button', { name: 'Take photo of the failure' })).toBeEnabled();
+    expect(within(dialog).getByRole('button', { name: 'Choose from gallery' })).toBeEnabled();
+    expect(within(dialog).getByText('No photo attached')).toBeInTheDocument();
+
+    await reportProblem(user);
+
+    expect(await within(dialog).findByRole('status')).toHaveTextContent(/Order OS-\d+ opened/);
+    expect(open.mock.calls[0]![2]).not.toHaveProperty('openingPhoto', expect.any(String));
+    const [order] = (await service.getTrip('white-martins', 'driver-user')).serviceOrders;
+    expect(order).not.toHaveProperty('openingPhoto');
+  });
+
+  it('attaches the photo to the order, with a preview the driver can remove', async () => {
+    const service = createMockDriverService({ delayMs: 0 });
+    const user = await load({ service });
+    await user.click(mainOrderButton());
+    const dialog = screen.getByRole('dialog', { name: 'Open Service Order' });
+    const image = new File([new Uint8Array(4)], 'wrong.png', { type: 'image/png' });
+
+    // A wrong pick is previewed and removed...
+    await user.upload(
+      within(dialog).getByLabelText('Take photo of the failure', { selector: 'input' }),
+      image,
+    );
+    expect(
+      await within(dialog).findByRole('img', { name: 'Preview of the attached photo' }),
+    ).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Remove photo' }));
+    expect(within(dialog).queryByRole('img')).not.toBeInTheDocument();
+    expect(within(dialog).getByText('No photo attached')).toBeInTheDocument();
+
+    // ...and the right one travels with the order.
+    await user.upload(
+      within(dialog).getByLabelText('Choose from gallery', { selector: 'input' }),
+      image,
+    );
+    await within(dialog).findByRole('img', { name: 'Preview of the attached photo' });
+    await reportProblem(user);
+    await within(dialog).findByRole('status');
+
+    const [order] = (await service.getTrip('white-martins', 'driver-user')).serviceOrders;
+    expect(order!.openingPhoto).toMatch(/^data:image\/png;base64,/);
+  });
+
+  it('refuses a file that is not an image without blocking the order', async () => {
+    const user = await load();
+    await user.click(mainOrderButton());
+    const dialog = screen.getByRole('dialog', { name: 'Open Service Order' });
+    const upload = userEvent.setup({ applyAccept: false });
+
+    await upload.upload(
+      within(dialog).getByLabelText('Choose from gallery', { selector: 'input' }),
+      new File(['x'], 'notes.txt', { type: 'text/plain' }),
+    );
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('The file is not an image.');
+
+    await reportProblem(user);
+    expect(await within(dialog).findByRole('status')).toHaveTextContent(/Order OS-\d+ opened/);
+  });
+
   it('closes without creating anything when cancelled', async () => {
     const service = createMockDriverService({ delayMs: 0 });
     const open = vi.spyOn(service, 'openServiceOrder');

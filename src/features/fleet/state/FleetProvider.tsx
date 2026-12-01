@@ -83,9 +83,30 @@ export function FleetProvider({ service, companyId, children }: FleetProviderPro
     [service, companyId],
   );
 
+  const releaseServiceOrder = useCallback<FleetContextValue['releaseServiceOrder']>(
+    async (orderId, input) => {
+      const released = await service.releaseServiceOrder(companyId, orderId, input);
+      setResult((current) =>
+        current?.fleet
+          ? {
+              ...current,
+              fleet: {
+                ...current.fleet,
+                serviceOrders: current.fleet.serviceOrders.map((o) =>
+                  o.id === released.id ? released : o,
+                ),
+              },
+            }
+          : current,
+      );
+      return released;
+    },
+    [service, companyId],
+  );
+
   const value = useMemo<FleetContextValue>(
-    () => ({ state, reload, assignDestination, createServiceOrder }),
-    [state, reload, assignDestination, createServiceOrder],
+    () => ({ state, reload, assignDestination, createServiceOrder, releaseServiceOrder }),
+    [state, reload, assignDestination, createServiceOrder, releaseServiceOrder],
   );
 
   return <FleetContext.Provider value={value}>{children}</FleetContext.Provider>;

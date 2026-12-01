@@ -101,6 +101,8 @@ export interface NewDriverServiceOrder {
   unit: ServiceOrder['unit'];
   problem: ServiceOrder['problem'];
   description: string;
+  /** Optional photo of the failure (image data URL); the order is created with or without it. */
+  openingPhoto?: string;
   reportedBy: string;
 }
 

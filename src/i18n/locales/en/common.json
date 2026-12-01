@@ -20,15 +20,6 @@
   "actions": {
     "logout": "Sign out"
   },
-  "home": {
-    "greeting": "Hello, {{name}}"
-  },
-  "panels": {
-    "maintenance": {
-      "title": "Maintenance panel",
-      "description": "You are signed in as maintenance staff. The Urea maintenance panel will live here."
-    }
-  },
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
@@ -38,5 +29,17 @@
     "subtitle": "Customize the language and theme of the app.",
     "language": "Language",
     "theme": "Theme"
+  },
+  "photo": {
+    "choose": "Choose from gallery",
+    "remove": "Remove photo",
+    "preview": "Preview of the attached photo",
+    "noneSelected": "No photo attached",
+    "empty": "No image attached",
+    "errors": {
+      "not_image": "The file is not an image.",
+      "too_large": "The photo is larger than 10 MB.",
+      "unreadable": "We could not read the photo. Try again."
+    }
   }
 }

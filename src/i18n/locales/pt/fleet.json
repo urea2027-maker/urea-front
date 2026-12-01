@@ -26,5 +26,47 @@
     "in_progress": "Em andamento",
     "resolved": "Resolvida",
     "released": "Unidade liberada"
+  },
+  "serviceOrder": {
+    "title": "Nova Ordem de Serviço",
+    "description": "Registre apenas um evento que impede continuar a operação normal.",
+    "fields": {
+      "driver": "Motorista",
+      "driverPlaceholder": "Selecione um motorista",
+      "unit": "Unidade afetada",
+      "unitPlaceholder": "Selecione a unidade",
+      "problem": "Tipo de problema",
+      "problemPlaceholder": "Selecione o problema",
+      "photo": "Foto da falha (opcional)"
+    },
+    "reportedBy": "Reporta: {{name}}",
+    "submit": "Criar ordem de serviço",
+    "submitting": "Criando…",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "created": "Ordem {{id}} criada. A unidade fica bloqueada até ser liberada.",
+    "validation": {
+      "driverRequired": "Selecione um motorista.",
+      "unitRequired": "Selecione a unidade afetada.",
+      "problemRequired": "Selecione o tipo de problema."
+    },
+    "errors": {
+      "network": "Não foi possível conectar. Tente novamente.",
+      "not_found": "Não encontramos o motorista.",
+      "blocked": "A unidade já está bloqueada.",
+      "unknown": "Algo deu errado. Tente novamente.",
+      "invalid": "A ordem não está mais aberta."
+    },
+    "takePhoto": "Tirar foto da falha"
+  },
+  "facts": {
+    "order": "Ordem de Serviço",
+    "driver": "Motorista",
+    "tractor": "Cavalo mecânico",
+    "trailer": "Carreta",
+    "unit": "Unidade afetada",
+    "problem": "Motivo",
+    "reportedAt": "Data e hora de abertura",
+    "status": "Status"
   }
 }

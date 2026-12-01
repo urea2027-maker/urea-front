@@ -3,15 +3,11 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth';
-import {
-  FleetError,
-  serviceOrderSchema,
-  useFleet,
-  type Driver,
-  type FleetErrorCode,
-  type ServiceOrderFormValues,
-} from '@/features/fleet';
-import { Alert, Button, SelectField } from '@/shared/components';
+import { Alert, Button, PhotoField, SelectField } from '@/shared/components';
+import { FleetError, type FleetErrorCode } from '../errors';
+import { serviceOrderSchema, type ServiceOrderFormValues } from '../schemas/serviceOrderSchema';
+import { useFleet } from '../state/useFleet';
+import type { Driver } from '../types';
 import styles from './NewServiceOrderForm.module.css';
 
 type ValidationKey = 'driverRequired' | 'unitRequired' | 'problemRequired';
@@ -24,14 +20,15 @@ interface NewServiceOrderFormProps {
   onClose: () => void;
 }
 
-/** Registers an incident that stops a unit. The reporter is the admin in session. */
+/** Registers an incident that stops a unit. The reporter is the user in session. */
 export function NewServiceOrderForm({ drivers, onClose }: NewServiceOrderFormProps) {
-  const { t } = useTranslation('admin');
-  const { t: tf } = useTranslation('fleet');
+  const { t } = useTranslation('fleet');
   const { session } = useAuth();
   const { createServiceOrder } = useFleet();
   const [errorCode, setErrorCode] = useState<FleetErrorCode | null>(null);
   const [createdId, setCreatedId] = useState<string | null>(null);
+  // Optional and not validated: it never blocks the order.
+  const [photo, setPhoto] = useState<string | null>(null);
 
   const {
     register,
@@ -47,7 +44,11 @@ export function NewServiceOrderForm({ drivers, onClose }: NewServiceOrderFormPro
   const onSubmit = handleSubmit(async (values) => {
     setErrorCode(null);
     try {
-      const order = await createServiceOrder({ ...values, reportedBy: reporter });
+      const order = await createServiceOrder({
+        ...values,
+        reportedBy: reporter,
+        openingPhoto: photo ?? undefined,
+      });
       setCreatedId(order.id);
     } catch (error) {
       setErrorCode(error instanceof FleetError ? error.code : 'unknown');
@@ -94,7 +95,7 @@ export function NewServiceOrderForm({ drivers, onClose }: NewServiceOrderFormPro
         <option value="">{t('serviceOrder.fields.unitPlaceholder')}</option>
         {UNITS.map((unit) => (
           <option key={unit} value={unit}>
-            {tf(`unit.${unit}`)}
+            {t(`unit.${unit}`)}
           </option>
         ))}
       </SelectField>
@@ -108,10 +109,18 @@ export function NewServiceOrderForm({ drivers, onClose }: NewServiceOrderFormPro
         <option value="">{t('serviceOrder.fields.problemPlaceholder')}</option>
         {PROBLEMS.map((problem) => (
           <option key={problem} value={problem}>
-            {tf(`problem.${problem}`)}
+            {t(`problem.${problem}`)}
           </option>
         ))}
       </SelectField>
+
+      <PhotoField
+        label={t('serviceOrder.fields.photo')}
+        takeLabel={t('serviceOrder.takePhoto')}
+        value={photo}
+        onChange={setPhoto}
+        disabled={isSubmitting}
+      />
 
       <p className={styles.reporter}>{t('serviceOrder.reportedBy', { name: reporter })}</p>
 

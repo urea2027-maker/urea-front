@@ -20,15 +20,6 @@
   "actions": {
     "logout": "Cerrar sesión"
   },
-  "home": {
-    "greeting": "Hola, {{name}}"
-  },
-  "panels": {
-    "maintenance": {
-      "title": "Panel de mantenimiento",
-      "description": "Has iniciado sesión como personal de mantenimiento. Aquí vivirá el panel de mantenimiento de Urea."
-    }
-  },
   "notFound": {
     "title": "Página no encontrada",
     "back": "Volver al inicio"
@@ -38,5 +29,17 @@
     "subtitle": "Personaliza el idioma y el tema de la aplicación.",
     "language": "Idioma",
     "theme": "Tema"
+  },
+  "photo": {
+    "choose": "Elegir de la galería",
+    "remove": "Quitar foto",
+    "preview": "Vista previa de la foto adjunta",
+    "noneSelected": "Sin foto adjunta",
+    "empty": "Sin imagen adjunta",
+    "errors": {
+      "not_image": "El archivo no es una imagen.",
+      "too_large": "La foto supera los 10 MB.",
+      "unreadable": "No pudimos leer la foto. Inténtalo de nuevo."
+    }
   }
 }

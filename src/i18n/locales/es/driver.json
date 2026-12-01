@@ -163,7 +163,8 @@
       "unitPlaceholder": "Selecciona la unidad",
       "problem": "Tipo de problema",
       "problemPlaceholder": "Selecciona el problema",
-      "description": "Descripción del problema"
+      "description": "Descripción del problema",
+      "photo": "Foto de la falla (opcional)"
     },
     "reportedBy": "Reporta: {{name}}",
     "submit": "Abrir Orden de Servicio",
@@ -183,6 +184,7 @@
       "blocked": "La unidad ya está bloqueada.",
       "invalid": "No se pudo abrir la orden de servicio.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
-    }
+    },
+    "takePhoto": "Tomar foto de la falla"
   }
 }

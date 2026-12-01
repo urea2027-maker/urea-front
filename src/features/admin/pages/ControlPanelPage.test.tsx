@@ -95,6 +95,7 @@ describe('Control Panel', () => {
     expect(within(row).getByText('CQA-1021')).toBeInTheDocument();
     expect(within(row).getByText('Hospital Central, São Paulo')).toBeInTheDocument();
     expect(within(row).getByText('On route')).toBeInTheDocument();
-    expect(screen.getAllByRole('row')).toHaveLength(9); // header + 8 drivers
+    const table = row.closest('table')!;
+    expect(within(table).getAllByRole('row')).toHaveLength(9); // header + 8 drivers
   });
 });

@@ -44,6 +44,14 @@ export interface ServiceOrder {
   status: ServiceOrderStatus;
   /** What the reporter wrote about the problem; the driver always writes one, the admin may not. */
   description?: string;
+  /** Photo of the failure taken by the reporter (image data URL, or a URL once the backend stores it). */
+  openingPhoto?: string;
+  /** Photo of the repaired unit, attached by maintenance when releasing it. */
+  closingPhoto?: string;
+  /** What maintenance did to fix it; set with the release. */
+  closingNotes?: string;
+  /** ISO 8601; set when the unit is released. */
+  releasedAt?: string;
 }
 
 export interface FleetSnapshot {
@@ -65,10 +73,28 @@ export interface FleetSummary {
   driversOnRoute: number;
 }
 
+/** What maintenance enters to close an order and release the unit. */
+export interface ReleaseInput {
+  /** Description of the work done. */
+  notes: string;
+  /** Optional photo of the repaired unit (image data URL). */
+  photo?: string;
+}
+
+/** Who was told that a unit was released. */
+export interface ReleaseNotification {
+  orderId: string;
+  driverId: string;
+  /** ISO 8601. */
+  at: string;
+}
+
 /** What the admin enters to register an incident; the rest is filled in by the service. */
 export interface NewServiceOrder {
   driverId: string;
   unit: ServiceUnit;
   problem: ProblemType;
   reportedBy: string;
+  /** Optional photo of the failure (image data URL). */
+  openingPhoto?: string;
 }

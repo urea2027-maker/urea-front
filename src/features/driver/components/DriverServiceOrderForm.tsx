@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth';
-import { Alert, Button, SelectField, TextAreaField } from '@/shared/components';
+import { Alert, Button, PhotoField, SelectField, TextAreaField } from '@/shared/components';
 import { DriverError, type DriverErrorCode } from '../errors';
 import { driverOrderSchema, type DriverOrderFormValues } from '../schemas/driverOrderSchema';
 import { NOTES_MAX_LENGTH } from '../schemas/inspectionSchema';
@@ -30,6 +30,8 @@ export function DriverServiceOrderForm({ defaults, onClose }: DriverServiceOrder
   const { openServiceOrder } = useDriver();
   const [errorCode, setErrorCode] = useState<DriverErrorCode | null>(null);
   const [createdId, setCreatedId] = useState<string | null>(null);
+  // Optional and not validated: it never blocks the submission.
+  const [photo, setPhoto] = useState<string | null>(null);
 
   const {
     register,
@@ -49,7 +51,11 @@ export function DriverServiceOrderForm({ defaults, onClose }: DriverServiceOrder
   const onSubmit = handleSubmit(async (values) => {
     setErrorCode(null);
     try {
-      const order = await openServiceOrder({ ...values, reportedBy: reporter });
+      const order = await openServiceOrder({
+        ...values,
+        openingPhoto: photo ?? undefined,
+        reportedBy: reporter,
+      });
       setCreatedId(order.id);
     } catch (error) {
       setErrorCode(error instanceof DriverError ? error.code : 'unknown');
@@ -106,6 +112,14 @@ export function DriverServiceOrderForm({ defaults, onClose }: DriverServiceOrder
         label={t('serviceOrder.fields.description')}
         error={fieldError(errors.description?.message)}
         {...register('description')}
+      />
+
+      <PhotoField
+        label={t('serviceOrder.fields.photo')}
+        takeLabel={t('serviceOrder.takePhoto')}
+        value={photo}
+        onChange={setPhoto}
+        disabled={isSubmitting}
       />
 
       <p className={styles.reporter}>{t('serviceOrder.reportedBy', { name: reporter })}</p>

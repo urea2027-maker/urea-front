@@ -1,3 +1,6 @@
+export { NewServiceOrderDialog } from './components/NewServiceOrderDialog';
+export { OrderStatusBadge } from './components/OrderStatusBadge';
+export { ServiceOrderFacts } from './components/ServiceOrderFacts';
 export { FleetError, type FleetErrorCode } from './errors';
 export {
   DESTINATION_MAX_LENGTH,
@@ -18,6 +21,8 @@ export type {
   OperationalStatus,
   PreoperationalStatus,
   ProblemType,
+  ReleaseInput,
+  ReleaseNotification,
   ServiceOrder,
   ServiceOrderStatus,
   ServiceUnit,

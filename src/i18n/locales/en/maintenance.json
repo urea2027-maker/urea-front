@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "module": "Maintenance",
+    "settings": "Settings"
+  },
+  "header": {
+    "title": "MAINTENANCE"
+  },
+  "title": "Service Orders",
+  "subtitle": "{{company}} fleet",
+  "actions": {
+    "open": "OPEN SERVICE ORDER"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Driver, tractor no. or trailer no."
+  },
+  "state": {
+    "loading": "Loading service orders…",
+    "error": "We could not load the fleet data.",
+    "retry": "Retry"
+  },
+  "map": {
+    "title": "Units with an open SO",
+    "description": "Each red marker is a unit stopped by an open order.",
+    "label": "Map of units with an open service order",
+    "marker": "{{name}}: order {{id}}",
+    "empty": "There are no units with an open Service Order.",
+    "noResults": "No unit matches your search.",
+    "placeholder": "Select a marker to see its details.",
+    "selected": "Selected unit",
+    "fields": {
+      "driver": "Driver",
+      "unit": "Unit",
+      "reason": "Reason for the failure",
+      "location": "Current location"
+    }
+  },
+  "list": {
+    "title": "Open Service Orders",
+    "empty": "There are no open service orders.",
+    "noResults": "No order matches your search.",
+    "columns": {
+      "id": "SO No.",
+      "openedAt": "Opened",
+      "driver": "Driver",
+      "unit": "Unit",
+      "reason": "Reason",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "open": "View sheet",
+    "openAria": "View sheet of order {{id}}"
+  },
+  "sheet": {
+    "title": "Service Order {{id}}",
+    "close": "Close sheet",
+    "general": "General information",
+    "driverNotes": "Driver description",
+    "opening": "Opening photo evidence",
+    "openingPhoto": "Photo of the failure",
+    "repair": "Repair and closure record",
+    "closed": "Repair recorded",
+    "closingNotes": "Work performed",
+    "closingPhoto": "Photo of the repair",
+    "releasedAt": "Released"
+  },
+  "release": {
+    "notes": "Description of the work performed",
+    "photo": "Photo of the repaired unit (optional)",
+    "takePhoto": "Take repair photo",
+    "submit": "COMPLETE AND RELEASE UNIT",
+    "submitting": "Releasing…",
+    "done": "Unit released. The driver and the administrator were notified.",
+    "validation": {
+      "notesRequired": "Describe the work performed.",
+      "notesTooLong": "The description cannot exceed {{max}} characters."
+    },
+    "errors": {
+      "network": "We could not connect. Please try again.",
+      "not_found": "We could not find the service order.",
+      "blocked": "The unit is blocked.",
+      "invalid": "The order is no longer open.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  }
+}

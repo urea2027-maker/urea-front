@@ -1,7 +1,7 @@
 import type { CompanyId } from '@/shared/company/companies';
 import { FleetError } from '../errors';
-import { activeOrdersOf } from '../status';
-import type { FleetSnapshot, ServiceOrder } from '../types';
+import { activeOrdersOf, isOrderActive } from '../status';
+import type { FleetSnapshot, ReleaseNotification, ServiceOrder } from '../types';
 import type { FleetService } from './fleetService';
 import { EMPTY_FLEET, MOCK_FLEET } from './mockFleetData';
 
@@ -11,7 +11,9 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 export function createMockFleetService({
   delayMs = 400,
   data = MOCK_FLEET,
-}: { delayMs?: number; data?: Partial<Record<CompanyId, FleetSnapshot>> } = {}): FleetService {
+}: { delayMs?: number; data?: Partial<Record<CompanyId, FleetSnapshot>> } = {}): FleetService & {
+  notifications: readonly ReleaseNotification[];
+} {
   // Each company gets its own copy, so changes never leak between companies or instances.
   const fleets = new Map<CompanyId, FleetSnapshot>();
   const fleetOf = (companyId: CompanyId): FleetSnapshot => {
@@ -23,7 +25,11 @@ export function createMockFleetService({
     return fleet;
   };
 
+  const notifications: ReleaseNotification[] = [];
+
   return {
+    notifications,
+
     async getFleet(companyId) {
       await wait(delayMs);
       return structuredClone(fleetOf(companyId));
@@ -54,6 +60,22 @@ export function createMockFleetService({
         status: 'pending',
       };
       fleet.serviceOrders.push(order);
+      return structuredClone(order);
+    },
+
+    async releaseServiceOrder(companyId, orderId, { notes, photo }) {
+      await wait(delayMs);
+      const order = fleetOf(companyId).serviceOrders.find((o) => o.id === orderId);
+      if (!order) throw new FleetError('not_found');
+      if (!isOrderActive(order)) throw new FleetError('invalid');
+
+      const releasedAt = new Date().toISOString();
+      order.status = 'released';
+      order.releasedAt = releasedAt;
+      order.closingNotes = notes.trim();
+      if (photo) order.closingPhoto = photo;
+      // The real backend tells the driver and the administrator; the mock only records it.
+      notifications.push({ orderId, driverId: order.driverId, at: releasedAt });
       return structuredClone(order);
     },
   };

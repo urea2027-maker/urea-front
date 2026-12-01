@@ -26,5 +26,47 @@
     "in_progress": "En proceso",
     "resolved": "Resuelta",
     "released": "Unidad liberada"
+  },
+  "serviceOrder": {
+    "title": "Nueva Orden de Servicio",
+    "description": "Registra solo un evento que impide continuar con la operación normal.",
+    "fields": {
+      "driver": "Conductor",
+      "driverPlaceholder": "Selecciona un conductor",
+      "unit": "Unidad afectada",
+      "unitPlaceholder": "Selecciona la unidad",
+      "problem": "Tipo de problema",
+      "problemPlaceholder": "Selecciona el problema",
+      "photo": "Foto de la falla (opcional)"
+    },
+    "reportedBy": "Reporta: {{name}}",
+    "submit": "Crear orden de servicio",
+    "submitting": "Creando…",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "created": "Orden {{id}} creada. La unidad queda bloqueada hasta que sea liberada.",
+    "validation": {
+      "driverRequired": "Selecciona un conductor.",
+      "unitRequired": "Selecciona la unidad afectada.",
+      "problemRequired": "Selecciona el tipo de problema."
+    },
+    "errors": {
+      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
+      "not_found": "No encontramos al conductor.",
+      "blocked": "La unidad ya está bloqueada.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo.",
+      "invalid": "La orden ya no está abierta."
+    },
+    "takePhoto": "Tomar foto de la falla"
+  },
+  "facts": {
+    "order": "Orden de Servicio",
+    "driver": "Conductor",
+    "tractor": "Caballo mecánico",
+    "trailer": "Carreta",
+    "unit": "Unidad afectada",
+    "problem": "Motivo",
+    "reportedAt": "Fecha y hora de apertura",
+    "status": "Estado"
   }
 }

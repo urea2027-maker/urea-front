@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { summarize, useFleet } from '@/features/fleet';
+import { NewServiceOrderDialog, summarize, useFleet } from '@/features/fleet';
 import { Alert, Button } from '@/shared/components';
 import { DriverCard } from '../components/DriverCard';
 import { DriversTable } from '../components/DriversTable';
 import { FleetMap } from '../components/FleetMap';
-import { NewServiceOrderDialog } from '../components/NewServiceOrderDialog';
+import { ServiceOrderDetailDialog } from '../components/ServiceOrderDetailDialog';
+import { ServiceOrdersTable } from '../components/ServiceOrdersTable';
 import { SummaryCards } from '../components/SummaryCards';
 import styles from './ControlPanelPage.module.css';
 
@@ -15,6 +16,7 @@ export function ControlPanelPage({ companyName }: { companyName: string }) {
   const { state, reload } = useFleet();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [viewingOrderId, setViewingOrderId] = useState<string | null>(null);
   // Drivers unchecked in the table. Empty means every driver is on the map.
   const [hiddenIds, setHiddenIds] = useState<ReadonlySet<string>>(new Set());
 
@@ -85,6 +87,19 @@ export function ControlPanelPage({ companyName }: { companyName: string }) {
             onToggleAll={(visible) =>
               setHiddenIds(visible ? new Set() : new Set(state.fleet.drivers.map((d) => d.id)))
             }
+          />
+          <ServiceOrdersTable
+            orders={state.fleet.serviceOrders}
+            drivers={state.fleet.drivers}
+            onView={setViewingOrderId}
+          />
+          <ServiceOrderDetailDialog
+            order={state.fleet.serviceOrders.find((o) => o.id === viewingOrderId) ?? null}
+            driver={state.fleet.drivers.find(
+              (d) =>
+                d.id === state.fleet.serviceOrders.find((o) => o.id === viewingOrderId)?.driverId,
+            )}
+            onClose={() => setViewingOrderId(null)}
           />
           <NewServiceOrderDialog
             open={creating}

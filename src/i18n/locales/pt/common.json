@@ -20,15 +20,6 @@
   "actions": {
     "logout": "Sair"
   },
-  "home": {
-    "greeting": "Olá, {{name}}"
-  },
-  "panels": {
-    "maintenance": {
-      "title": "Painel de manutenção",
-      "description": "Você entrou como equipe de manutenção. Aqui ficará o painel de manutenção da Urea."
-    }
-  },
   "notFound": {
     "title": "Página não encontrada",
     "back": "Voltar ao início"
@@ -38,5 +29,17 @@
     "subtitle": "Personalize o idioma e o tema do aplicativo.",
     "language": "Idioma",
     "theme": "Tema"
+  },
+  "photo": {
+    "choose": "Escolher da galeria",
+    "remove": "Remover foto",
+    "preview": "Pré-visualização da foto anexada",
+    "noneSelected": "Sem foto anexada",
+    "empty": "Sem imagem anexada",
+    "errors": {
+      "not_image": "O arquivo não é uma imagem.",
+      "too_large": "A foto excede 10 MB.",
+      "unreadable": "Não conseguimos ler a foto. Tente novamente."
+    }
   }
 }

@@ -1,6 +1,12 @@
 import type { CompanyId } from '@/shared/company/companies';
 import type { Driver, FleetSnapshot, ServiceOrder } from '../types';
 
+/** Stand-in for a photo: a captioned grey frame as an SVG data URL. */
+const photo = (caption: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" fill="#64748b"/><text x="320" y="210" font-family="sans-serif" font-size="28" fill="#f1f5f9" text-anchor="middle">${caption}</text></svg>`,
+  )}`;
+
 // Fictitious data around Sao Paulo. Plates and phone numbers are made up.
 const drivers: Driver[] = [
   {
@@ -111,6 +117,8 @@ const serviceOrders: ServiceOrder[] = [
     reportedAt: '2026-11-30T07:15:00-03:00',
     reportedBy: 'André Guimarães',
     status: 'in_progress',
+    description: 'El certificado de la carreta figura vencido en el control de la ruta.',
+    openingPhoto: photo('Certificado vencido'),
   },
   {
     id: 'OS-4880',
@@ -120,6 +128,11 @@ const serviceOrders: ServiceOrder[] = [
     reportedAt: '2026-11-27T16:05:00-03:00',
     reportedBy: 'Roberto Costa',
     status: 'released',
+    description: 'Pérdida de presión en el sistema de frenos de la carreta.',
+    openingPhoto: photo('Falla en frenos'),
+    closingNotes: 'Se reemplazó la válvula de freno y se probó la presión.',
+    closingPhoto: photo('Unidad reparada'),
+    releasedAt: '2026-11-28T10:30:00-03:00',
   },
 ];
 

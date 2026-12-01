@@ -74,6 +74,58 @@ describe('mock fleet service', () => {
     expect((await s.createServiceOrder('white-martins', input)).id).toBe('OS-4923');
   });
 
+  it('releases an open order with the work description, the photo and the release time', async () => {
+    const s = service();
+    const released = await s.releaseServiceOrder('white-martins', 'OS-4921', {
+      notes: '  Cambio de turbo  ',
+      photo: 'data:image/png;base64,AAAA',
+    });
+
+    expect(released).toMatchObject({
+      id: 'OS-4921',
+      status: 'released',
+      closingNotes: 'Cambio de turbo',
+      closingPhoto: 'data:image/png;base64,AAAA',
+    });
+    expect(Date.now() - new Date(released.releasedAt!).getTime()).toBeLessThan(5000);
+    const stored = (await s.getFleet('white-martins')).serviceOrders.find(
+      (o) => o.id === 'OS-4921',
+    );
+    expect(stored).toEqual(released);
+  });
+
+  it('releases without a photo and keeps the opening photo untouched', async () => {
+    const s = service();
+    const released = await s.releaseServiceOrder('white-martins', 'OS-4917', { notes: 'Listo' });
+
+    expect(released.closingPhoto).toBeUndefined();
+    expect(released.openingPhoto).toMatch(/^data:image\/svg\+xml/);
+  });
+
+  it('tells the driver and the administrator once, and unblocks the unit', async () => {
+    const s = service();
+    await s.releaseServiceOrder('white-martins', 'OS-4921', { notes: 'Listo' });
+
+    expect(s.notifications).toEqual([
+      { orderId: 'OS-4921', driverId: 'drv-03', at: expect.any(String) },
+    ]);
+    // The unit is free again, so the admin can schedule a destination.
+    await expect(s.assignDestination('white-martins', 'drv-03', 'Santos')).resolves.toMatchObject({
+      destination: 'Santos',
+    });
+  });
+
+  it('refuses to release an order twice or one that does not exist', async () => {
+    const s = service();
+    await expect(
+      s.releaseServiceOrder('white-martins', 'OS-4880', { notes: 'Otra vez' }),
+    ).rejects.toMatchObject({ code: 'invalid' });
+    await expect(
+      s.releaseServiceOrder('white-martins', 'OS-0000', { notes: 'x' }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    expect(s.notifications).toHaveLength(0);
+  });
+
   it('refuses an order for an unknown driver', async () => {
     await expect(
       service().createServiceOrder('white-martins', {
