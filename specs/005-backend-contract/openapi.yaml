@@ -1,0 +1,666 @@
+openapi: 3.1.0
+info:
+  title: Urea Back API (contract proposal)
+  version: 0.1.0
+  description: |
+    Contract between `urea-front` and `urea-back`. It is derived from the service interfaces of the
+    front-end (`AuthService`, `FleetService`, `DriverService`) and is independent of the back-end stack.
+    Narrative and rules: `spec.md` in this folder.
+
+    Conventions:
+    - Every endpoint except `/auth/login` needs `Authorization: Bearer <token>`.
+    - The company (tenant) and the user come from the token. The front never sends `companyId`.
+    - Timestamps are ISO 8601 in UTC. Coordinates are WGS84 decimal degrees.
+    - Domain errors use the `ErrorBody` shape; the HTTP status maps to the front-end error code:
+      404 = `not_found`, 409 = `blocked`, 422 = `invalid`. Anything else = `unknown`.
+servers:
+  - url: http://localhost:8080
+    description: Local
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+  - name: Fleet
+    description: Admin and maintenance views of the company fleet.
+  - name: Driver
+    description: The signed-in driver's own trip. The driver is always the token's user.
+  - name: Uploads
+  - name: Events
+
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      security: []
+      summary: Sign in with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: Invalid input (shown as invalid credentials)
+        '401':
+          description: Wrong credentials
+
+  /fleet:
+    get:
+      tags: [Fleet]
+      operationId: getFleet
+      summary: Whole fleet of the token's company
+      description: |
+        Raw data only. The operational status of each driver and the summary counters are derived by
+        the client (`operationalStatus`, `summarize`).
+      x-roles: [admin, maintenance]
+      responses:
+        '200':
+          description: Fleet snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FleetSnapshot'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /drivers/{driverId}/destination:
+    put:
+      tags: [Fleet]
+      operationId: assignDestination
+      summary: Schedule or change the destination of a driver
+      description: Never creates a Service Order. Rejected with 409 while the driver has an active order.
+      x-roles: [admin]
+      parameters:
+        - $ref: '#/components/parameters/DriverId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [destination]
+              properties:
+                destination: { type: string, minLength: 1, maxLength: 80 }
+      responses:
+        '200':
+          description: Updated driver
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Driver'
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Blocked' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /service-orders:
+    post:
+      tags: [Fleet]
+      operationId: createServiceOrder
+      summary: Register an incident that stops a unit
+      description: |
+        The order starts `pending`; `reportedAt` and `reportedBy` are set by the server from the clock
+        and the token.
+      x-roles: [admin, maintenance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [driverId, unit, problem]
+              properties:
+                driverId: { type: string }
+                unit: { $ref: '#/components/schemas/ServiceUnit' }
+                problem: { $ref: '#/components/schemas/ProblemType' }
+                openingPhoto:
+                  type: string
+                  description: URL returned by `POST /uploads`.
+      responses:
+        '201':
+          description: Created order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceOrder'
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /service-orders/{orderId}/release:
+    post:
+      tags: [Fleet]
+      operationId: releaseServiceOrder
+      summary: Close an open order and release the unit
+      description: |
+        Stores the work description and the optional photo, sets `status=released` and `releasedAt`,
+        and notifies the driver and the administrators of the company.
+      x-roles: [maintenance]
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema: { type: string, examples: ['OS-12'] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [notes]
+              properties:
+                notes: { type: string, minLength: 1, maxLength: 500 }
+                photo:
+                  type: string
+                  description: URL returned by `POST /uploads`.
+      responses:
+        '200':
+          description: Released order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceOrder'
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422':
+          description: The order was already released, or the input is invalid.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorBody' }
+
+  /driver/trip:
+    get:
+      tags: [Driver]
+      operationId: getTrip
+      summary: Current trip of the signed-in driver
+      x-roles: [driver]
+      responses:
+        '200': { $ref: '#/components/responses/Trip' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /driver/inspection:
+    post:
+      tags: [Driver]
+      operationId: submitInspection
+      summary: Complete the check-in inspection
+      description: Rejected with 422 unless every item is `conforming`.
+      x-roles: [driver]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers, notes]
+              properties:
+                answers: { $ref: '#/components/schemas/InspectionAnswers' }
+                notes: { type: string, maxLength: 500 }
+      responses:
+        '200': { $ref: '#/components/responses/Trip' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /driver/service-orders:
+    post:
+      tags: [Driver]
+      operationId: openDriverServiceOrder
+      summary: Report a problem
+      description: |
+        Creates a `pending` order for the driver and blocks the unit. A trip in progress goes back
+        to `idle` and `departedAt` is cleared.
+      x-roles: [driver]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [unit, problem, description]
+              properties:
+                unit: { $ref: '#/components/schemas/ServiceUnit' }
+                problem: { $ref: '#/components/schemas/ProblemType' }
+                description: { type: string, minLength: 1, maxLength: 500 }
+                openingPhoto:
+                  type: string
+                  description: URL returned by `POST /uploads`.
+      responses:
+        '201':
+          description: Updated trip and the new order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [trip, order]
+                properties:
+                  trip: { $ref: '#/components/schemas/DriverTrip' }
+                  order: { $ref: '#/components/schemas/ServiceOrder' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /driver/trip/start:
+    post:
+      tags: [Driver]
+      operationId: startTrip
+      summary: Record the departure and start tracking
+      description: |
+        Idempotent when the trip is already `on_route`. 409 while the inspection is pending or an
+        order is open; 422 when the trip is not `idle`.
+      x-roles: [driver]
+      responses:
+        '200': { $ref: '#/components/responses/Trip' }
+        '409': { $ref: '#/components/responses/Blocked' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /driver/trip/arrival:
+    post:
+      tags: [Driver]
+      operationId: confirmArrival
+      summary: Register the arrival at the destination
+      description: Idempotent once `arrived`. 422 unless the trip is `on_route`.
+      x-roles: [driver]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source]
+              properties:
+                source: { $ref: '#/components/schemas/ArrivalSource' }
+      responses:
+        '200': { $ref: '#/components/responses/Trip' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /driver/trip/unload:
+    post:
+      tags: [Driver]
+      operationId: confirmUnload
+      summary: Register the unloading
+      description: Idempotent once `completed`. 422 unless the trip is `arrived`.
+      x-roles: [driver]
+      responses:
+        '200': { $ref: '#/components/responses/Trip' }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /driver/speed-violations:
+    post:
+      tags: [Driver]
+      operationId: recordSpeedViolation
+      summary: Record one excess of the speed limit
+      x-roles: [driver]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpeedViolation'
+      responses:
+        '204':
+          description: Recorded
+
+  /driver/telemetry:
+    post:
+      tags: [Driver]
+      operationId: sendTelemetry
+      summary: Send GPS samples of the trip in progress
+      description: |
+        NEW: the front-end does not call this yet (see "Front-end changes" in `spec.md`). It feeds
+        `Driver.position` for the admin and maintenance maps. Samples may arrive in a batch after a
+        connectivity gap, oldest first.
+      x-roles: [driver]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [samples]
+              properties:
+                samples:
+                  type: array
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: object
+                    required: [at, position, speedKmh]
+                    properties:
+                      at: { type: string, format: date-time }
+                      position: { $ref: '#/components/schemas/GeoPoint' }
+                      speedKmh: { type: number, minimum: 0 }
+      responses:
+        '204':
+          description: Accepted
+
+  /uploads:
+    post:
+      tags: [Uploads]
+      operationId: createUpload
+      summary: Get a signed URL to upload a photo
+      description: |
+        The client uploads the file with `PUT` to `uploadUrl` (same `Content-Type`) and then sends
+        `photoUrl` in the order. Only images up to 10 MB (`FR-010` of 004).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [contentType, sizeBytes]
+              properties:
+                contentType:
+                  type: string
+                  enum: [image/jpeg, image/png, image/webp, image/heic]
+                sizeBytes: { type: integer, minimum: 1, maximum: 10485760 }
+      responses:
+        '201':
+          description: Upload target
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [uploadUrl, photoUrl, expiresAt]
+                properties:
+                  uploadUrl: { type: string, format: uri }
+                  photoUrl: { type: string, format: uri }
+                  expiresAt: { type: string, format: date-time }
+        '422': { $ref: '#/components/responses/Invalid' }
+
+  /events:
+    get:
+      tags: [Events]
+      operationId: streamEvents
+      summary: Server-sent events (phase 2, optional)
+      description: |
+        Lets the maps and lists update without reloading. Until it exists the front-end can poll
+        `GET /fleet`. Scoped to the token's company. Event names: `service_order.created`,
+        `service_order.released`, `driver.position`. The `data` of each event is JSON.
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    DriverId:
+      name: driverId
+      in: path
+      required: true
+      schema: { type: string }
+
+  responses:
+    Trip:
+      description: Updated trip of the driver
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DriverTrip'
+    Unauthorized:
+      description: Missing or expired token
+    Forbidden:
+      description: The role cannot use this endpoint
+    NotFound:
+      description: Unknown id, or it belongs to another company (never reveal which)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorBody' }
+    Blocked:
+      description: The unit cannot do this now (open order or pending inspection)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorBody' }
+    Invalid:
+      description: Invalid input or invalid state transition
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorBody' }
+
+  schemas:
+    ErrorBody:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          enum: [not_found, blocked, invalid]
+        message:
+          type: string
+          description: For logs only; the front-end owns the user-facing wording.
+
+    Role:
+      type: string
+      enum: [admin, driver, maintenance]
+
+    User:
+      type: object
+      required: [id, name, email, role, companyId]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { $ref: '#/components/schemas/Role' }
+        companyId:
+          type: string
+          description: Slug of the company, e.g. `white-martins`.
+        avatarUrl: { type: string, format: uri }
+
+    Session:
+      type: object
+      required: [token, user]
+      properties:
+        token: { type: string }
+        user: { $ref: '#/components/schemas/User' }
+
+    GeoPoint:
+      type: object
+      required: [lat, lng]
+      properties:
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lng: { type: number, minimum: -180, maximum: 180 }
+
+    ServiceUnit:
+      type: string
+      enum: [tractor, trailer, both]
+
+    ProblemType:
+      type: string
+      enum: [mechanical, trailer, documentation, other]
+
+    ServiceOrderStatus:
+      type: string
+      enum: [pending, in_progress, resolved, released]
+      description: '`released` closes the order; every earlier step keeps the unit blocked.'
+
+    ServiceOrder:
+      type: object
+      required: [id, driverId, unit, problem, reportedAt, reportedBy, status]
+      properties:
+        id: { type: string, examples: ['OS-12'] }
+        driverId: { type: string }
+        unit: { $ref: '#/components/schemas/ServiceUnit' }
+        problem: { $ref: '#/components/schemas/ProblemType' }
+        reportedAt: { type: string, format: date-time }
+        reportedBy: { type: string }
+        status: { $ref: '#/components/schemas/ServiceOrderStatus' }
+        description: { type: string, maxLength: 500 }
+        openingPhoto: { type: string, format: uri }
+        closingPhoto: { type: string, format: uri }
+        closingNotes: { type: string, maxLength: 500 }
+        releasedAt: { type: string, format: date-time }
+
+    Vehicle:
+      type: object
+      required: [plate]
+      properties:
+        plate: { type: string }
+
+    PreoperationalStatus:
+      type: string
+      enum: [completed, pending, not_done]
+
+    Driver:
+      type: object
+      required:
+        [
+          id,
+          name,
+          phone,
+          tractorPlate,
+          trailerPlate,
+          destination,
+          preoperational,
+          stoppedTemporarily,
+          position,
+        ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        phone:
+          type: string
+          pattern: '^[0-9]+$'
+          description: Digits only, with country code (used for `wa.me`).
+        tractorPlate: { type: string }
+        trailerPlate: { type: string }
+        destination: { type: [string, 'null'] }
+        preoperational: { $ref: '#/components/schemas/PreoperationalStatus' }
+        stoppedTemporarily: { type: boolean }
+        position: { $ref: '#/components/schemas/GeoPoint' }
+
+    FleetSnapshot:
+      type: object
+      required: [tractors, trailers, drivers, serviceOrders]
+      properties:
+        tractors:
+          type: array
+          items: { $ref: '#/components/schemas/Vehicle' }
+        trailers:
+          type: array
+          items: { $ref: '#/components/schemas/Vehicle' }
+        drivers:
+          type: array
+          items: { $ref: '#/components/schemas/Driver' }
+        serviceOrders:
+          type: array
+          items: { $ref: '#/components/schemas/ServiceOrder' }
+
+    InspectionResult:
+      type: string
+      enum: [conforming, observation]
+
+    InspectionAnswers:
+      type: object
+      required: [exterior, tires, fluids, lights, brakes, trailerCargo, documents]
+      properties:
+        exterior: { $ref: '#/components/schemas/InspectionResult' }
+        tires: { $ref: '#/components/schemas/InspectionResult' }
+        fluids: { $ref: '#/components/schemas/InspectionResult' }
+        lights: { $ref: '#/components/schemas/InspectionResult' }
+        brakes: { $ref: '#/components/schemas/InspectionResult' }
+        trailerCargo: { $ref: '#/components/schemas/InspectionResult' }
+        documents: { $ref: '#/components/schemas/InspectionResult' }
+
+    ArrivalSource:
+      type: string
+      enum: [driver, gps]
+
+    SpeedViolation:
+      type: object
+      required: [at, speedKmh, limitKmh, position]
+      properties:
+        at: { type: string, format: date-time }
+        speedKmh: { type: number, minimum: 0 }
+        limitKmh: { type: number, minimum: 0 }
+        position: { $ref: '#/components/schemas/GeoPoint' }
+
+    TripStatus:
+      type: string
+      enum: [idle, on_route, arrived, completed]
+
+    DriverTrip:
+      type: object
+      required:
+        [
+          vehicle,
+          dispatch,
+          destination,
+          route,
+          position,
+          inspection,
+          serviceOrders,
+          status,
+          departedAt,
+          arrival,
+          unloadedAt,
+        ]
+      properties:
+        vehicle:
+          type: object
+          required: [model, tractorPlate, trailerPlate]
+          properties:
+            model: { type: string }
+            tractorPlate: { type: string }
+            trailerPlate: { type: string }
+        dispatch:
+          type: object
+          required: [number, origin, destination, product, issuedAt, signature]
+          properties:
+            number: { type: string }
+            origin: { type: string }
+            destination: { type: string }
+            product: { type: string }
+            issuedAt: { type: string, format: date-time }
+            signature:
+              type: object
+              required: [signedBy, signedAt, code]
+              properties:
+                signedBy: { type: string }
+                signedAt: { type: string, format: date-time }
+                code: { type: string }
+        destination:
+          type: object
+          required: [name, address, point]
+          properties:
+            name: { type: string }
+            address: { type: string }
+            point: { $ref: '#/components/schemas/GeoPoint' }
+        route:
+          type: array
+          items: { $ref: '#/components/schemas/GeoPoint' }
+        position: { $ref: '#/components/schemas/GeoPoint' }
+        inspection:
+          type: object
+          required: [status, completedAt]
+          properties:
+            status:
+              type: string
+              enum: [pending, completed]
+            completedAt: { type: [string, 'null'], format: date-time }
+        serviceOrders:
+          type: array
+          description: Orders of this driver, open and closed.
+          items: { $ref: '#/components/schemas/ServiceOrder' }
+        status: { $ref: '#/components/schemas/TripStatus' }
+        departedAt: { type: [string, 'null'], format: date-time }
+        arrival:
+          type:
+            - object
+            - 'null'
+          required: [at, source]
+          properties:
+            at: { type: string, format: date-time }
+            source: { $ref: '#/components/schemas/ArrivalSource' }
+        unloadedAt: { type: [string, 'null'], format: date-time }
