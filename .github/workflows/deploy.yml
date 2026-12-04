@@ -46,6 +46,7 @@ jobs:
         env:
           VITE_AUTH_MODE: ${{ vars.VITE_AUTH_MODE || 'mock' }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_TELEMETRY_MODE: ${{ vars.VITE_TELEMETRY_MODE || 'mock' }}
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4

@@ -62,6 +62,11 @@ En GitHub: **Settings → Secrets and variables → Actions → Variables** (no 
 | `CLOUDFRONT_DISTRIBUTION_ID` | No                      | `EXXXXXXXXXXXXX`                                          |
 | `VITE_AUTH_MODE`             | No (por defecto `mock`) | `http`                                                    |
 | `VITE_API_URL`               | Solo con `http`         | `https://api.urea.com`                                    |
+| `VITE_TELEMETRY_MODE`        | No (por defecto `mock`) | `gps`                                                     |
+
+Con `VITE_TELEMETRY_MODE=gps`, el módulo del conductor solicita geolocalización del navegador y
+envía la posición/velocidad al backend en modo HTTP. El dispositivo debe conceder permiso de
+ubicación.
 
 ## 4. Desplegar
 
