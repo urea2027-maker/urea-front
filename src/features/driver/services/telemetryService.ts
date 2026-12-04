@@ -6,6 +6,11 @@ export interface TelemetrySample {
   speedKmh: number;
 }
 
+export interface TelemetryRecord extends TelemetrySample {
+  /** ISO 8601 capture time. */
+  at: string;
+}
+
 /** Contract of a GPS source (simulator today, device geolocation or urea-back later). */
 export interface TelemetryService {
   /**

@@ -7,7 +7,7 @@ import { EMPTY_FLEET, MOCK_FLEET } from './mockFleetData';
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/** In-memory adapter used until urea-back exposes the fleet endpoints. Resets on reload. */
+/** In-memory adapter selected in mock mode. Resets on reload. */
 export function createMockFleetService({
   delayMs = 400,
   data = MOCK_FLEET,

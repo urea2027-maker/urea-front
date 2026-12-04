@@ -4,11 +4,12 @@ import { DriverError } from '../errors';
 import { allConforming, departureBlockers } from '../trip';
 import type { DriverTrip, SpeedViolation } from '../types';
 import type { DriverService } from './driverService';
+import type { TelemetryRecord } from './telemetryService';
 import { LAST_ORDER_NUMBER, MOCK_TRIPS } from './mockDriverData';
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-/** In-memory adapter used until urea-back exposes the driver endpoints. Resets on reload. */
+/** In-memory adapter selected in mock mode. Resets on reload. */
 export function createMockDriverService({
   delayMs = 400,
   data = MOCK_TRIPS,
@@ -110,6 +111,13 @@ export function createMockDriverService({
       await wait(delayMs);
       tripOf(companyId, driverId); // same access rules as everything else
       violations.push(violation);
+    },
+
+    async sendTelemetry(companyId, driverId, samples: TelemetryRecord[]) {
+      await wait(delayMs);
+      const trip = tripOf(companyId, driverId);
+      const newest = samples.at(-1);
+      if (newest) trip.position = newest.position;
     },
   };
 }

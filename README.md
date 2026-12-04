@@ -22,9 +22,14 @@ Con el modo de autenticación simulado (por defecto) puedes entrar con cualquier
 | Mantenimiento | `maintenance@urea.com` | `/maintenance` |
 
 Copia `.env.example` a `.env.local` para cambiar la configuración (`VITE_AUTH_MODE=http` y
-`VITE_API_URL` para usar `urea-back`). En el módulo del conductor, `VITE_TELEMETRY_MODE=gps` lee la
-posición y la velocidad reales del dispositivo; por defecto un simulador recorre la ruta y supera
-los 80 km/h de vez en cuando para ver la alerta.
+`VITE_API_URL` para usar `urea-back`). En modo HTTP, autenticación, flota, mantenimiento y viaje del
+conductor usan los endpoints autenticados del backend; las acciones se guardan en DynamoDB y las
+fotos se suben a S3 con URL firmada. Los permisos y la empresa se derivan del token, no de datos que
+el navegador pueda elegir. En modo mock, los datos son ficticios y solo viven en memoria.
+
+En el módulo del conductor, `VITE_TELEMETRY_MODE=gps` lee la posición y la velocidad reales del
+dispositivo y envía telemetría al backend. Por defecto un simulador recorre la ruta y supera los
+80 km/h de vez en cuando para ver la alerta; en modo HTTP esas posiciones simuladas no se guardan.
 
 ## Scripts
 

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { env } from '@/config/env';
 import type { CompanyId } from '@/shared/company/companies';
 import { distanceMeters } from '@/shared/lib/geo';
 import { speedAlert } from '../lib/speedAlert';
-import type { DriverService, TelemetryService, TelemetrySample } from '../services';
+import type { DriverService, TelemetryRecord, TelemetryService, TelemetrySample } from '../services';
 import { ARRIVAL_RADIUS_METERS, SPEED_LIMIT_KMH } from '../trip';
 import type { DriverTrip } from '../types';
 import {
@@ -92,12 +93,33 @@ export function DriverProvider({
   // GPS tracking only runs while the trip is in progress.
   useEffect(() => {
     if (!onRoute || !route || !destination) return;
-    return telemetry.watch(
+    const pending: TelemetryRecord[] = [];
+    let sending = false;
+    const saveTelemetry = env.authMode !== 'http' || env.telemetryMode === 'gps';
+    const flushTelemetry = () => {
+      if (!saveTelemetry || sending || pending.length === 0) return;
+      sending = true;
+      const batch = pending.splice(0, 100);
+      void service.sendTelemetry(companyId, driverId, batch).catch((error: unknown) => {
+        console.error('GPS telemetry could not be saved', error);
+        const retry = [...batch, ...pending].slice(-100);
+        pending.splice(0, pending.length, ...retry);
+      }).finally(() => {
+        sending = false;
+      });
+    };
+    const flushInterval = env.telemetryMode === 'gps' ? setInterval(flushTelemetry, 15_000) : undefined;
+    const stopWatching = telemetry.watch(
       route,
       (next) => {
         setSample(next);
+        if (saveTelemetry) {
+          pending.push({ ...next, at: new Date().toISOString() });
+          if (pending.length >= 10) flushTelemetry();
+        }
         // Reaching the destination is the same as confirming it by hand.
         if (
+          saveTelemetry &&
           !arriving.current &&
           distanceMeters(next.position, destination) <= ARRIVAL_RADIUS_METERS
         ) {
@@ -110,20 +132,26 @@ export function DriverProvider({
         if (over && !overLimit.current) {
           speedAlert();
           setViolations((n) => n + 1);
-          // Best effort: the driver already got the alert; a failed record must not break the trip.
-          service
-            .recordSpeedViolation(companyId, driverId, {
-              at: new Date().toISOString(),
-              speedKmh: next.speedKmh,
-              limitKmh: SPEED_LIMIT_KMH,
-              position: next.position,
-            })
-            .catch(() => {});
+          if (saveTelemetry) {
+            service
+              .recordSpeedViolation(companyId, driverId, {
+                at: new Date().toISOString(),
+                speedKmh: next.speedKmh,
+                limitKmh: SPEED_LIMIT_KMH,
+                position: next.position,
+              })
+              .catch((error: unknown) => console.error('Speed violation could not be saved', error));
+          }
         }
         overLimit.current = over;
       },
       () => setGpsError(true),
     );
+    return () => {
+      stopWatching();
+      if (flushInterval !== undefined) clearInterval(flushInterval);
+      flushTelemetry();
+    };
   }, [onRoute, route, destination, telemetry, service, companyId, driverId, confirmArrival]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);

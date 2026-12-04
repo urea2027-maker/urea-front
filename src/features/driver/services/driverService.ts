@@ -7,6 +7,7 @@ import type {
   NewDriverServiceOrder,
   SpeedViolation,
 } from '../types';
+import type { TelemetryRecord } from './telemetryService';
 
 /**
  * Contract every driver backend adapter must fulfil (mock today, urea-back later). Every change
@@ -46,4 +47,6 @@ export interface DriverService {
     driverId: string,
     violation: SpeedViolation,
   ): Promise<void>;
+  /** Sends real GPS samples to the company fleet. */
+  sendTelemetry(companyId: CompanyId, driverId: string, samples: TelemetryRecord[]): Promise<void>;
 }

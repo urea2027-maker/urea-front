@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ROLE_HOME_PATH, useAuth } from '@/features/auth';
 import { FleetProvider, createFleetService, type FleetService } from '@/features/fleet';
@@ -13,11 +13,14 @@ import { MaintenancePage } from './MaintenancePage';
  */
 export function MaintenanceRoutes({ service }: { service?: FleetService }) {
   const { session } = useAuth();
-  const [defaultService] = useState(createFleetService);
+  const fleetService = useMemo(
+    () => service ?? createFleetService(session?.token),
+    [service, session?.token],
+  );
   const companyId = session?.user.companyId ?? DEFAULT_COMPANY_ID;
 
   return (
-    <FleetProvider service={service ?? defaultService} companyId={companyId}>
+    <FleetProvider service={fleetService} companyId={companyId}>
       <MaintenanceLayout companyId={companyId}>
         <Routes>
           <Route index element={<MaintenancePage companyName={COMPANIES[companyId].name} />} />

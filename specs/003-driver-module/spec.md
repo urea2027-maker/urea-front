@@ -4,9 +4,9 @@
 
 **Created**: 2026-11-30
 
-**Status**: Implemented (mock data, front-end only)
+**Status**: Implemented (mock and HTTP services)
 
-**Input**: Technical specification "Modulo del Conductor v1.0, Frota White Martins, sistema UREA" (SDD). The backend is not available yet, so data and GPS telemetry run against in-memory mocks behind service interfaces.
+**Input**: Technical specification "Modulo del Conductor v1.0, Frota White Martins, sistema UREA" (SDD). Services use in-memory mocks in mock mode and authenticated `urea-back` endpoints in HTTP mode.
 
 ## Context
 
@@ -144,8 +144,8 @@ The driver checks seven points of the unit before leaving.
 - **FR-010**: "Open Service Order" MUST always be available; creating one MUST block the unit and, if a trip is in progress, stop it.
 - **FR-011**: The speedometer MUST show the real-time speed in km/h and the 80 km/h limit permanently; above the limit it MUST turn red, show an alert and trigger sound and vibration.
 - **FR-012**: Every excess of the limit MUST be recorded through the driver service (once per excess).
-- **FR-013**: Driver data MUST come from a `DriverService` interface and GPS samples from a `TelemetryService` interface, both with mock adapters (plus a browser-geolocation adapter for telemetry); no component calls `fetch`.
-- **FR-014**: The trip MUST be requested per company and driver of the session.
+- **FR-013**: Driver data MUST come from a `DriverService` interface and GPS samples from a `TelemetryService` interface, with mock and HTTP service adapters (plus a browser-geolocation adapter for telemetry); no component calls `fetch`.
+- **FR-014**: In HTTP mode, the driver trip and actions MUST be scoped by the authenticated token; client-supplied company and driver IDs MUST NOT select another user's data.
 - **FR-015**: All text MUST exist in `es`, `pt` and `en`; styling MUST use design tokens and work in light and dark; controls MUST be at least 44px, labelled and keyboard accessible; responsive from 320px.
 - **FR-016**: Settings MUST be the same page for admin and driver (shared).
 - **FR-017**: "Confirm destination" MUST only be enabled while the trip is in progress and MUST ask for confirmation in a modal; confirming registers the arrival, stops tracking and enables "Confirm unloading".
@@ -169,10 +169,10 @@ The driver checks seven points of the unit before leaving.
 
 ## Assumptions
 
-- Mock data is fictitious and resets on reload. The admin and driver mocks are independent in this phase (an order opened by the driver is not seen by the admin until the backend exists).
+- Mock data is fictitious and resets on reload. In HTTP mode, trip and incident data is shared with the admin and maintenance modules through the backend.
 - Opening a Service Order during a trip stops it: the specification does not say, and a blocked unit cannot keep moving.
 - The inspection is not repeatable once completed in the same session; re-inspection after a release belongs to the maintenance phase.
-- Real telemetry uses the browser/Capacitor geolocation (`VITE_TELEMETRY_MODE=gps`); the default is a simulator that drives along the route and goes above 80 km/h now and then, so the alert can be seen.
+- Real telemetry uses the browser/Capacitor geolocation (`VITE_TELEMETRY_MODE=gps`) and is persisted in HTTP mode; the default simulator is not persisted in HTTP mode.
 - Sound uses a short Web Audio beep (no asset) and vibration uses `navigator.vibrate`, both optional.
 - The map is the same schematic SVG as the admin one (no tile map, no dependency).
 - Opening a Service Order after the arrival does not change the trip status; unloading can still be confirmed.

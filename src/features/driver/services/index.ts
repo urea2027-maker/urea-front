@@ -1,15 +1,20 @@
 import { env } from '@/config/env';
 import type { DriverService } from './driverService';
 import { createGeolocationTelemetry } from './geolocationTelemetry';
+import { createHttpDriverService } from './httpDriverService';
 import { createMockDriverService } from './mockDriverService';
 import { createMockTelemetry } from './mockTelemetry';
 import type { TelemetryService } from './telemetryService';
 
 export type { DriverService } from './driverService';
-export type { TelemetrySample, TelemetryService } from './telemetryService';
+export type { TelemetryRecord, TelemetrySample, TelemetryService } from './telemetryService';
 
-/** Mock only for now; an HTTP adapter for urea-back is added here when its endpoints exist. */
-export function createDriverService(): DriverService {
+export function createDriverService(token?: string): DriverService {
+  if (env.authMode === 'http') {
+    if (!env.apiUrl) throw new Error('VITE_API_URL is required when VITE_AUTH_MODE=http');
+    if (!token) throw new Error('An authenticated session is required for the driver API');
+    return createHttpDriverService(env.apiUrl, token);
+  }
   return createMockDriverService();
 }
 

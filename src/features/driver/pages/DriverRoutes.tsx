@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ROLE_HOME_PATH, useAuth } from '@/features/auth';
 import { SettingsPanel } from '@/shared/components';
@@ -24,14 +24,17 @@ interface DriverRoutesProps {
  */
 export function DriverRoutes({ service, telemetry }: DriverRoutesProps) {
   const { session } = useAuth();
-  const [defaultService] = useState(createDriverService);
-  const [defaultTelemetry] = useState(createTelemetryService);
+  const driverService = useMemo(
+    () => service ?? createDriverService(session?.token),
+    [service, session?.token],
+  );
+  const gps = useMemo(() => telemetry ?? createTelemetryService(), [telemetry]);
   const companyId = session?.user.companyId ?? DEFAULT_COMPANY_ID;
 
   return (
     <DriverProvider
-      service={service ?? defaultService}
-      telemetry={telemetry ?? defaultTelemetry}
+      service={driverService}
+      telemetry={gps}
       companyId={companyId}
       driverId={session?.user.id ?? ''}
     >

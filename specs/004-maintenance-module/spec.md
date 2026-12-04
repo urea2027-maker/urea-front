@@ -4,9 +4,9 @@
 
 **Created**: 2026-12-01
 
-**Status**: Implemented (mock data, front-end only)
+**Status**: Implemented (mock and HTTP services)
 
-**Input**: Technical specification "Modulo de Mantenimiento v1.1, Frota White Martins, sistema UREA" (SDD). The backend is not available yet, so data runs against the in-memory fleet mock behind the `FleetService` interface.
+**Input**: Technical specification "Modulo de Mantenimiento v1.1, Frota White Martins, sistema UREA" (SDD). The module uses the in-memory fleet mock in mock mode and the authenticated `urea-back` API in HTTP mode.
 
 ## Context
 
@@ -119,7 +119,7 @@ The `maintenance` role used to land on a placeholder panel (`/maintenance`). Thi
 - **FR-005**: The list MUST show only open SO with number, opening date and time, driver, unit, reason and status.
 - **FR-006**: The SO detail MUST have three sections: general information, opening photo evidence, repair and closure.
 - **FR-007**: Releasing MUST require the work description, accept an optional closing photo, close the SO ("Unit released"), store description, photo and release time, and notify the driver and the administrator (through the service).
-- **FR-008**: Maintenance data MUST come from `FleetService` (`releaseServiceOrder` is new); no component calls `fetch`.
+- **FR-008**: Maintenance data MUST come from `FleetService` (`releaseServiceOrder` is new), with mock and HTTP adapters; no component calls `fetch`.
 - **FR-009**: The SO forms of the driver, the admin and maintenance MUST allow taking or choosing one photo, previewing it and removing it; the photo is optional and never blocks the submission.
 - **FR-010**: A photo MUST be an image of at most 10 MB; otherwise it is rejected with a message.
 - **FR-011**: The SO MUST keep the opening photo, the closing photo, the description of the driver, the description of the technician and the release time.
@@ -147,4 +147,4 @@ The `maintenance` role used to land on a placeholder panel (`/maintenance`). Thi
 - The notification on release is a contract of `FleetService.releaseServiceOrder` (the backend notifies the driver and the admin); the mock only records it. Push notifications to maintenance when an SO is opened are out of scope.
 - The shared "new Service Order" form (and its `serviceOrder.*` texts) moves from `admin` to `fleet` because two modules use it.
 - Photo files are read with the browser (a file input, with `capture` for the camera); no native camera plugin.
-- **Out of scope** (later phases): moving an SO through "In progress" / "Resolved" from this screen, re-inspection of the driver after a release, push notifications, uploading photos to storage, a tile map.
+- **Out of scope** (later phases): moving an SO through "In progress" / "Resolved" from this screen, re-inspection of the driver after a release, push notifications to maintenance when an SO is opened, a tile map.

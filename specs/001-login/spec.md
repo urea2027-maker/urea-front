@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Implemented (mock backend)
+**Status**: Implemented (mock and HTTP backends)
 
 **Input**: User description: "Create a login for the company Urea using its logo, with light and dark mode, in Spanish, Portuguese and English, as a web app that can later ship to the Android and iOS stores."
 
@@ -126,7 +126,7 @@ The user can choose to stay signed in across browser restarts.
 
 ## Assumptions
 
-- The real login endpoint in `urea-back` does not exist yet; the contract in `contracts/auth-api.md` is a proposal to agree with the backend team.
+- The HTTP adapter uses the deployed `urea-back` login and first-password endpoints when `VITE_AUTH_MODE=http`.
 - Mock credentials (`demo@urea.com` / `Urea1234`) are for development only.
 - Password recovery, registration, social login and MFA are out of scope for this feature.
 - Tokens are kept in web storage for now; moving to `httpOnly` cookies or secure native storage is a follow-up before production.
