@@ -1,4 +1,4 @@
-export type AuthErrorCode = 'invalid_credentials' | 'network' | 'unknown';
+export type AuthErrorCode = 'invalid_credentials' | 'network' | 'unknown' | 'password_policy' | 'challenge_expired' | 'rate_limited';
 
 /** Domain error. `code` is also the i18n key under `auth:errors.*`. */
 export class AuthError extends Error {

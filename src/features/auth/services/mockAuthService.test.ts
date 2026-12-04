@@ -11,7 +11,10 @@ describe('mockAuthService', () => {
   const service = createMockAuthService({ delayMs: 0 });
 
   it('returns a session for the demo credentials', async () => {
-    const session = await service.login(MOCK_CREDENTIALS);
+    const result = await service.login(MOCK_CREDENTIALS);
+    expect(result.kind).toBe('authenticated');
+    if (result.kind !== 'authenticated') throw new Error('mock login should not require a password change');
+    const { session } = result;
     expect(session.token).toBeTruthy();
     expect(session.user.email).toBe(MOCK_CREDENTIALS.email);
   });
@@ -22,14 +25,14 @@ describe('mockAuthService', () => {
   });
 
   it.each(ROLES)('signs in the %s user with their own role', async (role) => {
-    const session = await service.login({ email: MOCK_USERS[role].email, password: MOCK_PASSWORD });
-    expect(session.user).toEqual(MOCK_USERS[role]);
+    const result = await service.login({ email: MOCK_USERS[role].email, password: MOCK_PASSWORD });
+    expect(result).toMatchObject({ kind: 'authenticated', session: { user: MOCK_USERS[role] } });
   });
 
   it('ignores email casing and surrounding spaces', async () => {
     await expect(
       service.login({ email: '  DRIVER@urea.com ', password: MOCK_PASSWORD }),
-    ).resolves.toMatchObject({ user: { role: 'driver' } });
+    ).resolves.toMatchObject({ kind: 'authenticated', session: { user: { role: 'driver' } } });
   });
 
   it('rejects wrong credentials with invalid_credentials', async () => {

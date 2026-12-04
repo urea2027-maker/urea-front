@@ -24,3 +24,13 @@ export interface Session {
   token: string;
   user: User;
 }
+
+export interface PasswordChangeChallenge {
+  challenge: 'new_password_required';
+  username: string;
+  session: string;
+}
+
+export type LoginResult =
+  | { kind: 'authenticated'; session: Session }
+  | { kind: 'password_change_required'; challenge: PasswordChangeChallenge };

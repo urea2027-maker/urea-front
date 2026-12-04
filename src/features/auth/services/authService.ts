@@ -1,6 +1,7 @@
-import type { Credentials, Session } from '../types';
+import type { Credentials, LoginResult, PasswordChangeChallenge, Session } from '../types';
 
-/** Contract every auth backend adapter must fulfil (mock today, urea-back later). */
+/** Contract every auth backend adapter must fulfil. */
 export interface AuthService {
-  login(credentials: Credentials): Promise<Session>;
+  login(credentials: Credentials): Promise<LoginResult>;
+  completeNewPassword(challenge: PasswordChangeChallenge, newPassword: string): Promise<Session>;
 }

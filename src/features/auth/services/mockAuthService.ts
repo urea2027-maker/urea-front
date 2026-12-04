@@ -1,5 +1,5 @@
 import { AuthError } from '../errors';
-import type { Role, User } from '../types';
+import type { LoginResult, Role, User } from '../types';
 import type { AuthService } from './authService';
 
 export const MOCK_PASSWORD = 'Urea1234';
@@ -44,7 +44,10 @@ export function createMockAuthService({ delayMs = 500 }: { delayMs?: number } = 
       const user = Object.values<User>(MOCK_USERS).find((u) => u.email === normalizedEmail);
       if (!user || password !== MOCK_PASSWORD) throw new AuthError('invalid_credentials');
 
-      return { token: 'mock-token', user };
+      return { kind: 'authenticated', session: { token: 'mock-token', user } } satisfies LoginResult;
+    },
+    async completeNewPassword() {
+      throw new AuthError('challenge_expired');
     },
   };
 }

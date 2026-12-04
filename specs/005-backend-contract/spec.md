@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Back-end implemented; front-end HTTP integration remains pending
+**Status**: Auth HTTP integration deployed; fleet and driver HTTP adapters remain pending
 
 **Input**: The `AuthService`, `FleetService` and `DriverService` interfaces of the front-end and the rules of specs 001 to 004. Machine-readable contract: [openapi.yaml](./openapi.yaml).
 
@@ -20,7 +20,7 @@ It does not choose a stack. Whatever is chosen must pass the checks in _Acceptan
 
 | Area        | Endpoints                                                                                                           | Roles                          |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| Auth        | `POST /auth/login`                                                                                                  | public                         |
+| Auth        | `POST /auth/login`, `POST /auth/new-password`                                                                       | public                         |
 | Fleet       | `GET /fleet`, `PUT /drivers/{id}/destination`, `POST /service-orders`                                               | admin, maintenance (see below) |
 | Maintenance | `POST /service-orders/{id}/release`                                                                                 | maintenance                    |
 | Driver      | `GET /driver/trip`, `POST /driver/{inspection,service-orders,trip/start,trip/arrival,trip/unload,speed-violations}` | driver                         |
@@ -43,9 +43,10 @@ Per endpoint role: `GET /fleet` admin and maintenance; `PUT /drivers/{id}/destin
 
 ### Auth contract fix
 
-`001-login/contracts/auth-api.md` returns `user` as `{ id, name, email }`. The front-end needs
-`role` and `companyId` too (`Session` in `auth/types.ts`; routing and tenancy depend on them), and
-`avatarUrl` is optional. `openapi.yaml` is the corrected shape. Update the old contract to point here.
+`001-login/contracts/auth-api.md` returns `user` with `id`, `name`, `email`, `role` and `companyId`
+(`avatarUrl` is optional). A Cognito `NEW_PASSWORD_REQUIRED` response returns a short-lived challenge
+for `/auth/new-password`; the browser keeps it in memory only and stores no authenticated session
+until Cognito returns a verified ID token. MFA and token refresh remain out of scope.
 
 ### Errors
 
@@ -57,6 +58,10 @@ Body `{ "code": "not_found" | "blocked" | "invalid", "message"?: string }`.
 | 409              | `blocked`           | Open order or pending inspection stops the action                         |
 | 422              | `invalid`           | Invalid input, or a transition that is not allowed from the current state |
 | 400/401 on login | invalid credentials | As in 001                                                                 |
+| 202 on login     | password challenge  | Show the first-login password form; do not create a local session         |
+| 401 on challenge | expired challenge   | Ask the user to restart sign-in                                           |
+| 422 on challenge | weak password       | Ask for a password that satisfies the Cognito policy                      |
+| 429              | rate limited        | Ask the user to wait before retrying                                      |
 | other / no body  | `unknown`           |                                                                           |
 | no response      | `network`           | Raised by the adapter, not by the server                                  |
 
