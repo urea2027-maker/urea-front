@@ -47,9 +47,6 @@ jobs:
           VITE_AUTH_MODE: ${{ vars.VITE_AUTH_MODE || 'mock' }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
           VITE_TELEMETRY_MODE: ${{ vars.VITE_TELEMETRY_MODE || 'mock' }}
-          VITE_MAINTENANCE_WHATSAPP: ${{ vars.VITE_MAINTENANCE_WHATSAPP }}
-          VITE_WHATSAPP_DRIVER_ID: ${{ vars.VITE_WHATSAPP_DRIVER_ID }}
-          VITE_WHATSAPP_DRIVER_PHONE: ${{ vars.VITE_WHATSAPP_DRIVER_PHONE }}
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4

@@ -54,11 +54,19 @@ export interface ServiceOrder {
   releasedAt?: string;
 }
 
+export interface WhatsAppContact {
+  id: string;
+  name: string;
+  /** Digits only, with country code. */
+  phone: string;
+}
+
 export interface FleetSnapshot {
   tractors: Vehicle[];
   trailers: Vehicle[];
   drivers: Driver[];
   serviceOrders: ServiceOrder[];
+  maintenanceContacts: WhatsAppContact[];
 }
 
 export interface FleetSummary {

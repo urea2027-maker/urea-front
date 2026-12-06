@@ -11,10 +11,7 @@ import { ControlPanelPage } from './ControlPanelPage';
  * Pages of the admin module, mounted at `/admin/*`. One provider holds the fleet of the company,
  * so moving between pages does not reload it.
  */
-export function AdminRoutes({
-  service,
-  maintenanceWhatsappNumber,
-}: { service?: FleetService; maintenanceWhatsappNumber?: string }) {
+export function AdminRoutes({ service }: { service?: FleetService }) {
   const { session } = useAuth();
   const fleetService = useMemo(
     () => service ?? createFleetService(session?.token),
@@ -26,15 +23,7 @@ export function AdminRoutes({
     <FleetProvider service={fleetService} companyId={companyId}>
       <AdminLayout companyId={companyId}>
         <Routes>
-          <Route
-            index
-            element={
-              <ControlPanelPage
-                companyName={COMPANIES[companyId].name}
-                maintenanceWhatsappNumber={maintenanceWhatsappNumber}
-              />
-            }
-          />
+          <Route index element={<ControlPanelPage companyName={COMPANIES[companyId].name} />} />
           <Route path="settings" element={<SettingsPanel />} />
           <Route path="*" element={<Navigate to={ROLE_HOME_PATH.admin} replace />} />
         </Routes>

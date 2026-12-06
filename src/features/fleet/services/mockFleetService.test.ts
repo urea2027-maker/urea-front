@@ -12,7 +12,7 @@ describe('mock fleet service', () => {
 
   it('returns an empty fleet for a company without data', async () => {
     const fleet = await createMockFleetService({ delayMs: 0, data: {} }).getFleet('white-martins');
-    expect(fleet).toEqual({ tractors: [], trailers: [], drivers: [], serviceOrders: [] });
+    expect(fleet).toEqual({ tractors: [], trailers: [], drivers: [], serviceOrders: [], maintenanceContacts: [] });
   });
 
   it('assigns a trimmed destination without creating a Service Order', async () => {

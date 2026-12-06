@@ -150,6 +150,7 @@ const whiteMartins: FleetSnapshot = {
   ],
   drivers,
   serviceOrders,
+  maintenanceContacts: [],
 };
 
 /** Seed per company: a company without an entry has an empty fleet. */
@@ -162,4 +163,5 @@ export const EMPTY_FLEET: FleetSnapshot = {
   trailers: [],
   drivers: [],
   serviceOrders: [],
+  maintenanceContacts: [],
 };

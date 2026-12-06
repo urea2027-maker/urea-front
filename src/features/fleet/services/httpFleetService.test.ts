@@ -29,6 +29,7 @@ const fleet: FleetSnapshot = {
   trailers: [{ plate: driver.trailerPlate }],
   drivers: [driver],
   serviceOrders: [order],
+  maintenanceContacts: [],
 };
 
 function mockFetch(impl: (...args: Parameters<typeof fetch>) => Promise<Response>) {

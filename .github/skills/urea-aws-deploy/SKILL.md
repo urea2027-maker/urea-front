@@ -18,7 +18,7 @@ Files to copy to a new front-end:
 2. Deploy the stack, changing `GitHubRepo`, `BucketName`, `CloudFrontDistributionId`:
    `aws cloudformation deploy --stack-name <app>-github-deploy --template-file infra/aws/github-deploy-role.yml --capabilities CAPABILITY_NAMED_IAM --parameter-overrides ...`
    Use `CreateOidcProvider=false` if the account already has the GitHub provider (one per account).
-3. In the repo: Settings → Secrets and variables → Actions → **Variables**: `AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`, optional `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_AUTH_MODE`, `VITE_API_URL`, `VITE_TELEMETRY_MODE`, `VITE_MAINTENANCE_WHATSAPP`, `VITE_WHATSAPP_DRIVER_ID`, `VITE_WHATSAPP_DRIVER_PHONE`.
+3. In the repo: Settings → Secrets and variables → Actions → **Variables**: `AWS_ROLE_ARN`, `AWS_REGION`, `S3_BUCKET`, optional `CLOUDFRONT_DISTRIBUTION_ID`, `VITE_AUTH_MODE`, `VITE_API_URL`, `VITE_TELEMETRY_MODE`. Contact phones belong in the authenticated backend data store, never in `VITE_*` build variables.
 4. Push to `main` or run the workflow manually.
 
 ## Rules

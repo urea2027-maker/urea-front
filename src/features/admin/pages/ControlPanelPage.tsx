@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { env } from '@/config/env';
 import { NewServiceOrderDialog, summarize, useFleet } from '@/features/fleet';
 import { Alert, Button, ChatIcon } from '@/shared/components';
 import { DriverCard } from '../components/DriverCard';
@@ -12,10 +11,7 @@ import { SummaryCards } from '../components/SummaryCards';
 import styles from './ControlPanelPage.module.css';
 
 /** Fleet overview of the company: summary, GPS map, driver card and the drivers table. */
-export function ControlPanelPage({
-  companyName,
-  maintenanceWhatsappNumber = env.maintenanceWhatsapp,
-}: { companyName: string; maintenanceWhatsappNumber?: string }) {
+export function ControlPanelPage({ companyName }: { companyName: string }) {
   const { t } = useTranslation('admin');
   const { state, reload } = useFleet();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -44,18 +40,19 @@ export function ControlPanelPage({
           <p className={styles.subtitle}>{t('subtitle', { company: companyName })}</p>
         </div>
         <div className={styles.headerActions}>
-          {maintenanceWhatsappNumber && (
+          {state.status === 'ready' && state.fleet.maintenanceContacts.map((contact) => (
             <a
+              key={contact.id}
               className={styles.whatsapp}
-              href={`https://wa.me/${maintenanceWhatsappNumber}?text=${encodeURIComponent(t('header.maintenanceWhatsappText'))}`}
+              href={`https://wa.me/${contact.phone}?text=${encodeURIComponent(t('header.maintenanceWhatsappText', { name: contact.name }))}`}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={t('header.maintenanceWhatsappAria')}
+              aria-label={t('header.maintenanceWhatsappAria', { name: contact.name })}
             >
               <ChatIcon />
-              {t('header.maintenanceWhatsapp')}
+              {t('header.maintenanceWhatsapp', { name: contact.name })}
             </a>
-          )}
+          ))}
           <Button disabled={state.status !== 'ready'} onClick={() => setCreating(true)}>
             <span aria-hidden="true">+</span>
             {t('header.newServiceOrder')}

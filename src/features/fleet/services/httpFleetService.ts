@@ -37,13 +37,18 @@ function isServiceOrder(value: unknown): value is ServiceOrder {
     (value.releasedAt === undefined || isString(value.releasedAt));
 }
 
+function isWhatsAppContact(value: unknown): boolean {
+  return isRecord(value) && isString(value.id) && isString(value.name) && isString(value.phone);
+}
+
 function isFleetSnapshot(value: unknown): value is FleetSnapshot {
   return isRecord(value) && Array.isArray(value.tractors) && value.tractors.every(
     (vehicle) => isRecord(vehicle) && isString(vehicle.plate),
   ) && Array.isArray(value.trailers) && value.trailers.every(
     (vehicle) => isRecord(vehicle) && isString(vehicle.plate),
   ) && Array.isArray(value.drivers) && value.drivers.every(isDriver) &&
-    Array.isArray(value.serviceOrders) && value.serviceOrders.every(isServiceOrder);
+    Array.isArray(value.serviceOrders) && value.serviceOrders.every(isServiceOrder) &&
+    Array.isArray(value.maintenanceContacts) && value.maintenanceContacts.every(isWhatsAppContact);
 }
 
 function mapFailure(error: unknown): FleetError {

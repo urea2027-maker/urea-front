@@ -7,9 +7,9 @@
   "header": {
     "role": "Administrator",
     "newServiceOrder": "New Service Order",
-    "maintenanceWhatsapp": "Contact maintenance on WhatsApp",
-    "maintenanceWhatsappAria": "Message maintenance on WhatsApp",
-    "maintenanceWhatsappText": "Hello, I am contacting you from fleet administration."
+    "maintenanceWhatsapp": "Contact {{name}} on WhatsApp",
+    "maintenanceWhatsappAria": "Message {{name}} on WhatsApp",
+    "maintenanceWhatsappText": "Hello {{name}}, I am contacting you from fleet administration."
   },
   "title": "Control Panel",
   "subtitle": "{{company}} fleet",

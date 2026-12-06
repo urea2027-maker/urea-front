@@ -87,6 +87,7 @@ describe('operational units', () => {
     trailers: [{ plate: driver.trailerPlate }, { plate: 'BBB-0002' }],
     drivers: [driver],
     serviceOrders: [{ ...order(status), unit }],
+    maintenanceContacts: [],
   });
 
   it.each([

@@ -56,7 +56,7 @@ describe('FleetProvider', () => {
   it('shows nothing from the previous company while another one loads', async () => {
     const service = createMockFleetService({
       delayMs: 0,
-      data: { 'white-martins': { tractors: [], trailers: [], serviceOrders: [], drivers: [] } },
+      data: { 'white-martins': { tractors: [], trailers: [], serviceOrders: [], drivers: [], maintenanceContacts: [] } },
     });
     const other = 'other-co' as CompanyId; // a second tenant, not registered in the UI yet
 
