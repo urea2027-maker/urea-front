@@ -76,10 +76,10 @@ describe('Control Panel', () => {
   });
 
   it('shows a WhatsApp link to maintenance when a contact number is configured', async () => {
-    renderAdmin({ maintenanceWhatsappNumber: '5567992199841' });
+    renderAdmin({ maintenanceWhatsappNumber: '5511999991000' });
     const link = await screen.findByRole('link', { name: 'Message maintenance on WhatsApp' });
 
-    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/5567992199841\?text=/));
+    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/5511999991000\?text=/));
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });

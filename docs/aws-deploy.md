@@ -79,7 +79,8 @@ Haz merge a `main`, o ejecuta el workflow a mano: **Actions → Deploy to AWS S3
 
 - Archivos con hash en el nombre (`assets/*`, `workbox-*.js`, iconos): caché de 1 año.
 - `index.html`, `sw.js` y `manifest.webmanifest`: `no-cache`, para que las versiones nuevas se
-  vean de inmediato.
+  vean de inmediato. La invalidación también limpia `/assets/*` para retirar bundles antiguos de
+  la caché de CloudFront.
 - `--delete` elimina del bucket los archivos que ya no existen en el build.
 
 ## Problemas frecuentes
