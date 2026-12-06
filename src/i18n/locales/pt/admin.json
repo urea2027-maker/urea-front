@@ -6,7 +6,10 @@
   },
   "header": {
     "role": "Administrador",
-    "newServiceOrder": "Nova Ordem de Serviço"
+    "newServiceOrder": "Nova Ordem de Serviço",
+    "maintenanceWhatsapp": "Contatar manutenção pelo WhatsApp",
+    "maintenanceWhatsappAria": "Enviar mensagem para manutenção pelo WhatsApp",
+    "maintenanceWhatsappText": "Olá, estou entrando em contato pela administração da frota."
   },
   "title": "Painel de Controle",
   "subtitle": "Frota {{company}}",

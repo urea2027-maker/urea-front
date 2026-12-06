@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { env } from '@/config/env';
 import { Button, ChatIcon } from '@/shared/components';
 import {
   activeOrdersOf,
@@ -7,6 +8,7 @@ import {
   type ServiceOrder,
 } from '@/features/fleet';
 import { formatDateTime } from '@/shared/lib/format';
+import { whatsappPhoneForDriver } from '../lib/whatsappContact';
 import { DestinationForm } from './DestinationForm';
 import { StatusBadge } from './StatusBadge';
 import styles from './DriverCard.module.css';
@@ -33,7 +35,8 @@ export function DriverCard({ driver, orders, onClose }: DriverCardProps) {
   }
 
   const active = activeOrdersOf(driver.id, orders);
-  const whatsappUrl = `https://wa.me/${driver.phone}?text=${encodeURIComponent(
+  const whatsappPhone = whatsappPhoneForDriver(driver, env.whatsappDriverId, env.whatsappDriverPhone);
+  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(
     t('card.whatsappText', { name: driver.name }),
   )}`;
 

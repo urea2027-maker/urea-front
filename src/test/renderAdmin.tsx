@@ -10,11 +10,15 @@ import { renderWithProviders } from './renderWithProviders';
 export function renderAdmin({
   service = createMockFleetService({ delayMs: 0 }),
   route = '/admin',
-}: { service?: FleetService; route?: string } = {}) {
+  maintenanceWhatsappNumber,
+}: { service?: FleetService; route?: string; maintenanceWhatsappNumber?: string } = {}) {
   sessionStore.save({ token: 't', user: MOCK_USERS.admin }, false);
   return renderWithProviders(
     <Routes>
-      <Route path="/admin/*" element={<AdminRoutes service={service} />} />
+      <Route
+        path="/admin/*"
+        element={<AdminRoutes service={service} maintenanceWhatsappNumber={maintenanceWhatsappNumber} />}
+      />
     </Routes>,
     { route },
   );

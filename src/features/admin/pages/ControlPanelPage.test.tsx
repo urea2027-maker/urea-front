@@ -72,7 +72,16 @@ describe('Control Panel', () => {
     const heading = await screen.findByRole('heading', { level: 1, name: 'Control Panel' });
     const row = heading.closest('header')!;
     const button = within(row).getByRole('button', { name: 'New Service Order' });
-    expect(row.lastElementChild).toBe(button);
+    expect(row.lastElementChild).toContainElement(button);
+  });
+
+  it('shows a WhatsApp link to maintenance when a contact number is configured', async () => {
+    renderAdmin({ maintenanceWhatsappNumber: '5567992199841' });
+    const link = await screen.findByRole('link', { name: 'Message maintenance on WhatsApp' });
+
+    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/5567992199841\?text=/));
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
   it('shows an error with a retry that loads the fleet', async () => {

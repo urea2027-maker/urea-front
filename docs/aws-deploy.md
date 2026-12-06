@@ -63,6 +63,9 @@ En GitHub: **Settings → Secrets and variables → Actions → Variables** (no 
 | `VITE_AUTH_MODE`             | No (por defecto `mock`) | `http`                                                    |
 | `VITE_API_URL`               | Solo con `http`         | `https://api.urea.com`                                    |
 | `VITE_TELEMETRY_MODE`        | No (por defecto `mock`) | `gps`                                                     |
+| `VITE_MAINTENANCE_WHATSAPP`  | No                      | Número para `wa.me`, solo dígitos con código de país     |
+| `VITE_WHATSAPP_DRIVER_ID`    | No                      | ID exacto del conductor cuyo contacto se sobrescribe    |
+| `VITE_WHATSAPP_DRIVER_PHONE` | No                      | Teléfono para ese enlace, solo dígitos con código país  |
 
 Con `VITE_TELEMETRY_MODE=gps`, el módulo del conductor solicita geolocalización del navegador y
 envía la posición/velocidad al backend en modo HTTP. El dispositivo debe conceder permiso de

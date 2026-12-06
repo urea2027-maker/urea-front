@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { env } from '@/config/env';
 import { NewServiceOrderDialog, summarize, useFleet } from '@/features/fleet';
-import { Alert, Button } from '@/shared/components';
+import { Alert, Button, ChatIcon } from '@/shared/components';
 import { DriverCard } from '../components/DriverCard';
 import { DriversTable } from '../components/DriversTable';
 import { FleetMap } from '../components/FleetMap';
@@ -11,7 +12,10 @@ import { SummaryCards } from '../components/SummaryCards';
 import styles from './ControlPanelPage.module.css';
 
 /** Fleet overview of the company: summary, GPS map, driver card and the drivers table. */
-export function ControlPanelPage({ companyName }: { companyName: string }) {
+export function ControlPanelPage({
+  companyName,
+  maintenanceWhatsappNumber = env.maintenanceWhatsapp,
+}: { companyName: string; maintenanceWhatsappNumber?: string }) {
   const { t } = useTranslation('admin');
   const { state, reload } = useFleet();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -39,10 +43,24 @@ export function ControlPanelPage({ companyName }: { companyName: string }) {
           <h1 className={styles.title}>{t('title')}</h1>
           <p className={styles.subtitle}>{t('subtitle', { company: companyName })}</p>
         </div>
-        <Button disabled={state.status !== 'ready'} onClick={() => setCreating(true)}>
-          <span aria-hidden="true">+</span>
-          {t('header.newServiceOrder')}
-        </Button>
+        <div className={styles.headerActions}>
+          {maintenanceWhatsappNumber && (
+            <a
+              className={styles.whatsapp}
+              href={`https://wa.me/${maintenanceWhatsappNumber}?text=${encodeURIComponent(t('header.maintenanceWhatsappText'))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('header.maintenanceWhatsappAria')}
+            >
+              <ChatIcon />
+              {t('header.maintenanceWhatsapp')}
+            </a>
+          )}
+          <Button disabled={state.status !== 'ready'} onClick={() => setCreating(true)}>
+            <span aria-hidden="true">+</span>
+            {t('header.newServiceOrder')}
+          </Button>
+        </div>
       </header>
 
       {state.status === 'loading' && (
