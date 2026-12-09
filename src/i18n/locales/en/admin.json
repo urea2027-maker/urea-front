@@ -4,6 +4,7 @@
     "controlPanel": "Control Panel",
     "users": "User management",
     "fleets": "Fleet management",
+    "assignments": "Dispatch assignments",
     "settings": "Settings"
   },
   "header": {
@@ -25,7 +26,7 @@
     "serviceOrders": "Active Service Orders",
     "serviceOrdersHint": "Only events that prevent operation",
     "driversOnRoute": "Drivers on route",
-    "driversOnRouteHint": "With an assigned destination and operating normally",
+    "driversOnRouteHint": "Trip started and operating normally",
     "operationalFleet": "Active operational fleet",
     "operationalPercent": "{{percent}}% operational",
     "tractorsTotal": "{{count}} Tractor units",
@@ -205,6 +206,8 @@
     "create": "Register fleet",
     "edit": "Edit",
     "delete": "Delete",
+    "assigned": "Assigned to a driver",
+    "available": "Available",
     "deleteAria": "Delete fleet with tractor {{plate}}",
     "loading": "Loading fleets…",
     "retry": "Retry",
@@ -213,6 +216,7 @@
       "tractorPlate": "Tractor plate",
       "trailerPlate": "Trailer plate",
       "model": "Vehicle/unit model",
+      "assignment": "Assignment",
       "actions": "Actions"
     },
     "form": {
@@ -235,7 +239,7 @@
     "errors": {
       "network": "We couldn't connect. Try again.",
       "not_found": "We couldn't find that fleet record.",
-      "blocked": "One of the plates is already registered to another fleet.",
+      "blocked": "The plate is already in use or the unit is assigned and cannot be changed.",
       "invalid": "Check the details and try again.",
       "forbidden": "You don't have permission to manage fleets.",
       "unknown": "Something went wrong. Try again."
@@ -246,6 +250,76 @@
       "irreversible": "Both plates will be released. This action can't be undone.",
       "cancel": "Cancel",
       "confirm": "Delete permanently"
+    }
+  },
+  "dispatchAssignments": {
+    "title": "Dispatch assignments",
+    "description": "Assign a unit, issue the dispatch sheet, and prepare the driver's route.",
+    "openForDriver": "View dispatch assignments",
+    "create": "New assignment",
+    "loading": "Loading assignments…",
+    "syncingFleet": "Syncing the fleet panel…",
+    "fleetError": "The fleet panel couldn't sync. Retry before assigning.",
+    "retry": "Retry",
+    "noOptions": "There are no available drivers or units. Check registered users and fleets.",
+    "manageDrivers": "Manage users",
+    "manageUnits": "Manage fleets",
+    "empty": "There are no assigned dispatches.",
+    "created": "Dispatch {{number}} created and assigned to the driver.",
+    "columns": {
+      "driver": "Driver",
+      "unit": "Tractor / trailer",
+      "origin": "Origin",
+      "destination": "Destination",
+      "product": "Product",
+      "dispatch": "Dispatch No.",
+      "issuedAt": "Issued",
+      "status": "Status"
+    },
+    "status": {
+      "idle": "Ready to depart",
+      "on_route": "On route",
+      "arrived": "At destination",
+      "completed": "Completed"
+    },
+    "reasons": {
+      "trip_active": "trip in progress",
+      "service_order_active": "active service order",
+      "dispatch_assigned": "already has an unfinished dispatch"
+    },
+    "form": {
+      "title": "Create dispatch assignment",
+      "description": "The system generates the number, date, and signature code. The trip starts awaiting inspection.",
+      "driver": "Driver user",
+      "unit": "Registered unit",
+      "selectDriver": "Select a driver",
+      "selectUnit": "Select an available unit",
+      "originName": "Origin name",
+      "originAddress": "Origin address",
+      "originLatitude": "Origin latitude",
+      "originLongitude": "Origin longitude",
+      "destinationName": "Destination name",
+      "destinationAddress": "Destination address",
+      "destinationLatitude": "Destination latitude",
+      "destinationLongitude": "Destination longitude",
+      "product": "Product or cargo",
+      "cancel": "Cancel",
+      "create": "Issue dispatch"
+    },
+    "validation": {
+      "driver": "Select an available driver.",
+      "unit": "Select an available unit.",
+      "required": "Complete this field.",
+      "tooLong": "Text must not exceed 120 characters.",
+      "coordinates": "Enter valid coordinates: latitude -90 to 90 and longitude -180 to 180."
+    },
+    "errors": {
+      "network": "We couldn't connect. Try again.",
+      "not_found": "We couldn't find the driver user or registered unit.",
+      "blocked": "The driver or unit is no longer available; check trips and active service orders.",
+      "invalid": "Check the dispatch details and try again.",
+      "forbidden": "You don't have permission to assign dispatches.",
+      "unknown": "We couldn't save the assignment. Try again."
     }
   },
   "detail": {

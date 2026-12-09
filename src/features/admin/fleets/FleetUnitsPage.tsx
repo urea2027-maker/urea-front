@@ -140,6 +140,7 @@ export function FleetUnitsPage({ service }: { service?: FleetUnitService }) {
                 <th scope="col">{t('fleetUnits.columns.tractorPlate')}</th>
                 <th scope="col">{t('fleetUnits.columns.trailerPlate')}</th>
                 <th scope="col">{t('fleetUnits.columns.model')}</th>
+                <th scope="col">{t('fleetUnits.columns.assignment')}</th>
                 <th scope="col">{t('fleetUnits.columns.actions')}</th>
               </tr>
             </thead>
@@ -149,21 +150,26 @@ export function FleetUnitsPage({ service }: { service?: FleetUnitService }) {
                   <th scope="row">{unit.tractorPlate}</th>
                   <td>{unit.trailerPlate}</td>
                   <td>{unit.model}</td>
+                  <td>{unit.assignedDriverId ? t('fleetUnits.assigned') : t('fleetUnits.available')}</td>
                   <td className={styles.actions}>
-                    <Button variant="ghost" onClick={() => setEditingUnit(unit)}>
-                      {t('fleetUnits.edit')}
-                    </Button>
-                    <Button
-                      variant="danger"
-                      aria-label={t('fleetUnits.deleteAria', { plate: unit.tractorPlate })}
-                      onClick={() => {
-                        setDeleteError(null);
-                        setDeleteTarget(unit);
-                      }}
-                    >
-                      <TrashIcon />
-                      {t('fleetUnits.delete')}
-                    </Button>
+                    {!unit.assignedDriverId && (
+                      <>
+                        <Button variant="ghost" onClick={() => setEditingUnit(unit)}>
+                          {t('fleetUnits.edit')}
+                        </Button>
+                        <Button
+                          variant="danger"
+                          aria-label={t('fleetUnits.deleteAria', { plate: unit.tractorPlate })}
+                          onClick={() => {
+                            setDeleteError(null);
+                            setDeleteTarget(unit);
+                          }}
+                        >
+                          <TrashIcon />
+                          {t('fleetUnits.delete')}
+                        </Button>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}

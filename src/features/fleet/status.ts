@@ -7,13 +7,23 @@ export function activeOrdersOf(driverId: string, orders: readonly ServiceOrder[]
   return orders.filter((o) => o.driverId === driverId && isOrderActive(o));
 }
 
-/** Open order > temporary stop > scheduled destination > nothing assigned. */
+/** Open order > temporary stop > actual trip status > legacy destination fallback. */
 export function operationalStatus(
   driver: Driver,
   orders: readonly ServiceOrder[],
 ): OperationalStatus {
   if (activeOrdersOf(driver.id, orders).length > 0) return 'stopped_os';
   if (driver.stoppedTemporarily) return 'stopped_temp';
+  switch (driver.tripStatus) {
+    case 'idle':
+      return driver.destination ? 'assigned' : 'unassigned';
+    case 'on_route':
+      return 'on_route';
+    case 'arrived':
+      return 'arrived';
+    case 'completed':
+      return 'unassigned';
+  }
   if (driver.destination) return 'on_route';
   return 'unassigned';
 }

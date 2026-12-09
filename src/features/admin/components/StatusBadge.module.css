@@ -22,6 +22,14 @@
   --status-color: var(--color-success);
 }
 
+.badge[data-status='assigned'] {
+  --status-color: var(--color-primary);
+}
+
+.badge[data-status='arrived'] {
+  --status-color: var(--color-warning);
+}
+
 .badge[data-status='stopped_os'] {
   --status-color: var(--color-danger);
 }

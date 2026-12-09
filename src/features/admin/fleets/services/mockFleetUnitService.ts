@@ -52,6 +52,7 @@ export function createMockFleetUnitService({ delayMs = 0 }: { delayMs?: number }
       await pause(delayMs);
       const index = units.findIndex((unit) => unit.id === id);
       if (index < 0) throw new FleetUnitError('not_found');
+      if (units[index].assignedDriverId) throw new FleetUnitError('blocked');
       units[index] = { id, ...validate(input, id, units) };
       return structuredClone(units[index]);
     },
@@ -59,7 +60,16 @@ export function createMockFleetUnitService({ delayMs = 0 }: { delayMs?: number }
       await pause(delayMs);
       const index = units.findIndex((unit) => unit.id === id);
       if (index < 0) throw new FleetUnitError('not_found');
+      if (units[index].assignedDriverId) throw new FleetUnitError('blocked');
       units.splice(index, 1);
+    },
+    async setAssignedDriver(id, driverId) {
+      await pause(delayMs);
+      const unit = units.find((item) => item.id === id);
+      if (!unit) throw new FleetUnitError('not_found');
+      if (unit.assignedDriverId && unit.assignedDriverId !== driverId)
+        throw new FleetUnitError('blocked');
+      unit.assignedDriverId = driverId;
     },
   };
 }

@@ -30,18 +30,22 @@ The administrator signs in and lands on the Control Panel, which shows three sum
 
 ---
 
-### User Story 2 - Assign a destination to a driver (Priority: P1)
+### User Story 2 - Issue a dispatch assignment (Priority: P1; expanded by [008-dispatch-assignment](../008-dispatch-assignment/spec.md))
 
-The administrator schedules or changes the destination of a driver from the panel.
+The administrator assigns an available driver and registered tractor/trailer unit, entering the
+dispatch origin, destination, coordinates and product. The dispatch assignment is the source for the
+driver's dispatch sheet, route and operational fleet data. The legacy destination-only API is not used
+by the admin interface.
 
-**Independent Test**: Open a driver, type a destination, save; the table and the driver card show it.
+**Independent Test**: Create an assignment and verify that the dispatch, route map, driver card and
+fleet unit all reflect the issued trip.
 
 **Acceptance Scenarios**:
 
-1. **Given** a driver without a destination, **When** the admin assigns one, **Then** the driver shows that destination and becomes "on route". No Service Order is created.
-2. **Given** a driver with a destination, **When** the admin assigns another one, **Then** the destination is replaced and no Service Order is created.
-3. **Given** an empty destination, **When** the admin saves, **Then** a validation message is shown and nothing changes.
-4. **Given** a driver whose unit is blocked by an open Service Order, **When** the admin opens the form, **Then** assigning is disabled with an explanation.
+1. **Given** a driver, unit, origin, destination and product are valid, **When** the admin issues the assignment, **Then** the system creates the dispatch sheet and route and leaves the trip pending departure/inspection.
+2. **Given** a driver with an active trip or service order, **When** the admin tries to assign another dispatch, **Then** the operation is blocked and existing trip data remains unchanged.
+3. **Given** a unit already reserved by another driver, **When** the admin selects it, **Then** the unit is unavailable and the server rejects concurrent duplicate assignment.
+4. **Given** the driver confirms unloading, **When** the trip completes, **Then** the unit is released and the driver can receive a later dispatch.
 
 ---
 
@@ -124,13 +128,13 @@ Everything belongs to the company White Martins inside UREA.
 
 ### Functional Requirements
 
-- **FR-001**: Admin menu MUST contain two entries, "Control Panel" (landing page of the admin role) and "Settings".
+- **FR-001**: The admin menu MUST contain the control panel, user management, fleet management, dispatch assignments and settings.
 - **FR-002**: Panel MUST show an "Active operational fleet" card (operational / registered tractor units, operational percentage, totals of tractor units and trailers, chips for maintenance, immobilized and trailers OK), plus the active Service Orders and the drivers on route. A unit is operational unless an active Service Order affects it.
-- **FR-003**: Admin MUST be able to assign or change the destination of a driver; the destination is required and trimmed.
-- **FR-004**: Assigning a destination MUST NOT create a Service Order, and is disabled while the driver has an open Service Order.
+- **FR-003**: Admin MUST issue complete dispatch assignments from the dedicated admin module; see `008-dispatch-assignment/spec.md`.
+- **FR-004**: Dispatch assignment MUST NOT create a Service Order, and is rejected while the driver has an open order or an unfinished dispatch.
 - **FR-005**: A Service Order represents only an event that prevents normal operation (tractor failure, trailer problem, missing or expired documentation, or other stoppage). Affected unit: tractor / trailer / both.
 - **FR-006**: A Service Order records the affected unit, problem type, report date and time, reporter and a status: Pending → In progress → Resolved → Unit released. It is **active** until the unit is released.
-- **FR-007**: Operational status of a driver MUST be derived: open Service Order → stopped (red); else temporary stop → temporarily stopped (yellow); else destination → on route (green); else no assignment (gray).
+- **FR-007**: Operational status of a driver MUST distinguish assigned/awaiting departure from on-route; an open Service Order remains stopped (red), a temporary stop remains yellow, and only a started trip is counted as on route.
 - **FR-008**: Map MUST show a marker for each driver selected in the drivers table (all by default), colored by operational status with a legend. Selection is only done in the table (one by one or all at once); the map has no filter of its own.
 - **FR-009**: Driver card MUST show the fields listed in User Story 4, including a WhatsApp link (`wa.me`) that opens in a new tab.
 - **FR-010**: Preoperational inspection MUST be shown as completed, pending or not done.

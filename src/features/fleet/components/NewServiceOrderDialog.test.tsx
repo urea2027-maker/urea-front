@@ -72,7 +72,9 @@ describe('New Service Order', () => {
     await user.click(screen.getByRole('button', { name: 'View card of Marcos Peña' }));
     const card = screen.getByRole('region', { name: 'Driver card' });
     expect(within(card).getByText('Demo Urea')).toBeInTheDocument(); // reported by
-    expect(within(card).getByLabelText('Assign destination')).toBeDisabled();
+    expect(
+      within(card).getByRole('link', { name: 'View dispatch assignments' }),
+    ).toHaveAttribute('href', '/admin/assignments');
   });
 
   it('attaches an optional photo, with preview and removal, as the opening photo', async () => {

@@ -5,7 +5,8 @@ export type { GeoPoint };
 export type PreoperationalStatus = 'completed' | 'pending' | 'not_done';
 
 /** Derived, never stored: see `operationalStatus` in `status.ts`. */
-export type OperationalStatus = 'on_route' | 'stopped_os' | 'stopped_temp' | 'unassigned';
+export type OperationalStatus = 'assigned' | 'on_route' | 'arrived' | 'stopped_os' | 'stopped_temp' | 'unassigned';
+export type DriverTripStatus = 'idle' | 'on_route' | 'arrived' | 'completed';
 
 export type ServiceUnit = 'tractor' | 'trailer' | 'both';
 
@@ -26,6 +27,8 @@ export interface Driver {
   tractorPlate: string;
   trailerPlate: string;
   destination: string | null;
+  /** Present when the driver has a stored dispatch trip; legacy records may omit it. */
+  tripStatus?: DriverTripStatus | null;
   preoperational: PreoperationalStatus;
   /** Stopped for a reason that is not an incident (traffic, rest, loading...). */
   stoppedTemporarily: boolean;
@@ -67,6 +70,15 @@ export interface FleetSnapshot {
   drivers: Driver[];
   serviceOrders: ServiceOrder[];
   maintenanceContacts: WhatsAppContact[];
+}
+
+export interface FleetAssignmentUpdate {
+  driverId: string;
+  driverName: string;
+  tractorPlate: string;
+  trailerPlate: string;
+  destination: string;
+  position: GeoPoint;
 }
 
 export interface FleetSummary {

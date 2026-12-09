@@ -44,5 +44,11 @@ export const MOCK_TRIPS: Partial<Record<CompanyId, Record<string, DriverTrip>>> 
   'white-martins': { 'driver-user': campinasToSaoPaulo },
 };
 
+export function setMockDriverTrip(companyId: CompanyId, driverId: string, trip: DriverTrip) {
+  const company = MOCK_TRIPS[companyId] ?? {};
+  company[driverId] = structuredClone(trip);
+  MOCK_TRIPS[companyId] = company;
+}
+
 /** Orders of the admin mock go up to this number; the next one continues the sequence. */
 export const LAST_ORDER_NUMBER = 4921;

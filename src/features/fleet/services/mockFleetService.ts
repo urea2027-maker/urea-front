@@ -1,7 +1,7 @@
 import type { CompanyId } from '@/shared/company/companies';
 import { FleetError } from '../errors';
 import { activeOrdersOf, isOrderActive } from '../status';
-import type { FleetSnapshot, ReleaseNotification, ServiceOrder } from '../types';
+import type { FleetAssignmentUpdate, FleetSnapshot, ReleaseNotification, ServiceOrder } from '../types';
 import type { FleetService } from './fleetService';
 import { EMPTY_FLEET, MOCK_FLEET } from './mockFleetData';
 
@@ -33,6 +33,34 @@ export function createMockFleetService({
     async getFleet(companyId) {
       await wait(delayMs);
       return structuredClone(fleetOf(companyId));
+    },
+
+    applyDispatchAssignment(companyId, assignment: FleetAssignmentUpdate) {
+      const fleet = fleetOf(companyId);
+      const existing = fleet.drivers.find((driver) => driver.id === assignment.driverId);
+      const driver = {
+        id: assignment.driverId,
+        name: assignment.driverName,
+        phone: existing?.phone ?? '',
+        tractorPlate: assignment.tractorPlate,
+        trailerPlate: assignment.trailerPlate,
+        destination: assignment.destination,
+        tripStatus: 'idle' as const,
+        preoperational: 'pending' as const,
+        stoppedTemporarily: false,
+        position: assignment.position,
+      };
+      const tractors = fleet.tractors.some((unit) => unit.plate === assignment.tractorPlate)
+        ? fleet.tractors
+        : [...fleet.tractors, { plate: assignment.tractorPlate }];
+      const trailers = fleet.trailers.some((unit) => unit.plate === assignment.trailerPlate)
+        ? fleet.trailers
+        : [...fleet.trailers, { plate: assignment.trailerPlate }];
+      fleet.tractors = tractors;
+      fleet.trailers = trailers;
+      fleet.drivers = existing
+        ? fleet.drivers.map((item) => item.id === driver.id ? driver : item)
+        : [...fleet.drivers, driver];
     },
 
     async assignDestination(companyId, driverId, destination) {

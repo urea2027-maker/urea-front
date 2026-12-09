@@ -18,7 +18,7 @@ Same stack as 001. **No new dependencies.** The map is an SVG base with HTML mar
 | --------------------- | -------------------------------------------------------------------------------- |
 | I. Spec-Driven        | This folder                                                                      |
 | II. Feature-first     | `fleet` (data) and `admin` (UI) expose only `index.ts`; shared company in shared |
-| III. Test-first       | Status logic, service, destination schema, panel flows, routing                  |
+| III. Test-first       | Status logic, dispatch assignment, panel flows, routing                          |
 | IV. i18n              | New namespaces `fleet` and `admin`, plus `common.company`                        |
 | V. Tokens, light/dark | New tokens: `--brand-white`, `--color-warning`                                   |
 | VI. Store-ready       | Safe-area, 16px inputs, `wa.me` link works in the Capacitor shell                |
@@ -33,19 +33,20 @@ src/
 ├── features/fleet/
 │   ├── types.ts               # Driver, ServiceOrder, FleetSnapshot, statuses
 │   ├── status.ts              # operationalStatus(), summarize(), activeOrders()
-│   ├── schemas/destinationSchema.ts
 │   ├── services/              # FleetService, mock adapter + seed data per company
 │   ├── state/                 # fleetContext, FleetProvider, useFleet
 │   └── index.ts
 └── features/admin/
-    ├── layout/AdminLayout     # sidebar (Control Panel, Settings), header (user, New Service Order), footer "UREA"
-    ├── pages/                 # ControlPanelPage, SettingsPage, AdminRoutes
-    └── components/            # SummaryCards, FleetMap, DriversTable, DriverCard, DestinationForm, NewServiceOrderDialog
+    ├── layout/AdminLayout     # admin navigation, user header and UREA footer
+    ├── assignments/           # complete dispatch assignment form, list, HTTP/mock service
+    ├── pages/                 # ControlPanelPage, DispatchAssignmentsPage, SettingsPage, AdminRoutes
+    └── components/            # SummaryCards, FleetMap, DriversTable, DriverCard, NewServiceOrderDialog
 ```
 
 ## Key Decisions
 
-1. **Operational status is derived**, never stored, so the map, table and card cannot disagree.
+1. **Operational status is derived**, never stored; scheduled dispatches are distinguished from trips
+   that have actually started.
 2. **Mock per company** (`Record<CompanyId, seed>`): isolation is exercised from day one.
 3. **The admin can register a Service Order** (New Service Order button) but not advance it; advancing
    is for the maintenance module in a later phase. A unit is operational unless an active order affects it.

@@ -33,7 +33,7 @@ describe('Fleet management', () => {
     fireEvent.change(screen.getByLabelText('Tractor plate'), { target: { value: 'WMA-8422' } });
     await user.click(screen.getByRole('button', { name: 'Save changes' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'One of the plates is already registered to another fleet.',
+      'The plate is already in use or the unit is assigned and cannot be changed.',
     );
     fireEvent.change(screen.getByLabelText('Tractor plate'), { target: { value: 'WMA-1001' } });
     await user.click(screen.getByRole('button', { name: 'Save changes' }));

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button, ChatIcon } from '@/shared/components';
+import { Link } from 'react-router-dom';
+import { Button, ChatIcon, ClipboardIcon } from '@/shared/components';
 import {
   activeOrdersOf,
   operationalStatus,
@@ -7,7 +8,7 @@ import {
   type ServiceOrder,
 } from '@/features/fleet';
 import { formatDateTime } from '@/shared/lib/format';
-import { DestinationForm } from './DestinationForm';
+import { ADMIN_ASSIGNMENTS_PATH } from '../layout/AdminLayout';
 import { StatusBadge } from './StatusBadge';
 import styles from './DriverCard.module.css';
 
@@ -121,7 +122,13 @@ export function DriverCard({ driver, orders, onClose }: DriverCardProps) {
       </div>
 
       <div className={styles.block}>
-        <DestinationForm key={driver.id} driver={driver} blocked={active.length > 0} />
+        <Link
+          className={styles.whatsapp}
+          to={ADMIN_ASSIGNMENTS_PATH}
+        >
+          <ClipboardIcon />
+          {t('dispatchAssignments.openForDriver')}
+        </Link>
       </div>
 
       <a

@@ -21,15 +21,17 @@ It does not choose a stack. Whatever is chosen must pass the checks in _Acceptan
 | Area        | Endpoints                                                                                                           | Roles                          |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
 | Auth        | `POST /auth/login`, `POST /auth/new-password`                                                                       | public                         |
-| Fleet       | `GET /fleet`, `PUT /drivers/{id}/destination`, `POST /service-orders`                                               | admin, maintenance (see below) |
+| Fleet       | `GET /fleet`, `GET/POST /admin/dispatch-assignments`, `POST /service-orders`                                          | admin, maintenance (see below) |
 | Maintenance | `POST /service-orders/{id}/release`                                                                                 | maintenance                    |
 | Driver      | `GET /driver/trip`, `POST /driver/{inspection,service-orders,trip/start,trip/arrival,trip/unload,speed-violations}` | driver                         |
 | Telemetry   | `POST /driver/telemetry` (**new**, the front does not call it yet)                                                  | driver                         |
 | Uploads     | `POST /uploads` (signed URL)                                                                                        | any signed-in user             |
 | Events      | `GET /events` (SSE, phase 2, optional)                                                                              | any signed-in user             |
 
-Per endpoint role: `GET /fleet` admin and maintenance; `PUT /drivers/{id}/destination` admin only;
-`POST /service-orders` admin and maintenance; release maintenance only.
+Per endpoint role: `GET /fleet` admin and maintenance; dispatch-assignment listing/creation admin
+only; `POST /service-orders` admin and maintenance; release maintenance only. The legacy
+`PUT /drivers/{id}/destination` endpoint is retained for compatibility but is no longer used by the
+admin UI; full driver assignments use the dispatch endpoint so sheet, unit, and route stay in sync.
 
 ## Cross-cutting rules
 
@@ -154,7 +156,7 @@ Not part of this spec's delivery; listed so the work is visible.
 
 - **AC-001**: `openapi.yaml` validates (`npx @redocly/cli lint`).
 - **AC-002**: The chosen back-end passes a contract test suite that runs every rule 1 to 10 above against it, using two companies to prove isolation.
-- **AC-003**: With the three adapters in `http` mode, the demo flows work end to end: admin assigns a destination, driver inspects and starts, driver reports a problem, maintenance releases, admin sees both photos.
+- **AC-003**: With the three adapters in `http` mode, demo flows work end to end: admin assigns a driver, unit and complete dispatch, driver inspects and starts, driver reports a problem, maintenance releases, and admin sees both photos.
 - **AC-004**: Lint, type-check, i18n check and tests of the front-end still pass.
 
 ## Open questions
@@ -162,5 +164,5 @@ Not part of this spec's delivery; listed so the work is visible.
 1. **Notification channel** for the release: push (needs FCM/APNs through Capacitor), email, WhatsApp, or only in-app through SSE.
 2. **Refresh tokens / `httpOnly` cookie** (from 001).
 3. **Telemetry volume and retention**: sampling interval, how long samples are kept.
-4. **Who creates users, drivers and vehicles**: there is no admin screen for it, so a seed or an import is needed at first.
+4. Legacy driver/fleet records may still need a seed or import. Admins can create driver accounts, register fleet units, and issue dispatch assignments from the admin module.
 5. **Dispatch sheet and route**: today they are fixture data. Who issues the sheet and who traces the route (admin screen, external TMS, or both)?

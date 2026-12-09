@@ -1,6 +1,8 @@
 {
   "status": {
+    "assigned": "Asignado (pendiente de salida)",
     "on_route": "En ruta",
+    "arrived": "En destino",
     "stopped_os": "Detenido (con OS)",
     "stopped_temp": "Detenido temporal",
     "unassigned": "Sin asignación"

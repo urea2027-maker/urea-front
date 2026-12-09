@@ -4,6 +4,7 @@
     "controlPanel": "Panel de Control",
     "users": "Gestión de usuarios",
     "fleets": "Gestión de flotas",
+    "assignments": "Asignaciones de despacho",
     "settings": "Configuración"
   },
   "header": {
@@ -25,7 +26,7 @@
     "serviceOrders": "Órdenes de Servicio activas",
     "serviceOrdersHint": "Solo eventos que impiden la operación",
     "driversOnRoute": "Conductores en ruta",
-    "driversOnRouteHint": "Con destino asignado y operando con normalidad",
+    "driversOnRouteHint": "Viaje iniciado y operando con normalidad",
     "operationalFleet": "Flota operativa activa",
     "operationalPercent": "{{percent}}% operativo",
     "tractorsTotal": "{{count}} Caballos",
@@ -205,6 +206,8 @@
     "create": "Crear flota",
     "edit": "Editar",
     "delete": "Eliminar",
+    "assigned": "Asignada a un conductor",
+    "available": "Disponible",
     "deleteAria": "Eliminar flota con caballo {{plate}}",
     "loading": "Cargando flotas…",
     "retry": "Reintentar",
@@ -213,6 +216,7 @@
       "tractorPlate": "Placa del caballo mecánico",
       "trailerPlate": "Placa de la carreta",
       "model": "Modelo del vehículo/unidad",
+      "assignment": "Asignación",
       "actions": "Acciones"
     },
     "form": {
@@ -235,7 +239,7 @@
     "errors": {
       "network": "No pudimos conectarnos. Inténtalo de nuevo.",
       "not_found": "No encontramos ese registro de flota.",
-      "blocked": "Una de las placas ya está registrada en otra flota.",
+      "blocked": "La placa ya está en uso o la unidad está asignada y no puede cambiarse.",
       "invalid": "Revisa los datos e inténtalo de nuevo.",
       "forbidden": "No tienes permiso para gestionar flotas.",
       "unknown": "Algo salió mal. Inténtalo de nuevo."
@@ -246,6 +250,76 @@
       "irreversible": "Se liberarán ambas placas. Esta acción no se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar definitivamente"
+    }
+  },
+  "dispatchAssignments": {
+    "title": "Asignaciones de despacho",
+    "description": "Asigna una unidad, emite la hoja de despacho y prepara la ruta del conductor.",
+    "openForDriver": "Ver asignaciones de despacho",
+    "create": "Nueva asignación",
+    "loading": "Cargando asignaciones…",
+    "syncingFleet": "Sincronizando el panel de flota…",
+    "fleetError": "No se pudo sincronizar el panel de flota. Reintenta antes de asignar.",
+    "retry": "Reintentar",
+    "noOptions": "No hay conductores o unidades disponibles para asignar. Revisa usuarios y flotas registradas.",
+    "manageDrivers": "Gestionar usuarios",
+    "manageUnits": "Gestionar flotas",
+    "empty": "No hay despachos asignados.",
+    "created": "Despacho {{number}} creado y asignado al conductor.",
+    "columns": {
+      "driver": "Conductor",
+      "unit": "Caballo / carreta",
+      "origin": "Origen",
+      "destination": "Destino",
+      "product": "Producto",
+      "dispatch": "Nº despacho",
+      "issuedAt": "Emitido",
+      "status": "Estado"
+    },
+    "status": {
+      "idle": "Pendiente de salida",
+      "on_route": "En ruta",
+      "arrived": "En destino",
+      "completed": "Completado"
+    },
+    "reasons": {
+      "trip_active": "viaje activo",
+      "service_order_active": "orden de servicio activa",
+      "dispatch_assigned": "ya tiene un despacho sin completar"
+    },
+    "form": {
+      "title": "Crear asignación de despacho",
+      "description": "El sistema genera el número, la fecha y el código de firma. El viaje inicia en estado pendiente de inspección.",
+      "driver": "Usuario conductor",
+      "unit": "Unidad registrada",
+      "selectDriver": "Selecciona un conductor",
+      "selectUnit": "Selecciona una unidad disponible",
+      "originName": "Nombre del origen",
+      "originAddress": "Dirección del origen",
+      "originLatitude": "Latitud del origen",
+      "originLongitude": "Longitud del origen",
+      "destinationName": "Nombre del destino",
+      "destinationAddress": "Dirección del destino",
+      "destinationLatitude": "Latitud del destino",
+      "destinationLongitude": "Longitud del destino",
+      "product": "Producto o carga",
+      "cancel": "Cancelar",
+      "create": "Emitir despacho"
+    },
+    "validation": {
+      "driver": "Selecciona un conductor disponible.",
+      "unit": "Selecciona una unidad disponible.",
+      "required": "Completa este campo.",
+      "tooLong": "El texto no puede superar 120 caracteres.",
+      "coordinates": "Ingresa coordenadas válidas: latitud -90 a 90 y longitud -180 a 180."
+    },
+    "errors": {
+      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
+      "not_found": "No encontramos el usuario conductor o la unidad registrada.",
+      "blocked": "El conductor o la unidad ya no están disponibles; revisa el viaje y las órdenes activas.",
+      "invalid": "Revisa los datos del despacho e inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para asignar despachos.",
+      "unknown": "No pudimos guardar la asignación. Inténtalo de nuevo."
     }
   },
   "detail": {

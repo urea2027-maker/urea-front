@@ -20,6 +20,8 @@ function isDriver(value: unknown): value is Driver {
   return isRecord(value) && isString(value.id) && isString(value.name) && isString(value.phone) &&
     isString(value.tractorPlate) && isString(value.trailerPlate) &&
     (value.destination === null || isString(value.destination)) &&
+    (value.tripStatus === undefined || value.tripStatus === null ||
+      ['idle', 'on_route', 'arrived', 'completed'].includes(String(value.tripStatus))) &&
     ['completed', 'pending', 'not_done'].includes(String(value.preoperational)) &&
     typeof value.stoppedTemporarily === 'boolean' && isGeoPoint(value.position);
 }

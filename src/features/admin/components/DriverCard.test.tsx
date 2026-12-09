@@ -75,43 +75,12 @@ describe('driver card', () => {
 });
 
 describe('destination assignment', () => {
-  it('assigns a destination, updating the card and the table without creating an order', async () => {
+  it('opens full dispatch assignment for the selected driver', async () => {
     const user = userEvent.setup();
     renderAdmin();
 
     const card = await openCard(user, 'Juliana Valente');
-    await user.type(within(card).getByLabelText('Assign destination'), '  Planta Campinas ');
-    await user.click(within(card).getByRole('button', { name: 'Assign destination' }));
-
-    expect(await within(card).findByText('Destination updated.')).toBeInTheDocument();
-    expect(within(card).getAllByText('Planta Campinas').length).toBeGreaterThan(0);
-    expect(within(card).getByText('On route')).toBeInTheDocument();
-    expect(within(card).getByText('No active service orders.')).toBeInTheDocument();
-
-    const row = screen.getByRole('rowheader', { name: 'Juliana Valente' }).closest('tr')!;
-    expect(within(row).getByText('Planta Campinas')).toBeInTheDocument();
-    expect(
-      within(screen.getByText('Active Service Orders', { selector: 'p' }).closest('li')!).getByText(
-        '2',
-      ),
-    ).toBeInTheDocument();
-    expect(
-      within(screen.getByText('Drivers on route').closest('li')!).getByText('5'),
-    ).toBeInTheDocument();
-  });
-
-  it('replaces the destination of a driver that already has one', async () => {
-    const user = userEvent.setup();
-    renderAdmin();
-
-    const card = await openCard(user, 'Marcos Peña');
-    const field = within(card).getByLabelText('Assign destination');
-    expect(field).toHaveValue('Hospital Central, São Paulo');
-    await user.clear(field);
-    await user.type(field, 'Base Guarulhos');
-    await user.click(within(card).getByRole('button', { name: 'Assign destination' }));
-
-    expect(await within(card).findByText('Destination updated.')).toBeInTheDocument();
-    expect(within(card).queryByText('Hospital Central, São Paulo')).not.toBeInTheDocument();
+    const link = within(card).getByRole('link', { name: 'View dispatch assignments' });
+    expect(link).toHaveAttribute('href', '/admin/assignments');
   });
 });

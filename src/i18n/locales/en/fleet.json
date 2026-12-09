@@ -1,6 +1,8 @@
 {
   "status": {
+    "assigned": "Assigned (awaiting departure)",
     "on_route": "On route",
+    "arrived": "At destination",
     "stopped_os": "Stopped (with SO)",
     "stopped_temp": "Temporarily stopped",
     "unassigned": "Unassigned"

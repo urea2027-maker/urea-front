@@ -3,6 +3,7 @@ export interface FleetUnit {
   tractorPlate: string;
   trailerPlate: string;
   model: string;
+  assignedDriverId?: string | null;
 }
 
 export interface SaveFleetUnit {

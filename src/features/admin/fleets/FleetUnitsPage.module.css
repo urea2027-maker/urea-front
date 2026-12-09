@@ -38,7 +38,7 @@
 
 .table {
   width: 100%;
-  min-width: 36rem;
+  min-width: 48rem;
   border-collapse: collapse;
   text-align: left;
 }
@@ -95,6 +95,6 @@
   }
 
   .table {
-    min-width: 32rem;
+    min-width: 42rem;
   }
 }

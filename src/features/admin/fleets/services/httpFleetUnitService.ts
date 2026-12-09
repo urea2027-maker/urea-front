@@ -10,7 +10,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isFleetUnit(value: unknown): value is FleetUnit {
   return isRecord(value) && typeof value.id === 'string' &&
     typeof value.tractorPlate === 'string' && typeof value.trailerPlate === 'string' &&
-    typeof value.model === 'string';
+    typeof value.model === 'string' &&
+    (value.assignedDriverId === undefined || value.assignedDriverId === null || typeof value.assignedDriverId === 'string');
 }
 
 function mapFailure(error: unknown): FleetUnitError {

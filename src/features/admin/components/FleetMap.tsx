@@ -10,7 +10,7 @@ import { boundsOf, project } from '@/shared/lib/geo';
 import { StatusBadge } from './StatusBadge';
 import styles from './FleetMap.module.css';
 
-const STATUSES: OperationalStatus[] = ['on_route', 'stopped_os', 'stopped_temp', 'unassigned'];
+const STATUSES: OperationalStatus[] = ['assigned', 'on_route', 'arrived', 'stopped_os', 'stopped_temp', 'unassigned'];
 /** Position of a marker inside the map box, in percent. */
 function place(point: Driver['position'], bounds: ReturnType<typeof boundsOf>) {
   const { x, y } = project(point, bounds);

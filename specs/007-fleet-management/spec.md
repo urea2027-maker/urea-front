@@ -1,8 +1,8 @@
 # Especificación SDD: Gestión de flotas
 
-**Versión:** 1.0
+**Versión:** 1.1
 **Fecha:** 2026-12-09
-**Estado:** En implementación
+**Estado:** Implementado
 **Módulo:** Administración / White Martins
 
 ## Propósito
@@ -15,7 +15,8 @@ carreta, con placas únicas y un modelo asociado.
 Incluye una pantalla exclusiva del panel del administrador para listar, crear, editar y eliminar
 registros de flota; validación de campos y placas; API autenticada; y persistencia aislada por empresa.
 Las placas se consideran únicas entre los registros de flota de una misma empresa, tanto al crear
-como al editar.
+como al editar. Las unidades registradas pueden ser seleccionadas por el módulo de Asignaciones de
+despacho; registrar una unidad no le asigna automáticamente un conductor.
 
 No incluye asignación de conductores, viajes, órdenes de servicio ni cambios en vehículos o
 asignaciones operativas existentes. El registro de flota es un catálogo administrativo independiente.
@@ -28,7 +29,8 @@ asignaciones operativas existentes. El registro de flota es un catálogo adminis
   placas del caballo mecánico y de la carreta, y el modelo.
 - **RF-003**: El administrador puede crear registros con placa de caballo, placa de carreta y modelo.
 - **RF-004**: El administrador puede editar cualquiera de los campos de un registro existente.
-- **RF-005**: El administrador puede eliminar un registro solo después de confirmar la acción.
+- **RF-005**: El administrador puede eliminar un registro solo después de confirmar la acción; una
+  unidad reservada por un viaje no se puede borrar.
 - **RF-006**: Las dos placas y el modelo son obligatorios. Las placas se normalizan a mayúsculas y
   deben ser únicas entre los caballos y carretas registrados de la misma empresa.
 - **RF-007**: El servidor valida los datos y la unicidad; la validación del cliente no sustituye la
@@ -39,6 +41,8 @@ asignaciones operativas existentes. El registro de flota es un catálogo adminis
   error no se presenta como una operación exitosa.
 - **RF-010**: Los textos están traducidos a español, portugués e inglés; los formularios son
   accesibles y responsivos, con soporte de tema claro y oscuro mediante tokens existentes.
+- **RF-011**: Una unidad asignada conserva su `assignedDriverId` solo como estado de lectura; no se
+  permite editar placas/modelo ni borrarla hasta liberar la reserva al completar el viaje.
 
 ## Especificación de datos
 
@@ -76,8 +80,9 @@ registre como caballo y carreta. El `companyId` proviene de la sesión autentica
 4. La persistencia debe realizar la operación y las reservas de placas en una transacción con
    condición de no existencia/versión para impedir duplicados concurrentes.
 5. Si el modelo o cualquier placa está vacío/inválido, se rechaza la mutación sin modificar datos.
-6. El borrado elimina el registro y libera sus dos placas atómicamente; no borra órdenes, viajes ni
-   datos operativos asociados.
+6. El borrado elimina el registro y libera sus dos placas atómicamente; no borra órdenes ni viajes.
+7. No se pueden cambiar placas/modelo ni borrar una unidad mientras `assignedDriverId` mantenga una
+   asignación operativa; el módulo de despacho es quien establece y libera esa reserva.
 
 ## Casos de uso
 

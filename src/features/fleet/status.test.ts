@@ -33,6 +33,13 @@ describe('operationalStatus', () => {
     expect(operationalStatus({ ...driver, destination: null }, [])).toBe('unassigned');
   });
 
+  it('distinguishes an assigned trip from an actual departure', () => {
+    expect(operationalStatus({ ...driver, tripStatus: 'idle' }, [])).toBe('assigned');
+    expect(operationalStatus({ ...driver, tripStatus: 'on_route' }, [])).toBe('on_route');
+    expect(operationalStatus({ ...driver, tripStatus: 'arrived' }, [])).toBe('arrived');
+    expect(operationalStatus({ ...driver, tripStatus: 'completed' }, [])).toBe('unassigned');
+  });
+
   it('is temporarily stopped when stopped without an open order', () => {
     expect(operationalStatus({ ...driver, stoppedTemporarily: true }, [])).toBe('stopped_temp');
   });
@@ -78,6 +85,13 @@ describe('summarize', () => {
       immobilized: 1,
       driversOnRoute: 4,
     });
+
+  });
+
+  it('does not count a dispatch awaiting inspection as a driver on route', () => {
+    const fleet = structuredClone(MOCK_FLEET['white-martins']!);
+    fleet.drivers = [{ ...fleet.drivers[0]!, destination: 'Plant', tripStatus: 'idle' }];
+    expect(summarize(fleet).driversOnRoute).toBe(0);
   });
 });
 

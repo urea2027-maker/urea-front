@@ -102,6 +102,14 @@
   --status-color: var(--color-success);
 }
 
+.marker[data-status='assigned'] {
+  --status-color: var(--color-primary);
+}
+
+.marker[data-status='arrived'] {
+  --status-color: var(--color-warning);
+}
+
 .marker[data-status='stopped_os'] {
   --status-color: var(--color-danger);
 }
