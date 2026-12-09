@@ -9,7 +9,7 @@ describe('User management', () => {
     renderAdmin({ route: '/admin/users', usersService: createMockUserManagementService() });
 
     expect(await screen.findByRole('heading', { level: 1, name: 'User management' })).toBeVisible();
-    const ownRow = screen.getByRole('row', { name: /demo@urea\.com/ });
+    const ownRow = await screen.findByRole('row', { name: /demo@urea\.com/ });
     expect(within(ownRow).queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'User management' })).toHaveAttribute(
       'aria-current',
