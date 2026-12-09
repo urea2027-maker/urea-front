@@ -17,7 +17,7 @@ describe('admin shell', () => {
       within(nav)
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual(['Control Panel', 'User management', 'Settings']);
+    ).toEqual(['Control Panel', 'User management', 'Fleet management', 'Settings']);
     expect(within(nav).getByRole('link', { name: 'Control Panel' })).toHaveAttribute(
       'aria-current',
       'page',

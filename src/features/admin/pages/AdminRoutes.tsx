@@ -8,6 +8,8 @@ import { AdminLayout } from '../layout/AdminLayout';
 import { ControlPanelPage } from './ControlPanelPage';
 import { UsersPage } from '../users/UsersPage';
 import type { UserManagementService } from '../users/services/userManagementService';
+import { FleetUnitsPage } from '../fleets/FleetUnitsPage';
+import type { FleetUnitService } from '../fleets/services/fleetUnitService';
 
 /**
  * Pages of the admin module, mounted at `/admin/*`. One provider holds the fleet of the company,
@@ -16,9 +18,11 @@ import type { UserManagementService } from '../users/services/userManagementServ
 export function AdminRoutes({
   service,
   usersService,
+  fleetUnitService,
 }: {
   service?: FleetService;
   usersService?: UserManagementService;
+  fleetUnitService?: FleetUnitService;
 }) {
   const { session } = useAuth();
   const fleetService = useMemo(
@@ -33,6 +37,7 @@ export function AdminRoutes({
         <Routes>
           <Route index element={<ControlPanelPage companyName={COMPANIES[companyId].name} />} />
           <Route path="users" element={<UsersPage service={usersService} />} />
+          <Route path="fleets" element={<FleetUnitsPage service={fleetUnitService} />} />
           <Route path="settings" element={<SettingsPanel />} />
           <Route path="*" element={<Navigate to={ROLE_HOME_PATH.admin} replace />} />
         </Routes>

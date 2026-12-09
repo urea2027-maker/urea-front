@@ -3,6 +3,7 @@
     "label": "Main navigation",
     "controlPanel": "Control Panel",
     "users": "User management",
+    "fleets": "Fleet management",
     "settings": "Settings"
   },
   "header": {
@@ -194,6 +195,55 @@
       "message": "Are you sure you want to delete {{name}}?",
       "irreversible": "This action is permanent and can't be undone.",
       "blocked": "This user can't be deleted: they may be the last administrator or a driver with an active service order.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    }
+  },
+  "fleetUnits": {
+    "title": "Fleet management",
+    "description": "Register and manage tractor and trailer combinations.",
+    "create": "Register fleet",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteAria": "Delete fleet with tractor {{plate}}",
+    "loading": "Loading fleets…",
+    "retry": "Retry",
+    "empty": "No fleets have been registered yet.",
+    "columns": {
+      "tractorPlate": "Tractor plate",
+      "trailerPlate": "Trailer plate",
+      "model": "Vehicle/unit model",
+      "actions": "Actions"
+    },
+    "form": {
+      "createTitle": "Register fleet",
+      "editTitle": "Edit fleet",
+      "description": "Enter the tractor and trailer details.",
+      "tractorPlate": "Tractor plate",
+      "trailerPlate": "Trailer plate",
+      "model": "Vehicle/unit model",
+      "cancel": "Cancel",
+      "create": "Save fleet",
+      "save": "Save changes"
+    },
+    "validation": {
+      "required": "Complete this field.",
+      "plateFormat": "Use up to 16 letters, numbers, or hyphens.",
+      "samePlates": "The tractor and trailer plates must be different.",
+      "modelLength": "The model must not exceed 100 characters."
+    },
+    "errors": {
+      "network": "We couldn't connect. Try again.",
+      "not_found": "We couldn't find that fleet record.",
+      "blocked": "One of the plates is already registered to another fleet.",
+      "invalid": "Check the details and try again.",
+      "forbidden": "You don't have permission to manage fleets.",
+      "unknown": "Something went wrong. Try again."
+    },
+    "deleteConfirm": {
+      "title": "Delete fleet",
+      "message": "Are you sure you want to delete the fleet with tractor {{plate}}?",
+      "irreversible": "Both plates will be released. This action can't be undone.",
       "cancel": "Cancel",
       "confirm": "Delete permanently"
     }

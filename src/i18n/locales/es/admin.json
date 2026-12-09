@@ -3,6 +3,7 @@
     "label": "Navegación principal",
     "controlPanel": "Panel de Control",
     "users": "Gestión de usuarios",
+    "fleets": "Gestión de flotas",
     "settings": "Configuración"
   },
   "header": {
@@ -194,6 +195,55 @@
       "message": "¿Seguro que quieres eliminar a {{name}}?",
       "irreversible": "Esta acción es permanente y no se puede deshacer.",
       "blocked": "No se puede eliminar: podría ser el último administrador o el conductor tiene una orden activa.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar definitivamente"
+    }
+  },
+  "fleetUnits": {
+    "title": "Gestión de flotas",
+    "description": "Registra y administra combinaciones de caballo mecánico y carreta.",
+    "create": "Crear flota",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteAria": "Eliminar flota con caballo {{plate}}",
+    "loading": "Cargando flotas…",
+    "retry": "Reintentar",
+    "empty": "Aún no hay flotas registradas.",
+    "columns": {
+      "tractorPlate": "Placa del caballo mecánico",
+      "trailerPlate": "Placa de la carreta",
+      "model": "Modelo del vehículo/unidad",
+      "actions": "Acciones"
+    },
+    "form": {
+      "createTitle": "Crear flota",
+      "editTitle": "Editar flota",
+      "description": "Completa los datos del caballo mecánico y la carreta.",
+      "tractorPlate": "Placa del caballo mecánico",
+      "trailerPlate": "Placa de la carreta",
+      "model": "Modelo del vehículo/unidad",
+      "cancel": "Cancelar",
+      "create": "Guardar flota",
+      "save": "Guardar cambios"
+    },
+    "validation": {
+      "required": "Completa este campo.",
+      "plateFormat": "Usa hasta 16 letras, números o guiones.",
+      "samePlates": "Las placas del caballo y la carreta deben ser distintas.",
+      "modelLength": "El modelo no puede superar 100 caracteres."
+    },
+    "errors": {
+      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
+      "not_found": "No encontramos ese registro de flota.",
+      "blocked": "Una de las placas ya está registrada en otra flota.",
+      "invalid": "Revisa los datos e inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para gestionar flotas.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "deleteConfirm": {
+      "title": "Eliminar flota",
+      "message": "¿Seguro que quieres eliminar la flota del caballo {{plate}}?",
+      "irreversible": "Se liberarán ambas placas. Esta acción no se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar definitivamente"
     }
