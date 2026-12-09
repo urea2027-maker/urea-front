@@ -14,13 +14,27 @@ interface PhotoFieldProps {
   value: string | null;
   onChange: (photo: string | null) => void;
   disabled?: boolean;
+  accept?: string;
+  maxBytes?: number;
+  allowedTypes?: readonly string[];
+  errorMessages?: Partial<Record<PhotoErrorCode, string>>;
 }
 
 /**
  * Optional photo: take it with the device camera or pick it from the gallery, preview it and remove it.
  * Two file inputs on purpose: one with `capture` opens the camera, but on phones it hides the gallery.
  */
-export function PhotoField({ label, takeLabel, value, onChange, disabled }: PhotoFieldProps) {
+export function PhotoField({
+  label,
+  takeLabel,
+  value,
+  onChange,
+  disabled,
+  accept = 'image/*',
+  maxBytes,
+  allowedTypes,
+  errorMessages,
+}: PhotoFieldProps) {
   const { t } = useTranslation();
   const labelId = useId();
   const cameraInput = useRef<HTMLInputElement>(null);
@@ -33,7 +47,7 @@ export function PhotoField({ label, takeLabel, value, onChange, disabled }: Phot
     if (!file) return;
     setErrorCode(null);
     try {
-      onChange(await readPhoto(file));
+      onChange(await readPhoto(file, { maxBytes, allowedTypes }));
     } catch (error) {
       setErrorCode(error instanceof PhotoError ? error.code : 'unreadable');
     }
@@ -54,7 +68,7 @@ export function PhotoField({ label, takeLabel, value, onChange, disabled }: Phot
 
       {errorCode && (
         <p role="alert" className={styles.error}>
-          {t(`photo.errors.${errorCode}`)}
+          {errorMessages?.[errorCode] ?? t(`photo.errors.${errorCode}`)}
         </p>
       )}
 
@@ -78,7 +92,7 @@ export function PhotoField({ label, takeLabel, value, onChange, disabled }: Phot
       <input
         ref={cameraInput}
         type="file"
-        accept="image/*"
+        accept={accept}
         capture="environment"
         hidden
         aria-label={takeLabel}
@@ -87,7 +101,7 @@ export function PhotoField({ label, takeLabel, value, onChange, disabled }: Phot
       <input
         ref={galleryInput}
         type="file"
-        accept="image/*"
+        accept={accept}
         hidden
         aria-label={t('photo.choose')}
         onChange={pick}

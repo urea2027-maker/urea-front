@@ -15,9 +15,18 @@ export class PhotoError extends Error {
 }
 
 /** Reads a picked image as a data URL. Rejects with a `PhotoError` for non-images, big files and read failures. */
-export function readPhoto(file: File): Promise<string> {
-  if (!file.type.startsWith('image/')) return Promise.reject(new PhotoError('not_image'));
-  if (file.size > PHOTO_MAX_BYTES) return Promise.reject(new PhotoError('too_large'));
+export interface ReadPhotoOptions {
+  maxBytes?: number;
+  allowedTypes?: readonly string[];
+}
+
+export function readPhoto(file: File, options: ReadPhotoOptions = {}): Promise<string> {
+  const allowedTypes = options.allowedTypes;
+  if (!file.type.startsWith('image/') || (allowedTypes && !allowedTypes.includes(file.type))) {
+    return Promise.reject(new PhotoError('not_image'));
+  }
+  if (file.size > (options.maxBytes ?? PHOTO_MAX_BYTES))
+    return Promise.reject(new PhotoError('too_large'));
 
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

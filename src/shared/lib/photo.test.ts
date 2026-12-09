@@ -20,4 +20,15 @@ describe('readPhoto', () => {
     });
     await expect(readPhoto(image(PHOTO_MAX_BYTES))).resolves.toMatch(/^data:image\/png/);
   });
+
+  it('supports stricter avatar type and size limits', async () => {
+    const options = { maxBytes: 5 * 1024 * 1024, allowedTypes: ['image/jpeg', 'image/png'] };
+    await expect(readPhoto(image(4, 'image/webp'), options)).rejects.toMatchObject({
+      code: 'not_image',
+    });
+    await expect(readPhoto(image(5 * 1024 * 1024 + 1), options)).rejects.toMatchObject({
+      code: 'too_large',
+    });
+    await expect(readPhoto(image(4, 'image/jpeg'), options)).resolves.toMatch(/^data:image\/jpeg/);
+  });
 });

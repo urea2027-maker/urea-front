@@ -2,6 +2,7 @@
   "nav": {
     "label": "Main navigation",
     "controlPanel": "Control Panel",
+    "users": "User management",
     "settings": "Settings"
   },
   "header": {
@@ -125,6 +126,77 @@
     },
     "view": "View detail",
     "viewAria": "View detail of {{id}}"
+  },
+  "users": {
+    "title": "User management",
+    "description": "Manage your company's accounts and contacts.",
+    "create": "Create user",
+    "searchLabel": "Search users",
+    "searchPlaceholder": "Name or email address",
+    "loading": "Loading users…",
+    "retry": "Retry",
+    "empty": "No users have been registered yet.",
+    "noResults": "No users match your search.",
+    "nameUnavailable": "Name unavailable",
+    "notConfigured": "Not configured",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteAria": "Delete {{name}}",
+    "self": "Your account",
+    "columns": {
+      "photo": "Photo",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone / WhatsApp",
+      "role": "Role",
+      "createdAt": "Registration date",
+      "actions": "Actions"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "driver": "Driver",
+      "maintenance": "Maintenance"
+    },
+    "form": {
+      "createTitle": "Create user",
+      "editTitle": "Edit user",
+      "description": "An invitation with a temporary password will be sent by email.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "emailReadOnly": "The sign-in email can't be changed here; it requires a separate verification flow.",
+      "phone": "International phone number",
+      "role": "Role",
+      "driverAssignment": "The driver can use the app after a fleet and trip are assigned.",
+      "photo": "Profile photo (optional)",
+      "takePhoto": "Take or choose a photo",
+      "cancel": "Cancel",
+      "create": "Create and invite",
+      "save": "Save changes"
+    },
+    "validation": {
+      "required": "Complete this field.",
+      "email": "Enter a valid email address.",
+      "phone": "Use 8 to 15 digits including the country code, without a plus sign.",
+      "photoType": "The photo must be JPG or PNG.",
+      "photoSize": "The photo must not exceed 5 MB."
+    },
+    "errors": {
+      "network": "We couldn't connect. Try again.",
+      "not_found": "We couldn't find that user.",
+      "blocked": "The email already exists or a security rule blocks this action.",
+      "invalid": "Check the details and try again.",
+      "forbidden": "You don't have permission to manage users.",
+      "unknown": "Something went wrong. Try again."
+    },
+    "deleteConfirm": {
+      "title": "Delete user",
+      "message": "Are you sure you want to delete {{name}}?",
+      "irreversible": "This action is permanent and can't be undone.",
+      "blocked": "This user can't be deleted: they may be the last administrator or a driver with an active service order.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently"
+    }
   },
   "detail": {
     "title": "Service Order {{id}}",

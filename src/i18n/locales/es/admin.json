@@ -2,6 +2,7 @@
   "nav": {
     "label": "Navegación principal",
     "controlPanel": "Panel de Control",
+    "users": "Gestión de usuarios",
     "settings": "Configuración"
   },
   "header": {
@@ -125,6 +126,77 @@
     },
     "view": "Ver detalle",
     "viewAria": "Ver detalle de {{id}}"
+  },
+  "users": {
+    "title": "Gestión de usuarios",
+    "description": "Administra las cuentas y los contactos de tu empresa.",
+    "create": "Crear usuario",
+    "searchLabel": "Buscar usuarios",
+    "searchPlaceholder": "Nombre o correo electrónico",
+    "loading": "Cargando usuarios…",
+    "retry": "Reintentar",
+    "empty": "Aún no hay usuarios registrados.",
+    "noResults": "No encontramos usuarios que coincidan con la búsqueda.",
+    "nameUnavailable": "Nombre no disponible",
+    "notConfigured": "Sin configurar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteAria": "Eliminar a {{name}}",
+    "self": "Tu cuenta",
+    "columns": {
+      "photo": "Foto",
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono / WhatsApp",
+      "role": "Rol",
+      "createdAt": "Fecha de registro",
+      "actions": "Acciones"
+    },
+    "roles": {
+      "admin": "Administrador",
+      "driver": "Conductor",
+      "maintenance": "Mantenimiento"
+    },
+    "form": {
+      "createTitle": "Crear usuario",
+      "editTitle": "Editar usuario",
+      "description": "Se enviará una invitación con contraseña temporal al correo electrónico.",
+      "firstName": "Nombres",
+      "lastName": "Apellidos",
+      "email": "Correo electrónico",
+      "emailReadOnly": "El correo de acceso no se puede cambiar aquí; requiere una verificación aparte.",
+      "phone": "Número de teléfono internacional",
+      "role": "Rol",
+      "driverAssignment": "El conductor podrá iniciar sesión cuando se le asigne flota y viaje.",
+      "photo": "Foto de perfil (opcional)",
+      "takePhoto": "Tomar o elegir foto",
+      "cancel": "Cancelar",
+      "create": "Crear e invitar",
+      "save": "Guardar cambios"
+    },
+    "validation": {
+      "required": "Completa este campo.",
+      "email": "Ingresa un correo electrónico válido.",
+      "phone": "Usa de 8 a 15 dígitos e incluye el código de país, sin el signo +.",
+      "photoType": "La foto debe ser JPG o PNG.",
+      "photoSize": "La foto no puede superar los 5 MB."
+    },
+    "errors": {
+      "network": "No pudimos conectarnos. Inténtalo de nuevo.",
+      "not_found": "No encontramos ese usuario.",
+      "blocked": "El correo ya existe o la operación está bloqueada por una regla de seguridad.",
+      "invalid": "Revisa los datos e inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para gestionar usuarios.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "deleteConfirm": {
+      "title": "Eliminar usuario",
+      "message": "¿Seguro que quieres eliminar a {{name}}?",
+      "irreversible": "Esta acción es permanente y no se puede deshacer.",
+      "blocked": "No se puede eliminar: podría ser el último administrador o el conductor tiene una orden activa.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar definitivamente"
+    }
   },
   "detail": {
     "title": "Orden de Servicio {{id}}",

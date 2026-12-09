@@ -6,12 +6,20 @@ import { SettingsPanel } from '@/shared/components';
 import { COMPANIES, DEFAULT_COMPANY_ID } from '@/shared/company/companies';
 import { AdminLayout } from '../layout/AdminLayout';
 import { ControlPanelPage } from './ControlPanelPage';
+import { UsersPage } from '../users/UsersPage';
+import type { UserManagementService } from '../users/services/userManagementService';
 
 /**
  * Pages of the admin module, mounted at `/admin/*`. One provider holds the fleet of the company,
  * so moving between pages does not reload it.
  */
-export function AdminRoutes({ service }: { service?: FleetService }) {
+export function AdminRoutes({
+  service,
+  usersService,
+}: {
+  service?: FleetService;
+  usersService?: UserManagementService;
+}) {
   const { session } = useAuth();
   const fleetService = useMemo(
     () => service ?? createFleetService(session?.token),
@@ -24,6 +32,7 @@ export function AdminRoutes({ service }: { service?: FleetService }) {
       <AdminLayout companyId={companyId}>
         <Routes>
           <Route index element={<ControlPanelPage companyName={COMPANIES[companyId].name} />} />
+          <Route path="users" element={<UsersPage service={usersService} />} />
           <Route path="settings" element={<SettingsPanel />} />
           <Route path="*" element={<Navigate to={ROLE_HOME_PATH.admin} replace />} />
         </Routes>

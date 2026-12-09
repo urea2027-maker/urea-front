@@ -4,17 +4,22 @@ import { MOCK_USERS } from '@/features/auth/services/mockAuthService';
 import { sessionStore } from '@/features/auth/state/sessionStore';
 import type { FleetService } from '@/features/fleet';
 import { createMockFleetService } from '@/features/fleet/services/mockFleetService';
+import type { UserManagementService } from '@/features/admin/users/services/userManagementService';
 import { renderWithProviders } from './renderWithProviders';
 
 /** Renders the admin module as the signed-in admin, with a fast mock fleet unless told otherwise. */
 export function renderAdmin({
   service = createMockFleetService({ delayMs: 0 }),
+  usersService,
   route = '/admin',
-}: { service?: FleetService; route?: string } = {}) {
+}: { service?: FleetService; usersService?: UserManagementService; route?: string } = {}) {
   sessionStore.save({ token: 't', user: MOCK_USERS.admin }, false);
   return renderWithProviders(
     <Routes>
-      <Route path="/admin/*" element={<AdminRoutes service={service} />} />
+      <Route
+        path="/admin/*"
+        element={<AdminRoutes service={service} usersService={usersService} />}
+      />
     </Routes>,
     { route },
   );

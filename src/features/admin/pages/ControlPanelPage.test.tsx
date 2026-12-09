@@ -7,7 +7,7 @@ import { renderAdmin } from '@/test/renderAdmin';
 const card = (name: string) => screen.getByText(name).closest('li') as HTMLElement;
 
 describe('admin shell', () => {
-  it('shows the company logo, the two menu entries and the UREA footer', async () => {
+  it('shows the company logo, the admin menu entries and the UREA footer', async () => {
     renderAdmin();
     await screen.findByText('Active operational fleet');
 
@@ -17,7 +17,7 @@ describe('admin shell', () => {
       within(nav)
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual(['Control Panel', 'Settings']);
+    ).toEqual(['Control Panel', 'User management', 'Settings']);
     expect(within(nav).getByRole('link', { name: 'Control Panel' })).toHaveAttribute(
       'aria-current',
       'page',

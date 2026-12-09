@@ -68,8 +68,10 @@ describe('routing and auth flow', () => {
 
   it.each([
     ['driver', '/admin'],
+    ['driver', '/admin/users'],
     ['driver', '/maintenance'],
     ['maintenance', '/admin'],
+    ['maintenance', '/admin/users'],
     ['maintenance', '/driver'],
     ['admin', '/driver'],
     ['admin', '/maintenance'],
