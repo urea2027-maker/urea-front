@@ -53,6 +53,9 @@ editar atributos de autorización fuera del rol; y enviar invitaciones por un ca
   correo; el filtrado es solo dentro de la empresa actual.
 - **RF-012**: Todos los textos se traducen a español, portugués e inglés; la vista es accesible por
   teclado y adaptable desde 320 px.
+- **RF-013**: En el inicio de sesión, el backend debe resolver la referencia privada de avatar del
+  perfil y devolver una URL firmada temporal en la sesión para que el usuario vea su foto en la
+  aplicación; sin foto configurada, se muestra el avatar por defecto.
 
 ## Especificación de datos
 

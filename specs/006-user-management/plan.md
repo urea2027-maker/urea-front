@@ -27,6 +27,8 @@ de órdenes. El alta de conductores no inventa datos de flota.
 - Añadir administrador Cognito para listar por empresa, invitar, editar atributos y borrar usuarios.
 - Enriquecer perfiles `F#U#<sub>` con nombre/apellido, correo, rol, teléfono, fecha y referencia de
   foto; hacer fallback de fecha para perfiles previos desde Cognito.
+- Resolver la foto de perfil desde el registro privado al crear la sesión de inicio de sesión, para
+  que el encabezado del usuario autenticado reciba una URL firmada temporal.
 - Añadir borrados versionados a `store.Commit`; mantener aislamiento por `companyId` y preservar
   órdenes/viajes históricos.
 - Validar rol, self-delete, último admin, órdenes activas, teléfono y referencias/tipos/tamaño de foto.
