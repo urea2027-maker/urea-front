@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FleetService } from '@/features/fleet';
 import { createMockFleetService } from '@/features/fleet/services/mockFleetService';
@@ -17,7 +17,13 @@ describe('admin shell', () => {
       within(nav)
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual(['Control Panel', 'User management', 'Fleet management', 'Dispatch assignments', 'Settings']);
+    ).toEqual([
+      'Control Panel',
+      'User management',
+      'Fleet management',
+      'Dispatch assignments',
+      'Settings',
+    ]);
     expect(within(nav).getByRole('link', { name: 'Control Panel' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -28,7 +34,7 @@ describe('admin shell', () => {
 
   it('shows the admin in session in the header, without language or theme controls', async () => {
     renderAdmin();
-    const header = (await screen.findByText('Demo Urea')).closest('header')!;
+    const header = screen.getAllByRole('banner')[0];
 
     expect(within(header).getByText('Administrator')).toBeInTheDocument();
     expect(within(header).getByText('DU')).toBeInTheDocument(); // initials: no photo yet
@@ -37,6 +43,27 @@ describe('admin shell', () => {
     ).not.toBeInTheDocument();
     expect(within(header).queryByRole('combobox')).not.toBeInTheDocument();
     expect(within(header).queryByRole('group', { name: 'Theme' })).not.toBeInTheDocument();
+  });
+
+  it('opens the hamburger menu and closes it after choosing a destination', async () => {
+    const user = userEvent.setup();
+    const originalWidth = window.innerWidth;
+    window.innerWidth = 390;
+    window.dispatchEvent(new Event('resize'));
+    const { container } = renderAdmin();
+
+    const toggle = container.querySelector('button[aria-controls="mobile-navigation"]')!;
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+    expect(nav.querySelector('button')).toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('link', { name: 'User management' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    window.innerWidth = originalWidth;
+    window.dispatchEvent(new Event('resize'));
   });
 });
 
@@ -82,14 +109,19 @@ describe('Control Panel', () => {
       async getFleet(companyId) {
         return {
           ...(await base.getFleet(companyId)),
-          maintenanceContacts: [{ id: 'maintenance-1', name: 'Urea Maintenance', phone: '5511999990008' }],
+          maintenanceContacts: [
+            { id: 'maintenance-1', name: 'Urea Maintenance', phone: '5511999990008' },
+          ],
         };
       },
     };
     renderAdmin({ service });
     const link = await screen.findByRole('link', { name: 'Message Urea Maintenance on WhatsApp' });
 
-    expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/5511999990008\?text=/));
+    expect(link).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^https:\/\/wa\.me\/5511999990008\?text=/),
+    );
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });

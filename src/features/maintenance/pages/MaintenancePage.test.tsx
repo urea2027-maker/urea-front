@@ -34,7 +34,7 @@ async function openSheet(user: User, id = 'OS-4921') {
 describe('Maintenance module: header and shell', () => {
   it('shows the title, the photo or initials, and the name of the technician', async () => {
     await load();
-    const header = screen.getByText('Maintenance Urea').closest('header')!;
+    const header = screen.getAllByRole('banner')[0];
 
     expect(within(header).getByText('MAINTENANCE')).toBeInTheDocument();
     expect(within(header).getByText('MU')).toBeInTheDocument(); // initials: no photo yet

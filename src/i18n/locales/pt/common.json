@@ -20,6 +20,10 @@
   "actions": {
     "logout": "Sair"
   },
+  "menu": {
+    "open": "Abrir menu",
+    "close": "Fechar menu"
+  },
   "notFound": {
     "title": "Página não encontrada",
     "back": "Voltar ao início"

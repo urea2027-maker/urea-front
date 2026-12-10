@@ -20,6 +20,10 @@
   "actions": {
     "logout": "Sign out"
   },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu"
+  },
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"

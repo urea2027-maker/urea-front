@@ -14,10 +14,66 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.mobileUser {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-left: auto;
+}
+
+.mobileUser .userText {
+  min-width: 0;
+}
+
+.mobileUser .userName,
+.mobileUser .userRole {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menuToggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menuToggle:hover {
+  background: var(--color-surface-raised);
+}
+
+.menuToggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .sidebar nav {
+  display: none;
   min-width: 0;
   max-width: 100%;
   flex: 1 1 100%;
+}
+
+.menuOpen nav {
+  display: block;
 }
 
 .menu {
@@ -27,6 +83,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.mobileLogout {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: var(--space-2);
 }
 
 .link {
@@ -64,6 +127,11 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--color-border);
+}
+
+.toolbar .user,
+.toolbar > button {
+  display: inline-flex;
 }
 
 .crumb {
@@ -112,6 +180,12 @@
   border-top: 1px solid var(--color-border);
 }
 
+.mobileUser,
+.menuToggle,
+.mobileLogout {
+  display: none;
+}
+
 @media (min-width: 900px) {
   .shell {
     grid-template-columns: 16rem minmax(0, 1fr);
@@ -126,13 +200,24 @@
     border-bottom: 0;
   }
 
-  .menu {
-    flex-direction: column;
-    flex-wrap: nowrap;
+  .sidebarHeader {
+    width: auto;
+  }
+
+  .menuToggle,
+  .mobileUser,
+  .mobileLogout {
+    display: none;
   }
 
   .sidebar nav {
+    display: block;
     flex: 0 0 auto;
+  }
+
+  .menu {
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .topbar {
@@ -141,5 +226,41 @@
 
   .main {
     padding: var(--space-5) var(--space-6);
+  }
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    display: none;
+  }
+
+  .sidebar {
+    flex-wrap: wrap;
+  }
+
+  .sidebarHeader {
+    justify-content: space-between;
+  }
+
+  .mobileUser,
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .mobileUser {
+    flex: 1 1 0;
+  }
+
+  .menu {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .link {
+    width: 100%;
+  }
+
+  .menuOpen .mobileLogout {
+    display: flex;
   }
 }

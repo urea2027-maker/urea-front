@@ -55,7 +55,7 @@ describe('Driver module: unit and header', () => {
     await load();
 
     expect(operationalState()).toHaveTextContent('Off Route');
-    expect(screen.getByText('Driver Urea')).toBeInTheDocument();
+    expect(within(screen.getAllByRole('banner')[0]).getByText('Driver Urea')).toBeInTheDocument();
     expect(screen.getByText('Volvo FH-540')).toBeInTheDocument();
     expect(screen.getByText('WMA-8422')).toBeInTheDocument();
     expect(screen.getByText('CQA-1021')).toBeInTheDocument();

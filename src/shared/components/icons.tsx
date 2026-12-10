@@ -110,6 +110,18 @@ export const LogoutIcon = (p: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="M3 6h18M3 12h18M3 18h18" />
+  </Icon>
+);
+
+export const CloseIcon = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <path d="m18 6-12 12M6 6l12 12" />
+  </Icon>
+);
+
 export const SettingsIcon = (p: SVGProps<SVGSVGElement>) => (
   <Icon {...p}>
     <circle cx="12" cy="12" r="3" />

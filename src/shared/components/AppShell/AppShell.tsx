@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
 import type { CompanyId } from '@/shared/company/companies';
 import { Avatar } from '../Avatar/Avatar';
 import { Button } from '../Button/Button';
 import { CompanyLogo } from '../CompanyLogo/CompanyLogo';
-import { LogoutIcon } from '../icons';
+import { CloseIcon, LogoutIcon, MenuIcon } from '../icons';
 import { PoweredBy } from '../PoweredBy/PoweredBy';
 import styles from './AppShell.module.css';
 
@@ -42,22 +42,60 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
-        <CompanyLogo companyId={companyId} height={36} />
-        <nav aria-label={navLabel}>
+      <aside className={`${styles.sidebar} ${menuOpen ? styles.menuOpen : ''}`}>
+        <div className={styles.sidebarHeader}>
+          <CompanyLogo companyId={companyId} height={36} />
+          {user && (
+            <div className={styles.mobileUser}>
+              <Avatar name={user.name} src={user.avatarUrl} />
+              <span className={styles.userText}>
+                <span className={styles.userName}>{user.name}</span>
+                {roleLabel && <span className={styles.userRole}>{roleLabel}</span>}
+              </span>
+            </div>
+          )}
+          <button
+            type="button"
+            className={styles.menuToggle}
+            aria-label={t(menuOpen ? 'menu.close' : 'menu.open')}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+        <nav id="mobile-navigation" aria-label={navLabel}>
           <ul className={styles.menu}>
             {navItems.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} end={item.end} className={styles.link}>
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={styles.link}
+                  onClick={() => setMenuOpen(false)}
+                >
                   {item.icon}
                   {item.label}
                 </NavLink>
               </li>
             ))}
           </ul>
+          <Button
+            variant="ghost"
+            className={styles.mobileLogout}
+            onClick={() => {
+              setMenuOpen(false);
+              onLogout();
+            }}
+          >
+            <LogoutIcon />
+            {t('actions.logout')}
+          </Button>
         </nav>
       </aside>
 
